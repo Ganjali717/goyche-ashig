@@ -23,7 +23,9 @@ services:
     ports:
       - "127.0.0.1:8080:8080"
     volumes:
-      - ../caddy/Caddyfile:/etc/caddy/Caddyfile:ro,z
+      # On the server: /etc/goyce/edge/Caddyfile (goyce-edge), never a release dir —
+      # those are removed by goyce-image-gc. Tests use the file in this checkout.
+      - ${EDGE_CADDYFILE:-../caddy/Caddyfile}:/etc/caddy/Caddyfile:ro,z
     tmpfs: [/tmp]
     networks: [edge-prod, edge-staging]
     mem_limit: 64m

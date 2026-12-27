@@ -6,13 +6,17 @@
 # Kept, per environment (prod, staging): the newest $KEEP releases
 # (/opt/goyce/deploy/<env>/images.<sha>.env) and always the live one (current),
 # so a rollback to one of them needs no download. Removed:
-#   - older images.<sha>.env files, and release dirs listed by no kept file;
+#   - older images.<sha>.env files, and release dirs listed by no kept file and
+#     not used by a bind mount of any container (docker inspect .Mounts);
+#     a dir with files of another owner (root leftovers) is skipped by deploy
+#     and removed by the daily root run (goyce-disk-check);
 #   - images of our repositories (goyche-ashig-*, the old aze-saz-*) that are in
 #     no kept release and used by no container (running or stopped);
 #   - dangling images (no repository at all), whoever built them.
 # Other images (postgres, caddy, clamav, rclone, restic…) are never touched.
 # Managed by infra/server/modules/80-deploy.sh.
 set -euo pipefail
+cd /     # sudo -u deploy keeps the caller's cwd, which deploy cannot read
 DRY=0; [[ "${1:-}" == --dry-run ]] && DRY=1
 BASE=${GOYCE_DEPLOY_BASE:-/opt/goyce/deploy}   # override: tests only
 KEEP=${KEEP:-3}
@@ -41,21 +45,31 @@ for env in prod staging; do
   done
   [[ -n "$live" ]] && keep_shas+=("$live")
 done
+# Containers: image IDs and bind-mount sources (running or stopped).
+mapfile -t cids < <(docker ps -aq)
+used=" " mounts=" "
+if (( ${#cids[@]} )); then
+  used+="$(docker inspect --format '{{.Image}}' "${cids[@]}" | tr '\n' ' ')"
+  mounts+="$(docker inspect --format '{{range .Mounts}}{{.Source}} {{end}}' "${cids[@]}" | tr '\n' ' ')"
+fi
+skipped_mount=0 skipped_owner=0 removed_dirs=0
 if [[ -d "$BASE/releases" ]]; then
   for d in "$BASE"/releases/*; do
     [[ -d "$d" ]] || continue
     s=${d##*/}
     [[ "$s" =~ ^[0-9a-f]{40}(\.tmp)?$ ]] || continue
     [[ " ${keep_shas[*]} " == *" ${s%.tmp} "* && "$s" != *.tmp ]] && continue
-    run rm -rf "${d:?}"
+    if [[ "$mounts" == *" $d/"* || "$mounts" == *" $d "* ]]; then
+      log "keeping ${s::12}: mounted by a container"; skipped_mount=$((skipped_mount + 1)); continue
+    fi
+    if [[ $EUID != 0 ]] && [[ -n "$(find "$d" ! -user "$EUID" -print -quit 2>/dev/null)" ]]; then
+      skipped_owner=$((skipped_owner + 1)); continue
+    fi
+    if run rm -rf "${d:?}"; then removed_dirs=$((removed_dirs + 1)); else log "could not remove $d"; fi
   done
 fi
 
 # --- Images ------------------------------------------------------------------------
-# Image IDs used by any container, running or stopped.
-used=" "
-mapfile -t cids < <(docker ps -aq)
-if (( ${#cids[@]} )); then used+="$(docker inspect --format '{{.Image}}' "${cids[@]}" | tr '\n' ' ')"; fi
 removed=0 kept=0
 while IFS='|' read -r repo tag digest id; do
   if [[ "$repo" == "<none>" ]]; then          # dangling: nobody can name it
@@ -70,4 +84,4 @@ while IFS='|' read -r repo tag digest id; do
   if [[ "$digest" != "<none>" ]]; then ref="$repo@$digest"; elif [[ "$tag" != "<none>" ]]; then ref="$repo:$tag"; else ref=$id; fi
   if rmi "$ref"; then removed=$((removed + 1)); else log "could not remove $ref (in use?)"; fi
 done < <(docker image ls --digests --no-trunc --format '{{.Repository}}|{{.Tag}}|{{.Digest}}|{{.ID}}')
-log "images: kept $kept of ours, removed $removed; releases kept: $(printf '%s\n' "${keep_shas[@]}" | sort -u | grep -c . || true)"
+log "images: kept $kept of ours, removed $removed; releases: kept $(printf '%s\n' "${keep_shas[@]}" | sort -u | grep -c . || true), removed $removed_dirs, skipped $skipped_mount (mounted), skipped $skipped_owner (owned by root)"

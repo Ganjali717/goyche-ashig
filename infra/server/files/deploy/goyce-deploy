@@ -211,8 +211,11 @@ compose "$REL" "$NEW" pull -q --policy missing || die "pull failed (GHCR package
 # A staging deploy applies it while prod has never been deployed (so Caddyfile
 # changes from main reach staging), and otherwise only starts Caddy if absent —
 # once prod is live, a main commit must not change what prod is served with.
-if [[ "$ENV" == prod || ! -f /opt/goyce/deploy/prod/current || -z "$(edge "$REL" ps -q caddy 2>/dev/null)" ]]; then
-  edge "$REL" up -d --pull missing || die "caddy did not start"
+# The Caddyfile lives in /etc/goyce/edge (goyce-edge), not in the release dir.
+if [[ "$ENV" == prod || ! -f /opt/goyce/deploy/prod/current ]]; then
+  /usr/local/sbin/goyce-edge apply "$REL" || die "caddy did not start"
+elif [[ -z "$(edge "$REL" ps -q caddy 2>/dev/null)" ]]; then
+  /usr/local/sbin/goyce-edge start "$REL" || die "caddy did not start"
 fi
 
 compose "$REL" "$NEW" up -d --wait postgres || rollback "postgres not healthy"

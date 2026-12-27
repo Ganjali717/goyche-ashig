@@ -11,6 +11,7 @@
 # Result line: /var/lib/goyce-backup/<env>.last (date, file, verdict, totals).
 # Managed by infra/server/modules/90-backup.sh.
 set -euo pipefail
+cd /     # sudo keeps the caller's cwd (e.g. /home/ganjali), unreadable to find/docker
 ENV=${1:-}; [[ "$ENV" == prod || "$ENV" == staging ]] || { echo "usage: goyce-db-backup <prod|staging> [--check DUMP]" >&2; exit 2; }
 CHECK=""; [[ "${2:-}" == --check ]] && { CHECK=${3:?dump file}; [[ -r "$CHECK" && -r "$CHECK.counts" ]] || { echo "need $CHECK and $CHECK.counts" >&2; exit 2; }; }
 PG=goyce-$ENV-postgres-1

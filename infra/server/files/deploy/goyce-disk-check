@@ -2,7 +2,7 @@
 # Daily disk insurance (EM 27.12), timer goyce-disk-check.timer:
 #   sudo /usr/local/sbin/goyce-disk-check          # clean + check (what the timer runs)
 #   sudo /usr/local/sbin/goyce-disk-check status   # last result only
-# Clean: goyce-image-gc as deploy (old portal images and releases beyond 3+3,
+# Clean: goyce-image-gc as root (old portal images and releases beyond 3+3,
 # dangling images). Check: use of / and of the Docker root; above $LIMIT % →
 # "DISK WARNING" in the result line, in `goyce-backup status`, and a warning in
 # the journal (journalctl -t goyce-disk-check). Exit 1 on warning, so the timer
@@ -12,14 +12,14 @@
 # Result: /var/lib/goyce-backup/disk.last
 # Managed by infra/server/modules/95-disk.sh.
 set -euo pipefail
+cd /     # sudo keeps the caller's cwd (e.g. /home/ganjali), unreadable to find/docker
 LIMIT=${LIMIT:-80}
 STATE=/var/lib/goyce-backup
 [[ $EUID == 0 ]] || { echo "run with sudo" >&2; exit 2; }
 if [[ "${1:-}" == status ]]; then cat "$STATE/disk.last" 2>/dev/null || echo "never"; exit 0; fi
 
-if id deploy >/dev/null 2>&1; then
-  runuser -u deploy -- /usr/local/sbin/goyce-image-gc || echo "goyce-image-gc failed" >&2
-fi
+# As root: also removes release dirs with root-owned leftovers (deploy skips those).
+/usr/local/sbin/goyce-image-gc || echo "goyce-image-gc failed" >&2
 
 worst=0 report=""
 for d in / /var/lib/docker; do

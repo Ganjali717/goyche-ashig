@@ -127,9 +127,26 @@ done
   echo "caddy|2|$(dg 903)|id-caddy"
   echo "<none>|<none>|<none>|id-dangling"; } >> $G/fd/images
 echo "c1 id-used" > $G/fd/containers
-PATH=$FAKES:$PATH FAKE_DOCKER=$G/fd GOYCE_DEPLOY_BASE=$G/deploy /usr/local/sbin/goyce-image-gc > /tmp/gc.log 2>&1 || { cat /tmp/gc.log; fail "goyce-image-gc"; }
+# An old release (not among the newest 3) whose Caddyfile a container mounts.
+r2=$(printf '%040x' 2)
+echo "edge-caddy $G/deploy/releases/$r2/infra/caddy/Caddyfile" > $G/fd/mounts
+mkdir -p "$G/deploy/releases/$r2/infra/caddy" && touch "$G/deploy/releases/$r2/infra/caddy/Caddyfile"
+echo "edge-caddy id-pg" >> $G/fd/containers
+# An old release with a root-owned leftover (Docker made a dir for a missing bind source).
+r1=$(printf '%040x' 1)
+mkdir -p "$G/deploy/releases/$r1/infra/caddy/Caddyfile"
+chown -R deploy:deploy $G; chown -R root:root "$G/deploy/releases/$r1/infra/caddy/Caddyfile"
+(cd /root && runuser -u deploy -- env PATH="$FAKES:$PATH" FAKE_DOCKER=$G/fd GOYCE_DEPLOY_BASE=$G/deploy /usr/local/sbin/goyce-image-gc) > /tmp/gc.log 2>&1 || { cat /tmp/gc.log; fail "goyce-image-gc as deploy"; }
+ok "gc as deploy exits 0 with a root leftover" grep -q "skipped 1 (owned by root)" /tmp/gc.log
+ok "root leftover skipped, not half-removed" test -d "$G/deploy/releases/$r1/infra/caddy/Caddyfile"
+ok "no find noise from the caller's cwd"  bash -c "! grep -q 'Failed to restore initial working directory' /tmp/gc.log"
+ok "mounted release dir kept"           test -f "$G/deploy/releases/$r2/infra/caddy/Caddyfile"
+ok "mount shown in the summary"         grep -q "skipped 1 (mounted)" /tmp/gc.log
+PATH=$FAKES:$PATH FAKE_DOCKER=$G/fd GOYCE_DEPLOY_BASE=$G/deploy /usr/local/sbin/goyce-image-gc > /tmp/gc2.log 2>&1 || { cat /tmp/gc2.log; fail "goyce-image-gc as root"; }
+ok "root run removes the leftover"      test ! -e "$G/deploy/releases/$r1"
+rm -f $G/fd/mounts
 ok "3+3 release files remain"           test "$(find $G/deploy/prod $G/deploy/staging -name 'images.*.env' | wc -l)" = 6
-ok "3+3 release dirs remain"            test "$(find $G/deploy/releases -mindepth 1 -maxdepth 1 | wc -l)" = 6
+ok "3+3 release dirs remain (+1 mounted)" test "$(find $G/deploy/releases -mindepth 1 -maxdepth 1 | wc -l)" = 7
 r12=$(printf '%040x' 12) r4=$(printf '%040x' 4) r3=$(printf '%040x' 3)
 ok "newest releases kept"               test -d "$G/deploy/releases/$r12" -a -d "$G/deploy/releases/$r4" -a ! -d "$G/deploy/releases/$r3"
 ok "images of 3+3 releases kept"        test "$(grep -c '^ghcr.io/ganjali717/goyche-ashig-' $G/fd/images)" = 13
@@ -147,6 +164,10 @@ out=$(PATH=$FAKES:$PATH FAKE_DOCKER=$FD FAKE_DF_AVAIL_KB=10485760 GOYCE_REPO_URL
       /usr/local/sbin/goyce-deploy staging "$(printf '%040x' 1)" "$(dg 1)" "$(dg 2)" 2>&1 || true)
 ok "deploy goes on with enough space"   bash -c "! grep -q 'disk almost full' <<<\"\$1\"" _ "$out"
 
+ok "edge dir for the Caddyfile (deploy, 750)" test "$(stat -c '%U %a' /etc/goyce/edge)" = "deploy 750"
+[[ -f /etc/goyce/edge.env ]] || printf 'PROD_HOST=a.test\nSTAGING_HOST=s.a.test\n' > /etc/goyce/edge.env
+ok "edge mounts /etc/goyce/edge/Caddyfile" bash -c "GOYCE_REPO_DIR=/opt/goyce /usr/local/sbin/goyce-edge config | grep -q 'source: /etc/goyce/edge/Caddyfile'"
+ok "edge never mounts a release dir"    bash -c "! GOYCE_REPO_DIR=/opt/goyce /usr/local/sbin/goyce-edge config | grep -q 'releases/'"
 ok "disk check installed"               test -x /usr/local/sbin/goyce-disk-check -a -f /etc/systemd/system/goyce-disk-check.timer
 PATH=$FAKES:$PATH FAKE_DOCKER=$FD FAKE_DF_PCT=85 /usr/local/sbin/goyce-disk-check >/dev/null 2>&1 && fail "disk check must fail above 80 %"
 ok "DISK WARNING in goyce-backup status" bash -c "/usr/local/sbin/goyce-backup status | grep -q 'disk .*DISK WARNING 85%'"
