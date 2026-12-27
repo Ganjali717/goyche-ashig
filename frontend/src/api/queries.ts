@@ -48,21 +48,21 @@ export const queries = {
       queryKey: ['poem', slug],
       queryFn: ({ signal }) => apiGet<Poem>(`/poems/${encodeURIComponent(slug)}`, signal),
     }),
-  // Name lookups for facet labels (author, performer, hava slugs). The
-  // catalogs are small; one page of 100 covers them.
+  // Name lookups for facet labels (author, performer, hava slugs), however
+  // many there are (#38).
   ashiqNames: () =>
     queryOptions({
-      queryKey: ['names', 'ashiqs'],
-      queryFn: ({ signal }) => apiGet<ListPage<AshiqCard>>('/ashiqs?limit=100', signal),
+      queryKey: ['ashiqs', 'all'],
+      queryFn: ({ signal }) => apiGetAll<AshiqCard>('/ashiqs?limit=100', signal),
       staleTime: Infinity,
-      select: (d) => new Map(d.items.map((a) => [a.slug, a.displayName])),
+      select: (all) => new Map(all.map((a) => [a.slug, a.displayName])),
     }),
   havaNames: () =>
     queryOptions({
       queryKey: ['names', 'havas'],
-      queryFn: ({ signal }) => apiGet<ListPage<HavaCard>>('/havas?limit=100', signal),
+      queryFn: ({ signal }) => apiGetAll<HavaCard>('/havas?limit=100', signal),
       staleTime: Infinity,
-      select: (d) => new Map(d.items.map((h) => [h.slug, h.name])),
+      select: (all) => new Map(all.map((h) => [h.slug, h.name])),
     }),
   publication: (slug: string) => detail<PublicationDetail>('publication', `/publications/${encodeURIComponent(slug)}`),
   media: (slug: string) => detail<MediaDetail>('media', `/media/${encodeURIComponent(slug)}`),
