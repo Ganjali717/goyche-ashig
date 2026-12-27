@@ -44,7 +44,7 @@ flowchart LR
 | Сайт, админка, база (prod и staging) | сервер Hetzner, контейнеры `goyce-prod` и `goyce-staging` | SSH только через Tailscale |
 | Фото, аудио, видео, PDF | Cloudflare R2: `goyce-public`, `goyce-protected`, `goyce-masters`, `goyce-quarantine`; у staging такие же с `-staging` | Cloudflare → R2 |
 | Домен, туннель, защита, вход в `/cms` | Cloudflare, зона `goycheashig.az` и Zero Trust | Cloudflare |
-| Письма редакторам | Worker `goyce-mail`, ящик `no-reply@goycheashig.az` | Cloudflare → Workers |
+| Письма редакторам | Worker `goyce-mail` | Cloudflare → Workers |
 | Посещаемость | Cloudflare Web Analytics, без cookies; в `/cms` не работает | Cloudflare → Web Analytics |
 | Код, проверки, образы, выпуск | GitHub: `Ganjali717/goyche-ashig`, Actions, Packages | GitHub |
 | Секреты | на сервере в `/etc/goyce/`, в GitHub Secrets, в менеджере паролей владельца | `goyce-set-secret`, скрытый ввод |
