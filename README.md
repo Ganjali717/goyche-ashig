@@ -1,17 +1,23 @@
-# goyce-portal
+# Göyçə Aşıq Məktəbi
 
-Göyçə Aşıq Məktəbi — rəqəmsal mədəni irs portalı (işçi ad).
+Rəqəmsal mədəni irs portalı — aşıqlar, havalar, şeirlər, elmi irs, arxiv və Göyçə xəritəsi.
 
-- Rollar və iş qaydası: `AGENTS.md`
-- Arxitektura: `docs/ARCHITECTURE.md`
-- Təhlükəsizlik: `docs/SECURITY.md`
-- API inventarı: `docs/api/ENDPOINTS.md`
-- Qərarlar: `docs/adr/`
-- Təsdiqlənmiş maket: `docs/design/prototype-v2.html`
-- Texniki tapşırıq: `docs/spec/TZ-v1.0.docx`
-- Agent tapşırıqları: `docs/agents/`
+**Sayt:** https://goycheashig.az · **Status:** istehsalatda, buraxılış `v1.0.2` (27.12.2026).
 
-Stack: Go + React (TypeScript, Vite). DB: seçilməyib (ADR-0002).
+| | |
+|---|---|
+| Sahibi və redaksiya üçün | [`docs/OWNER-GUIDE.md`](docs/OWNER-GUIDE.md) ([PDF](docs/OWNER-GUIDE.pdf)) |
+| Layihənin təhvili (texniki) | [`docs/HANDOVER.md`](docs/HANDOVER.md) |
+| Redaksiyanın açıq işləri | [`docs/OPEN-CONTENT.md`](docs/OPEN-CONTENT.md) |
+| Arxitektura · Təhlükəsizlik · API | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/SECURITY.md`](docs/SECURITY.md) · [`docs/api/openapi.yaml`](docs/api/openapi.yaml) |
+| Server, deploy, bekap | [`docs/infra/`](docs/infra/) — `runbook-deploy.md`, `runbook-backup.md`, `runbook-prod-launch.md` |
+| Rollar və iş qaydası | [`AGENTS.md`](AGENTS.md) · qərarlar: [`docs/adr/`](docs/adr/) |
+
+**Stack:** Go 1.26 (bir `api` servisi: sayt, `/cms`, API) · React 18 + TypeScript (Vite) · PostgreSQL 18 · Cloudflare (Tunnel, Access, R2, Workers, Turnstile) · Hetzner server, Docker Compose, Caddy.
+
+**Buraxılış:** `main` → staging avtomatik; prod — `vX.Y.Z` teqi → Actions **deploy-prod** → təsdiq. Ətraflı: `docs/HANDOVER.md` §6.
+
+Lisenziyalar: xəritə məlumatları © OpenStreetMap contributors (ODbL). 3D alət modelləri (balaban, zurna, nağara): müəllif Ganjali İmanov.
 
 ## Quick start
 
@@ -71,11 +77,6 @@ Two-factor is set up in the browser at the first sign-in (`/cms/login`); no secr
 
 Local test sign-in (development only): `docker compose up` creates `demo-admin@goyce.local`, `demo-science@…`, `demo-content@…` and `demo-media@…`. The password is the `DEV_DEMO_PASSWORD` line of `.env`; the current TOTP code comes from `docker compose exec api api dev totp --email demo-admin@goyce.local`. See docs/MORNING.md «Тестовый вход».
 
-
-Type the password twice (hidden, 12+ characters). The command shows the TOTP
-setup key once: add it to Google Authenticator or Aegis ("Enter a setup key"),
-then sign in at http://localhost:8080/cms/login with e-mail, password and the
-6-digit code. See `docs/MORNING.md` for the full walkthrough.
 
 ### Without Docker
 
