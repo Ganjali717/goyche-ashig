@@ -133,6 +133,22 @@ SH
 
 **Координаты мест** из тех же данных — та же команда, в предпоследней строке `research coordinates` вместо `research sources`. Место, где координаты поставил или снял редактор, она не трогает.
 
+**Портреты ашыгов.** Кадры 4:5 worker делает сам: после выбора фото, после правки фокуса, после смены прав. Команда показывает, у кого фото, у кого заглушка и где не нашлось лицо. Она ничего не меняет:
+
+```bash
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy staging api media portraits --dry-run'
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy prod api media portraits --dry-run'
+```
+
+Собрать все кадры заново (по одному, в очереди; старые видны, пока не готовы новые):
+
+```bash
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy staging api media portraits --all'
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy prod api media portraits --all'
+```
+
+После правки рисунка заглушки или цветов: `node scripts/share-card.mjs` обновит фон картинок для мессенджеров.
+
 **Раз в месяц:** обновления безопасности (Dependabot в GitHub), состояние бэкапов, счета, свободное место на сервере.
 
 **Главный администратор** создаётся только на сервере, пароль вводится скрыто:

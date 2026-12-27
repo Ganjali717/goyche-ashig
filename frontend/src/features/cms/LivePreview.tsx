@@ -65,9 +65,12 @@ export default function LivePreview({ doc, fields, lang }: { doc: ItemDoc; field
   const ready = useMemo(() => {
     if (!saved.data) return null;
     const key = KEYS[doc.kind]?.(slug);
-    if (key) client.setQueryData(key, { ...saved.data, ...typed, image: picture(typed.image), slug, updatedAt: saved.data.updatedAt });
+    // The saved portrait of an ashiq is a file of its own, cut 4:5, or one
+    // from the gallery that the form does not have.
+    const kept = doc.kind === 'ashiq' && JSON.stringify(typed.image ?? null) === JSON.stringify(doc.fields.image ?? null);
+    if (key) client.setQueryData(key, { ...saved.data, ...typed, image: kept ? saved.data.image : picture(typed.image), slug, updatedAt: saved.data.updatedAt });
     return <Page kind={doc.kind} slug={slug} />;
-  }, [client, saved.data, typed, doc.kind, slug]);
+  }, [client, saved.data, typed, doc.kind, doc.fields.image, slug]);
 
   const page = publicPath(doc.kind, slug);
   return (

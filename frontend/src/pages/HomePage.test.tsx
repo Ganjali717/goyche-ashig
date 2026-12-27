@@ -71,7 +71,7 @@ describe('HomePage', () => {
   });
 
   it('a card marks what is not confirmed and what is an example', () => {
-    renderWithApp(<><AshiqCardView ashiq={ashiq} tone="teal" /><AshiqCardView ashiq={{ ...ashiq, slug: 'numune-asiq-2', displayName: 'Nümunə aşıq 2', isSample: false, sourceStatus: 'confirmed', period: 'XIX əsr' }} tone="teal" /></>);
+    renderWithApp(<><AshiqCardView ashiq={ashiq} /><AshiqCardView ashiq={{ ...ashiq, slug: 'numune-asiq-2', displayName: 'Nümunə aşıq 2', isSample: false, sourceStatus: 'confirmed', period: 'XIX əsr' }} /></>);
     const first = within(card('Nümunə aşıq 1'));
     for (const x of ['Kənd A', 'portret yoxdur', 'Mənbə yoxlanılır', 'Nümunə']) expect(first.getByText(x)).toBeTruthy();
     const second = within(card('Nümunə aşıq 2'));

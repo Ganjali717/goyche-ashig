@@ -183,7 +183,11 @@ func serve(ctx context.Context, cfg config.Config, logger *slog.Logger) error {
 			}
 			return web.Built{Theme: v, Pages: cmsSvc.BuiltPages(ctx)}
 		}
-		webHandler = site
+		cards := &ogCards{catalog: catalog, brand: site.Brand(), logger: logger}
+		if ms != nil {
+			cards.photo = ms.portraitImage
+		}
+		webHandler = withOG(site, cards)
 		logger.Info("serving the SPA", "dir", cfg.WebDir)
 	}
 	var turnstile httpapi.Turnstile

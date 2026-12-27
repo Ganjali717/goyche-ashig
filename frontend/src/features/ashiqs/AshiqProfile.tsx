@@ -57,6 +57,7 @@ export function AshiqProfile({ ashiq }: { ashiq: AshiqDetail }) {
         title={ashiq.displayName}
         head={{
           type: 'profile',
+          image: `/og/ashiq/${ashiq.slug}.jpg`,
           description: describe(option('ashiqRoles', ashiq.role), term(ashiq.period), ashiq.places.map((p) => p.name).join(', '), t('seo.ashiqSuffix')),
           jsonLd,
         }}
@@ -85,7 +86,7 @@ export function AshiqProfile({ ashiq }: { ashiq: AshiqDetail }) {
       <div className="wrap profile-body">
         <div className="profile-top">
           <figure>
-            <Medallion image={ashiq.image} letter={ashiq.glyph} tone="gold" sizes="(max-width: 860px) 60vw, 280px" eager />
+            <Medallion image={ashiq.image} name={ashiq.displayName} sizes="(max-width: 860px) 60vw, 280px" eager />
             {ashiq.image && <PictureCredit of={ashiq.image} />}
           </figure>
           {quoted && (

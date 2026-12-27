@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { useMeta } from '../../api/meta';
 import type { AshiqCard as AshiqCardData } from '../../api/types';
 import { paths } from '../../app/paths';
-import { toneAt } from '../../components/ui/tone';
 import { useI18n } from '../../i18n/context';
 import { useLabels } from '../../lib/labels';
 import { AlphabetBar } from '../catalog/AlphabetBar';
@@ -34,10 +33,10 @@ export function AshiqList() {
   const placeName = (slug: string) => places.data?.items.find((p) => p.slug === slug)?.name ?? slug;
   const byPeriod = view === 'period';
 
-  const cards = (items: AshiqCardData[], offset = 0) => (
+  const cards = (items: AshiqCardData[]) => (
     <div className="people">
-      {items.map((a, i) => (
-        <AshiqCard key={a.id} ashiq={a} tone={toneAt(i + offset)} />
+      {items.map((a) => (
+        <AshiqCard key={a.id} ashiq={a} />
       ))}
     </div>
   );

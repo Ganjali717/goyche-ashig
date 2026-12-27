@@ -218,13 +218,18 @@ func FirstPage(ctx context.Context, in, outPNG string) error {
 // Image writes WebP and AVIF at width w (never upscaled); EXIF is dropped
 // by the re-encode.
 func Image(ctx context.Context, in, outWebP, outAVIF string, w int) error {
-	scale := fmt.Sprintf("scale='min(%d,iw)':-2", w)
+	return imageFiles(ctx, in, outWebP, outAVIF, fmt.Sprintf("scale='min(%d,iw)':-2", w))
+}
+
+// imageFiles writes both formats of a picture through one filter: the
+// quality of every picture of the site is here.
+func imageFiles(ctx context.Context, in, outWebP, outAVIF, filter string) error {
 	if _, err := tool(ctx, 5*time.Minute, "ffmpeg", append(base, "-i", in, "-frames:v", "1", "-map_metadata", "-1",
-		"-vf", scale, "-c:v", "libwebp", "-quality", "80", "-y", outWebP)...); err != nil {
+		"-vf", filter, "-c:v", "libwebp", "-quality", "80", "-y", outWebP)...); err != nil {
 		return err
 	}
 	_, err := tool(ctx, 10*time.Minute, "ffmpeg", append(base, "-i", in, "-frames:v", "1", "-map_metadata", "-1",
-		"-vf", scale+",format=yuv420p", "-c:v", "libaom-av1", "-still-picture", "1", "-crf", "34", "-cpu-used", "6", "-y", outAVIF)...)
+		"-vf", filter+",format=yuv420p", "-c:v", "libaom-av1", "-still-picture", "1", "-crf", "34", "-cpu-used", "6", "-y", outAVIF)...)
 	return err
 }
 

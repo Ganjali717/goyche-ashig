@@ -11,6 +11,8 @@ export interface HeadOptions {
   title?: string;
   description?: string;
   type?: 'website' | 'article' | 'profile';
+  // Of the site itself; the picture a messenger shows with the link.
+  image?: string;
   // schema.org object, rendered as one application/ld+json script.
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
@@ -64,7 +66,7 @@ export function absoluteUrl(path: string): string {
 // Sets <title>, description, canonical, Open Graph and JSON-LD for the
 // current page. Client-side for now; in M4 the Go server renders the same
 // tags into index.html per route (ARCHITECTURE §9).
-export function useHead({ title, description, type = 'website', jsonLd, noindex = false }: HeadOptions): void {
+export function useHead({ title, description, type = 'website', image = '/share.jpg', jsonLd, noindex = false }: HeadOptions): void {
   const { pathname } = useLocation(); // without the language
   const { lang } = useI18n();
   const json = jsonLd ? JSON.stringify(jsonLd) : null;
@@ -85,7 +87,7 @@ export function useHead({ title, description, type = 'website', jsonLd, noindex 
     setMeta('property', 'og:site_name', brand.name);
     setMeta('property', 'og:locale', LOCALE[lang]);
     setAlternates(noindex ? null : pathname);
-    setMeta('property', 'og:image', absoluteUrl('/share.jpg'));
+    setMeta('property', 'og:image', absoluteUrl(image));
     let ld = document.head.querySelector<HTMLScriptElement>('script#ld-json');
     if (json) {
       if (!ld) {
@@ -98,7 +100,7 @@ export function useHead({ title, description, type = 'website', jsonLd, noindex 
     } else {
       ld?.remove();
     }
-  }, [title, description, type, json, noindex, pathname, lang, off]);
+  }, [title, description, type, image, json, noindex, pathname, lang, off]);
 }
 
 // Short plain description from parts, skipping empty ones.

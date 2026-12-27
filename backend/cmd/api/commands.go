@@ -66,6 +66,9 @@ const usage = `usage:
   api media research  mirror the licensed research pictures into the public bucket and queue the
                       Commons recordings as drafts and missing YouTube covers (development and staging; idempotent; needs ffmpeg:
                       run it in media-worker); exit 1 when anything failed
+  api media portraits [--dry-run] [--all]
+                      who has a photo and who the placeholder, whose face was not found; queues the 4:5 portraits
+                      that are missing (--all: every one) for the media worker; --dry-run only lists
   api media worker [--drain]
                       transcode queued media, one job at a time (serve does it unless MEDIA_WORKER=off);
                       --drain exits when the queue is empty`

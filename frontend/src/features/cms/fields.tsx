@@ -8,14 +8,14 @@ import { Checks, Facts, NamedLists, Parts, PoemText, PubMeta, Suggest, TextList,
 import { taxOptions } from './taxOptions';
 
 /** The input of one field of an item, by what the field holds. */
-export function ItemField({ kind, name, value, onChange }: { kind: string; name: string; value: unknown; onChange: (v: unknown) => void }) {
+export function ItemField({ kind, id, name, value, onChange }: { kind: string; id?: string; name: string; value: unknown; onChange: (v: unknown) => void }) {
   const label = useFieldLabel()(name);
   const lbl = useLabel();
   const meta = useMeta();
   const choice = CHOICES[kind as Kind]?.[name];
   const ref = REFS[kind as Kind]?.[name];
   const words = Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string') : [];
-  if (name === 'image') return <ImageField label={kind === 'ashiq' ? lbl('cms.f.portrait', label) : label} value={value} onChange={onChange} />;
+  if (name === 'image') return <ImageField label={kind === 'ashiq' ? lbl('cms.f.portrait', label) : label} value={value} onChange={onChange} ashiq={kind === 'ashiq' ? (id ?? '') : undefined} />;
   if (kind === 'publication' && name === 'pdfMediaId') return <PdfField label={label} value={value} onChange={onChange} />;
   if (choice) {
     const options = choice.tax

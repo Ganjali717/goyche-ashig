@@ -6,6 +6,7 @@ import { queries } from '../../api/queries';
 import type { SearchCategory, SearchHit } from '../../api/types';
 import { paths } from '../../app/paths';
 import { Marks } from '../../components/ui/Badges';
+import { Face } from '../../components/ui/Medallion';
 import { useI18n } from '../../i18n/context';
 import { SearchForm } from './SearchForm';
 import { headerCategoryValues } from './categories';
@@ -24,6 +25,7 @@ function Hits({ items, query, kind }: { items: SearchHit[]; query: string; kind:
     <ul className="hits">
       {items.map((h) => (
         <li key={`${h.kind}-${h.slug}`}>
+          {h.kind === 'ashiq' && <Face image={h.image} name={h.title} />}
           <span className="hit-kind" aria-hidden="true">{kind}</span>
           <div>
             <h3>

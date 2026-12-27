@@ -270,7 +270,7 @@ Havanı açın → **Əlaqələr** → əlaqənin yanında mənbəni və səhif�
 
 ## 10. Aşıqların səhifələri
 
-42 aşığın heç birində dərc olunmuş bioqrafiya və portret yoxdur. Buna görə «Həftənin aşığı» bloku da görünmür. Başlamaq üçün: Aşıq Ələsgər, Aşıq Alı, Miskin Abdal, Ağ Aşıq Allahverdi, Növrəs İman.
+42 aşığın heç birində dərc olunmuş bioqrafiya yoxdur. Buna görə «Həftənin aşığı» bloku da görünmür. Portret 6 aşıqda var: Aşıq Bəhmən Ardanışlı, Aşıq Ələsgər, Aşıq Fətulla, Aşıq İdris, Aşıq İslam Yusifov, Kərim Paşayev. Qalan 36 aşıq üçün hüququ aydın şəkil lazımdır. Başlamaq üçün: Aşıq Ələsgər, Aşıq Alı, Miskin Abdal, Ağ Aşıq Allahverdi, Növrəs İman.
 
 ## 11. Zurna və nağara
 

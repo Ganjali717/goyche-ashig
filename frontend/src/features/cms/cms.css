@@ -2728,6 +2728,32 @@ a.cms-btn {
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+.cms-frame--portrait {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-14);
+  align-items: flex-end;
+}
+.cms-frame--portrait > :is(p, details) { flex: 0 0 100%; }
+.cms-frame--portrait .cms-frame-box img { max-height: 320px; }
+.cms-portrait {
+  display: grid;
+  gap: var(--sp-6);
+  margin: 0;
+}
+.cms-portrait-cut {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 160px;
+  height: 200px;
+  border-radius: 10px;
+  background: var(--parch);
+}
+.cms-portrait-cut img {
+  position: absolute;
+  max-width: none;
+}
 .cms-frame details {
   width: 100%;
 }
