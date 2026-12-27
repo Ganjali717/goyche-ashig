@@ -6,10 +6,13 @@ import { expect, test, type Page } from '@playwright/test';
 interface Card { displayName: string; image?: object }
 const svg = (w: number, h: number) => `<svg xmlns="http://www.w3.org/2000/svg" width="${String(w)}" height="${String(h)}"><rect width="100%" height="100%" fill="#777"/></svg>`;
 
-/** The first ashiq gets a portrait, the second a picture that is not cut yet. */
-async function withPhotos(page: Page) {
+/** The first ashiq gets a portrait, the second a picture that is not cut yet.
+ * The photos come when the returned function is called, not before. */
+async function withPhotos(page: Page): Promise<() => void> {
+  let release = () => {};
+  const come = new Promise<void>((resolve) => { release = resolve; });
   await page.route('**/test-photo/**', async (r) => {
-    await new Promise((x) => setTimeout(x, 300));
+    await come;
     await r.fulfill({ contentType: 'image/svg+xml', body: r.request().url().includes('wide') ? svg(1600, 600) : svg(640, 800) });
   });
   const pic = (srcs: object[]) => ({ srcs, alt: 'Portret', caption: '', author: 'A. Müəllif', license: 'CC BY 4.0', licenseUrl: null, sourceUrl: null });
@@ -22,17 +25,22 @@ async function withPhotos(page: Page) {
     });
     await r.fulfill({ response: res, json: body });
   });
+  return release;
 }
 
 for (const width of [1440, 390]) {
   test(`the list of ashiqs: one ratio, no jump, initials ${String(width)}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await withPhotos(page);
+    const photosCome = await withPhotos(page);
     await page.goto('/ashiqlar');
     const cards = page.locator('.people .medallion');
     await expect(cards.first()).toBeVisible();
     const ratios = () => cards.evaluateAll((all) => all.map((e) => { const r = e.getBoundingClientRect(); return { ratio: Math.round((r.height / r.width) * 100), top: Math.round(r.top + scrollY) }; }));
+    // The letters are in their own face, so only the photos can move anything.
+    await page.evaluate(() => document.fonts.ready);
     const early = await ratios();
+    expect(await page.locator('.people .medallion img').first().evaluate((x) => (x as HTMLImageElement).naturalWidth)).toBe(0);
+    photosCome();
     expect(early.length).toBeGreaterThan(2);
     expect(new Set(early.map((x) => x.ratio))).toEqual(new Set([125]));
     await expect.poll(() => page.locator('.people .medallion img').evaluateAll((all) => all.every((x) => (x as HTMLImageElement).naturalWidth > 0))).toBe(true);
