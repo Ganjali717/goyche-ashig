@@ -135,6 +135,7 @@ curl -s https://staging.goycheashig.az/api/v1/config        # {"turnstileSiteKey
 - Удалите строку `127.0.0.1 staging.goycheashig.az` из `hosts`, если добавляли её для туннеля.
 
 ## 9. Первый деплой prod — только после проверки staging (раздел 10)
+Полный порядок запуска (почта, перенос контента, бэкапы): `runbook-prod-launch.md`.
 1. R2-токен prod: `goyce-public`, `goyce-protected`, `goyce-masters`, `goyce-quarantine` — Object Read & Write, только эти четыре.
 2. Ключи — на сервер (скрытый ввод):
    ```bash
