@@ -153,7 +153,7 @@ REL=$RELEASES/$SHA
 if [[ ! -d "$REL" ]]; then
   # Only the paths this commit has (older commits lack research/media etc.).
   parts=()
-  for p in infra/compose infra/caddy scripts/postgres-init research/wiki-goyce-ashiqs/data research/goyce-elmi-irs/data research/media; do
+  for p in infra/compose infra/caddy scripts/postgres-init research/wiki-goyce-ashiqs/data research/goyce-elmi-irs/data research/media research/goyce-seirler/data; do
     if git -C "$MIRROR" cat-file -e "$SHA:$p" 2>/dev/null; then parts+=("$p"); fi
   done
   rm -rf "$REL.tmp"; mkdir -p "$REL.tmp"
