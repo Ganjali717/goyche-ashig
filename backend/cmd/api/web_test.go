@@ -83,7 +83,12 @@ func TestWebHeadSEOOverride(t *testing.T) {
 		} else {
 			seen[m[1]] = p
 		}
-		if !strings.Contains(b, `property="og:image" content="https://goycheashig.az/share.jpg"`) {
+		// An ashiq has a card of its own (Ganjali 27.12), the rest that of the site.
+		want := `property="og:image" content="https://goycheashig.az/share.jpg"`
+		if slug, ok := strings.CutPrefix(p, "/ashiq/"); ok {
+			want = `property="og:image" content="https://goycheashig.az/og/ashiq/` + slug + `.jpg?v=`
+		}
+		if !strings.Contains(b, want) {
 			t.Errorf("%s has no picture", p)
 		}
 	}

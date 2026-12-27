@@ -21,6 +21,17 @@ func withPictures[T any](ctx context.Context, c *Catalog, items []T) error {
 			return err
 		}
 	}
+	if err := fillPictures(ctx, c, items); err != nil {
+		return err
+	}
+	if ashiqs, ok := any(items).([]domain.Ashiq); ok {
+		return withPortraits(ctx, c, ashiqs)
+	}
+	return nil
+}
+
+// fillPictures fills the pictures that come from the media library.
+func fillPictures[T any](ctx context.Context, c *Catalog, items []T) error {
 	want := map[string][]*domain.Editorial{}
 	var ids []string
 	for i := range items {

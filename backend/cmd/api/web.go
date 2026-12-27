@@ -137,10 +137,16 @@ func openWeb(dir, baseURL string, c *service.Catalog, seo func(context.Context, 
 		}},
 		{Pattern: "/ashiqlar", Module: page("AshiqsPage"), Head: static("ashiqs")},
 		{Pattern: "/ashiqlar/ustad-sagird", Module: page("LineagePage"), Head: static("lineage")},
-		{Pattern: "/ashiq/{slug}", Module: page("AshiqPage"), Head: detail(func(ctx context.Context, s string) (string, string, *domain.Picture, error) {
-			a, err := c.Ashiq(ctx, s)
-			return a.DisplayName, join(a.DisplayName, azOnly(ctx, roles[string(a.Role)]), a.Period, first(a.Places)), a.Picture, err
-		})},
+		{Pattern: "/ashiq/{slug}", Module: page("AshiqPage"), Head: func(ctx context.Context, p map[string]string) (web.Head, bool) {
+			image := ""
+			h, ok := detail(func(ctx context.Context, s string) (string, string, *domain.Picture, error) {
+				a, err := c.Ashiq(ctx, s)
+				image = ogPrefix + a.Slug + ".jpg?v=" + ogVersion(a)
+				return a.DisplayName, join(a.DisplayName, azOnly(ctx, roles[string(a.Role)]), a.Period, first(a.Places)), nil, err
+			})(ctx, p)
+			h.Image = absolute(baseURL, image)
+			return h, ok
+		}},
 		{Pattern: "/ashiq-aletleri", Module: page("InstrumentsPage"), Head: static("instruments")},
 		{Pattern: "/ashiq-geyimi", Module: page("DressPage"), Head: static("dress")},
 		{Pattern: "/ashiq-aletleri/{slug}", Module: page("InstrumentPage"), Head: detail(func(ctx context.Context, s string) (string, string, *domain.Picture, error) {

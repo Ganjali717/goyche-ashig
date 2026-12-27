@@ -407,46 +407,6 @@
   color: var(--muted);
   font-size: 0.9375rem;
 }
-.medallion {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  border-radius: 18px;
-}
-.medallion.none {
-  display: grid;
-  place-items: center;
-}
-.art-teal.medallion { background: var(--teal); }
-.art-pom.medallion { background: var(--pom); }
-.art-gold.medallion { background: var(--gold); }
-.art-night.medallion { background: var(--teal2); color: var(--on); }
-.art-parch.medallion { background: var(--night); color: var(--gold2); }
-.medallion-buta {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 78px;
-  height: 78px;
-}
-.medallion-buta .buta {
-  position: absolute;
-  inset: 0;
-  background: currentColor;
-  opacity: 0.28;
-  transform: rotate(10deg);
-}
-.medallion-buta b {
-  position: relative;
-  font: 600 2.75rem / 1 var(--serif);
-}
-.medallion small {
-  position: absolute;
-  right: var(--sp-12);
-  bottom: var(--sp-10);
-  font-size: 0.875rem;
-}
 .tile {
   display: flex;
   flex-direction: column;
@@ -758,19 +718,7 @@
   color: var(--link);
   text-decoration: underline;
 }
-.mini-glyph {
-  flex: none;
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--teal);
-  color: var(--gold2);
-  font-family: var(--serif);
-  font-size: 0.9375rem;
-  font-weight: 700;
-}
+.mini-glyph { width: 36px; height: 36px; font-size: 1rem; }
 
 /* Tabs */
 .tabs {
@@ -1727,6 +1675,7 @@ a.pill {
   padding: var(--sp-16) 0;
   border-bottom: 1px solid var(--line);
 }
+.hits li:has(> .face) { grid-template-columns: 44px 90px minmax(0, 1fr); }
 .hit-kind {
   padding-top: var(--sp-6);
   color: var(--link);
@@ -1841,6 +1790,8 @@ a.pill {
 }
 @media (max-width: 560px) {
   .hits li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hits li:has(> .face) { grid-template-columns: 44px minmax(0, 1fr); column-gap: var(--sp-12); }
+  .hits .face { grid-row: span 2; }
   .about-cards { grid-template-columns: minmax(0, 1fr); }
   .search-form { padding-left: var(--sp-16); }
   .search-form button { padding: 0 var(--sp-14); }

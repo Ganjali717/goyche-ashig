@@ -4,15 +4,14 @@ import { paths } from '../../app/paths';
 import { CardGrid } from './CardGrid';
 import { CardMarks } from './CardMarks';
 import { Medallion } from './Medallion';
-import { toneAt } from './tone';
 
-/** Ashiqs a record names, as medallions. The reference has no portrait. */
+/** Ashiqs a record names, as medallions. */
 export function PeopleRefs({ items }: { items: AshiqRef[] }) {
   return (
     <CardGrid>
-      {items.map((a, i) => (
+      {items.map((a) => (
         <article key={a.slug} className="person">
-          <Medallion letter={a.glyph} tone={toneAt(i)} sizes="200px" bare />
+          <Medallion image={a.image} name={a.displayName} sizes="200px" bare />
           <h3>
             <Link className="card-link" to={paths.ashiq(a.slug)}>
               {a.displayName}

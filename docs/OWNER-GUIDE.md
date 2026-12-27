@@ -145,6 +145,15 @@ Dərc üçün hamısına **Hüquq** seçilməlidir. **Mənbə** məsləhətdir: 
 
 **Şəkil:** materialda **Kitabxanadan seç** və ya faylı atın. Şəklin üstünə basmaq əsas nöqtəni, sürükləmək kəsimi seçir. Faylın özü dəyişmir. **Şəklin təsviri** sahəsini mütləq doldurun: görməyənlər üçündür.
 
+**Aşığın portreti:** bütün portretlər saytda eyni kadrda görünür (4:5), üz özü tapılır.
+
+1. Aşığı açın, **Portret** sahəsində şəkil seçin.
+2. Yanda «Saytda belə görünür» kadrına baxın.
+3. Üz düz deyilsə, nöqtəni üzün üstünə çəkin. Yaxınlaşdırmaq üçün şəkildə hissəni işarələyin.
+4. **Yadda saxla** basın. Saytdakı kadr bir dəqiqəyə yenilənir.
+
+Portret seçilməyibsə, «Tarixi fotoşəkillər»dəki açıq lisenziyalı şəkil göstərilir. O da yoxdursa, sazlı fiqur və adın baş hərfləri görünür.
+
 ### Hüquq: faylı kim görür
 
 Faylın kimə açıq olduğunu **Hüquq** sahəsi həll edir. Əmin deyilsinizsə, «Açıq giriş» seçməyin.

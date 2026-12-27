@@ -25,7 +25,11 @@ export E2E_API_BIN="$work/api" E2E_API_LOG="$work/api.log"
 "$work/api" reference sync
 "$work/api" dev users
 # With an object store (S3_*), large uploads are tested too (upload.pw.ts).
-if [ -n "${S3_ENDPOINT:-}" ]; then "$work/api" storage init; export E2E_S3=1; fi
+if [ -n "${S3_ENDPOINT:-}" ]; then
+	export MEDIA_PUBLIC_BASE="$S3_ENDPOINT/goyce-public" QUARANTINE_DIR="$work/quarantine"
+	"$work/api" storage init
+	export E2E_S3=1
+fi
 
 # The public forms ask Cloudflare. Its documented test keys always pass, but
 # the check itself needs the network: without it that test is skipped.

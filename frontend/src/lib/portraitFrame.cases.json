@@ -1,0 +1,19 @@
+[
+  {"name": "wide, focus in the middle", "w": 1600, "h": 900, "focus": {"x": 50, "y": 50}, "rect": [440, 0, 720, 900]},
+  {"name": "wide, focus at the left edge", "w": 1600, "h": 900, "focus": {"x": 0, "y": 50}, "rect": [0, 0, 720, 900]},
+  {"name": "wide, focus at the right edge", "w": 1600, "h": 900, "focus": {"x": 100, "y": 50}, "rect": [880, 0, 720, 900]},
+  {"name": "tall, nothing known", "w": 800, "h": 2000, "rect": [0, 250, 800, 1000]},
+  {"name": "tall, focus at the top", "w": 800, "h": 2000, "focus": {"x": 50, "y": 0}, "rect": [0, 0, 800, 1000]},
+  {"name": "tall, focus at the bottom", "w": 800, "h": 2000, "focus": {"x": 50, "y": 100}, "rect": [0, 1000, 800, 1000]},
+  {"name": "already 4:5", "w": 800, "h": 1000, "focus": {"x": 10, "y": 90}, "rect": [0, 0, 800, 1000]},
+  {"name": "smaller than the smallest size", "w": 189, "h": 252, "rect": [0, 0, 189, 236]},
+  {"name": "a strip", "w": 3000, "h": 100, "focus": {"x": 50, "y": 50}, "rect": [1460, 0, 80, 100]},
+  {"name": "face: the head takes its share", "w": 2000, "h": 2000, "face": {"x": 50, "y": 40, "size": 20}, "rect": [467, 200, 1067, 1333]},
+  {"name": "face near the top", "w": 2000, "h": 2000, "face": {"x": 50, "y": 10, "size": 20}, "rect": [467, 0, 1067, 1333]},
+  {"name": "face too large for its share", "w": 1000, "h": 1000, "face": {"x": 50, "y": 50, "size": 60}, "rect": [100, 0, 800, 1000]},
+  {"name": "tiny face: no closer than 240 px", "w": 2000, "h": 2000, "face": {"x": 50, "y": 50, "size": 4}, "rect": [880, 865, 240, 300]},
+  {"name": "focus moved on the same face keeps its scale", "w": 2000, "h": 2000, "focus": {"x": 52, "y": 40}, "face": {"x": 50, "y": 40, "size": 20}, "rect": [507, 200, 1067, 1333]},
+  {"name": "focus on somebody else: the found face says nothing", "w": 2000, "h": 2000, "focus": {"x": 90, "y": 40}, "face": {"x": 10, "y": 40, "size": 20}, "rect": [400, 0, 1600, 2000]},
+  {"name": "marked part: the smallest frame that holds it", "w": 2000, "h": 2000, "focus": {"x": 50, "y": 50}, "crop": {"x": 40, "y": 25, "w": 20, "h": 50}, "rect": [600, 500, 800, 1000]},
+  {"name": "marked part without a focus", "w": 2000, "h": 2000, "crop": {"x": 0, "y": 0, "w": 40, "h": 10}, "rect": [0, 0, 800, 1000]}
+]

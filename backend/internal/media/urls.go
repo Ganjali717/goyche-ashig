@@ -7,6 +7,7 @@ import (
 
 	"github.com/Ganjali717/aze-saz/backend/internal/domain"
 	"github.com/Ganjali717/aze-saz/backend/internal/mediaurl"
+	"github.com/Ganjali717/aze-saz/backend/internal/portrait"
 	"github.com/Ganjali717/aze-saz/backend/internal/storage"
 )
 
@@ -117,4 +118,19 @@ func (u URLs) For(ctx context.Context, items []domain.MediaAsset) (map[string]*d
 		}
 	}
 	return out, nil
+}
+
+// Portrait returns the addresses of a portrait for visitors: by the rights of
+// its picture now, whatever they were when it was made.
+func (u URLs) Portrait(r domain.Rights, bucket string, files []portrait.File) []domain.ImageSrc {
+	if bucket == "" || bucket != WebBucket(u.Buckets, r) {
+		return nil
+	}
+	var out []domain.ImageSrc
+	for _, f := range files {
+		if url := u.url(r, f.Key, 0); url != "" {
+			out = append(out, domain.ImageSrc{URL: url, Mime: f.Mime, Width: f.Width, Height: f.Height})
+		}
+	}
+	return out
 }

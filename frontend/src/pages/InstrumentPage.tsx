@@ -83,7 +83,7 @@ function About({ of: ins }: { of: InstrumentDetail }) {
       {ins.history && <Part id="tarix" title={t('instruments.history')}><div className="prose">{ins.history}</div></Part>}
       {ins.media.length > 0 && <Part id="media" title={t('instruments.media')}><div className="grid g3">{ins.media.map((m, i) => <MediaCard key={m.id} media={m} tone={toneAt(i)} />)}</div></Part>}
       {ins.havas.length > 0 && <Part id="havalar" title={t('instruments.havas')}><div className="grid g3">{ins.havas.map((h, i) => <HavaCard key={h.id} hava={h} tone={toneAt(i)} />)}</div></Part>}
-      {ins.ashiqs.length > 0 && <Part id="asiqlar" title={t('instruments.ashiqs')}><div className="people">{ins.ashiqs.map((a, i) => <AshiqCard key={a.id} ashiq={a} tone={toneAt(i)} />)}</div></Part>}
+      {ins.ashiqs.length > 0 && <Part id="asiqlar" title={t('instruments.ashiqs')}><div className="people">{ins.ashiqs.map((a) => <AshiqCard key={a.id} ashiq={a} />)}</div></Part>}
       <SourcesPart of={ins} />
     </>
   );

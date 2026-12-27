@@ -154,6 +154,7 @@ var CMSRoutes = []CMSRoute{
 	{Method: "DELETE", Pattern: "/cms/folders/{id}", handler: (*api).cmsDeleteFolder},
 	{Method: "GET", Pattern: "/cms/media/{id}/usage", handler: (*api).cmsMediaUsage},
 	{Method: "GET", Pattern: "/cms/media/{id}/thumb", handler: (*api).cmsMediaThumb},
+	{Method: "GET", Pattern: "/cms/ashiq/{id}/portrait", handler: (*api).cmsPortrait},
 	{Method: "GET", Pattern: "/cms/media/{id}/original", handler: (*api).cmsMediaPresign},
 }
 

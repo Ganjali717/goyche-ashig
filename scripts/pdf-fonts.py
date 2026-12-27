@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Puts the Inter faces of the site (latin, latin-ext, cyrillic) into one TTF
 each for the PDF export: backend/internal/export/assets. Run after a change of
-@fontsource/inter. Needs fonttools and brotli."""
+@fontsource/inter. Needs fonttools and brotli. The heading face for the link
+pictures of ashiqs (backend/internal/sharecard) is put together the same way."""
 import pathlib
 import tempfile
 
@@ -12,11 +13,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FROM = ROOT / 'frontend/node_modules/@fontsource/inter/files'
 TO = ROOT / 'backend/internal/export/assets'
 
-for weight, name in ((400, 'regular'), (700, 'bold')):
+SERIF = ROOT / 'frontend/node_modules/@fontsource/cormorant-garamond/files'
+
+
+def whole_face(files, to):
     parts, seen = [], set()
     with tempfile.TemporaryDirectory() as tmp:
-        for s in ('latin', 'latin-ext', 'cyrillic'):
-            font = TTFont(FROM / f'inter-{s}-{weight}-normal.woff2')
+        for n, file in enumerate(files):
+            font = TTFont(file)
             font.flavor = None
             opts = subset.Options(layout_features=[], hinting=False, notdef_outline=True, glyph_names=False)
             cut = subset.Subsetter(opts)
@@ -27,9 +31,16 @@ for weight, name in ((400, 'regular'), (700, 'bold')):
             for t in ('GSUB', 'GPOS', 'GDEF', 'STAT', 'DSIG', 'meta'):
                 if t in font:
                     del font[t]
-            path = f'{tmp}/{s}.ttf'
+            path = f'{tmp}/{n}.ttf'
             font.save(path)
             parts.append(path)
-        whole = merge.Merger().merge(parts)
-        whole.save(TO / f'inter-{name}.ttf')
-    print(name, len(seen), 'characters', (TO / f'inter-{name}.ttf').stat().st_size // 1024, 'KB')
+        merge.Merger().merge(parts).save(to)
+    print(to.name, len(seen), 'characters', to.stat().st_size // 1024, 'KB')
+
+
+for weight, name in ((400, 'regular'), (700, 'bold')):
+    whole_face([FROM / f'inter-{s}-{weight}-normal.woff2' for s in ('latin', 'latin-ext', 'cyrillic')], TO / f'inter-{name}.ttf')
+whole_face([SERIF / 'cormorant-garamond-latin-600-normal.woff2',
+            ROOT / 'frontend/src/assets/fonts/cormorant-garamond-az-600-normal.woff2',
+            SERIF / 'cormorant-garamond-latin-ext-600-normal.woff2',
+            SERIF / 'cormorant-garamond-cyrillic-600-normal.woff2'], ROOT / 'backend/internal/sharecard/assets/serif.ttf')

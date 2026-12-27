@@ -41,6 +41,9 @@ type MediaOptions struct {
 	Thumb func(ctx context.Context, mediaID string, width int) (bucket, key string, err error)
 	// Original returns the bucket and key of an item's master file.
 	Original func(ctx context.Context, mediaID string) (bucket, key string, err error)
+	// Portrait returns what the CMS shows beside the picture of an ashiq:
+	// the gallery picture that stands in and the found face.
+	Portrait func(ctx context.Context, ashiqID, sourceID string) (any, error)
 	// Uploads takes large files in parts; nil = off.
 	Uploads *uploads.Service
 	// Scan returns the virus scan's verdict on the original (media.Scan…).
@@ -273,6 +276,24 @@ func (a *api) cmsMediaJob(w http.ResponseWriter, r *http.Request, p cms.Principa
 		return
 	}
 	writeJSON(w, http.StatusOK, job)
+}
+
+// cmsPortrait answers with an empty object where there is no object store.
+func (a *api) cmsPortrait(w http.ResponseWriter, r *http.Request, p cms.Principal) {
+	if err := cms.Require(p, cms.ActRead); err != nil {
+		a.cmsFail(w, r, err)
+		return
+	}
+	if a.opts.Media == nil || a.opts.Media.Portrait == nil {
+		writeJSON(w, http.StatusOK, map[string]any{"gallery": nil, "face": nil, "looked": false, "width": 0, "height": 0})
+		return
+	}
+	v, err := a.opts.Media.Portrait(r.Context(), r.PathValue("id"), r.URL.Query().Get("picture"))
+	if err != nil {
+		a.cmsFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, v)
 }
 
 // cmsMediaThumb sends the picture of a media item in any workflow state, for

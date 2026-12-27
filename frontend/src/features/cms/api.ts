@@ -217,6 +217,7 @@ export const cmsKeys = {
   item: (kind: string, id: string) => ['cms', 'item', kind, id] as const,
   audit: (kind: string, id: string) => ['cms', 'audit', kind, id] as const,
   users: ['cms', 'users'] as const,
+  portrait: (ashiq: string, picture: string) => ['cms', 'portrait', ashiq, picture] as const,
   submissions: (form: string, status: string) => ['cms', 'submissions', form, status] as const,
   featured: ['cms', 'featured'] as const,
   ashiqWeek: ['cms', 'ashiq-week'] as const,

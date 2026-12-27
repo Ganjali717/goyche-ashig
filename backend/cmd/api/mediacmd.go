@@ -60,6 +60,8 @@ func mediaCmd(ctx context.Context, cfg config.Config, logger *slog.Logger, args 
 		return demoMedia(ctx, ms, pool, logger)
 	case "research":
 		return mediaResearch(ctx, cfg, ms, logger)
+	case "portraits":
+		return portraitsCmd(ctx, ms, args[1:], os.Stdout)
 	case "worker":
 		// The media worker on its own (compose service "media-worker", M4.1):
 		// one job at a time, queue in PostgreSQL, ffmpeg memory counted

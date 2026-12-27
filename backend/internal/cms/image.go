@@ -64,6 +64,14 @@ func (s *Service) applyImage(ctx context.Context, kind domain.Kind, fields map[s
 		return ValidationError{"fields do not match the item type"}
 	}
 	m, err := s.content.Get(ctx, domain.KindMedia, x.MediaID)
+	if err != nil && kind == domain.KindAshiq {
+		// The portrait may also be a free picture of the gallery (Ganjali
+		// 27.12); its frame is then chosen here like that of any other.
+		if _, gerr := s.content.Get(ctx, domain.KindImage, x.MediaID); gerr == nil {
+			fields["image"] = x
+			return nil
+		}
+	}
 	if err != nil {
 		return ValidationError{fmt.Sprintf("no media with id %s", x.MediaID)}
 	}
