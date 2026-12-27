@@ -121,6 +121,15 @@ done
 exec 9>"/opt/goyce/deploy/.lock"
 flock -w 600 9 || die "another deploy is running"
 
+# --- Disk: refuse early rather than fail later on postgres (EM 27.12) -----------
+MIN_FREE_GB=${MIN_FREE_GB:-3}
+free_gb() { local d=/var/lib/docker; [[ -d $d ]] || d=/; df -Pk "$d" 2>/dev/null | awk 'NR==2 {printf "%d", $4/1048576}'; }
+if (( $(free_gb) < MIN_FREE_GB )); then
+  log "only $(free_gb) GB free — removing old images first (goyce-image-gc)"
+  /usr/local/sbin/goyce-image-gc || true
+  (( $(free_gb) >= MIN_FREE_GB )) || die "disk almost full: $(free_gb) GB free, need ${MIN_FREE_GB} GB. Run: sudo /usr/local/sbin/goyce-disk-check — then see docs/infra/runbook-i2.md «Диск заполнен»"
+fi
+
 # --- Release: compose files of exactly this commit, only from main or a v* tag --
 [[ -d "$MIRROR" ]] || git clone -q --mirror "$REPO_URL" "$MIRROR"
 git -C "$MIRROR" fetch -q --prune origin '+refs/heads/main:refs/heads/main' '+refs/tags/v*:refs/tags/v*'
@@ -187,6 +196,7 @@ rollback() {
     log "rolling back to $(basename "$PREV_REL")"
     compose "$PREV_REL" "$PREV_IMAGES" up -d --remove-orphans || true
     if wait_healthy "$PREV_REL" "$PREV_IMAGES"; then log "rollback healthy"; else log "rollback NOT healthy — check by hand"; fi
+    /usr/local/sbin/goyce-image-gc >/dev/null 2>&1 || true
   else
     log "no previous release to roll back to"
   fi
@@ -230,12 +240,6 @@ fi
 printf 'sha=%s\napi=%s\nworker=%s\ndeployed_at=%s\n' "$SHA" "$API_DIGEST" "$WORKER_DIGEST" "$(date -u +%FT%TZ)" > "$STATE/current"
 log "healthy — $SHA is live"
 
-# Housekeeping: keep the last 5 releases per environment; unused images are
-# removed (a rollback pulls its digest again from GHCR).
-find "$STATE" -maxdepth 1 -name 'images.*.env' -printf '%T@ %p\n' | sort -rn | tail -n +6 | cut -d' ' -f2- | while read -r f; do
-  s=${f##*/images.}; s=${s%.env}
-  rm -f "$f"
-  # A release dir is shared by both environments: keep it while either still lists it.
-  if ! compgen -G "/opt/goyce/deploy/*/images.$s.env" >/dev/null; then rm -rf "${RELEASES:?}/$s"; fi
-done
-docker image prune -f >/dev/null || true
+# Housekeeping: the newest 3 releases of each environment stay (images and
+# dirs, so a rollback needs no download); older ones go (goyce-image-gc).
+/usr/local/sbin/goyce-image-gc || log "WARNING: image cleanup failed (deploy is fine; the daily goyce-disk-check retries)"

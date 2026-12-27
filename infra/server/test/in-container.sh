@@ -104,6 +104,55 @@ ok "promote refuses without prod"       bash -c '/usr/local/sbin/goyce-promote-c
 out=$(printf 'x\n' | /usr/local/sbin/goyce-set-secret backup OFFSITE_BUCKET)
 ok "set-secret knows the backup file"   grep -q '^OFFSITE_BUCKET=x$' /etc/goyce/backup.env
 
+echo "== disk: image cleanup, deploy refusal, daily check (goyce-image-gc, 95-disk)"
+FAKES=/opt/goyce/infra/server/test/fakes
+G=/tmp/gc; rm -rf $G; mkdir -p $G/fd $G/deploy/{prod,staging,releases}
+: > $G/fd/images; : > $G/fd/containers
+dg() { printf 'sha256:%064x' "$1"; }
+i=0
+for env in prod staging; do
+  for n in 1 2 3 4 5 6; do
+    i=$((i + 1)); sha=$(printf '%040x' $i)
+    printf 'API_IMAGE=ghcr.io/ganjali717/goyche-ashig-api@%s\nWORKER_IMAGE=ghcr.io/ganjali717/goyche-ashig-worker@%s\n' "$(dg $((i*2)))" "$(dg $((i*2+1)))" > "$G/deploy/$env/images.$sha.env"
+    touch -d "2026-12-0$n" "$G/deploy/$env/images.$sha.env"
+    mkdir -p "$G/deploy/releases/$sha"
+    echo "ghcr.io/ganjali717/goyche-ashig-api|<none>|$(dg $((i*2)))|id-a$i" >> $G/fd/images
+    echo "ghcr.io/ganjali717/goyche-ashig-worker|<none>|$(dg $((i*2+1)))|id-w$i" >> $G/fd/images
+  done
+  printf 'sha=%s\n' "$sha" > $G/deploy/$env/current
+done
+{ echo "ghcr.io/ganjali717/aze-saz-api|<none>|$(dg 900)|id-old"
+  echo "ghcr.io/ganjali717/goyche-ashig-api|<none>|$(dg 901)|id-used"
+  echo "postgres|<none>|$(dg 902)|id-pg"
+  echo "caddy|2|$(dg 903)|id-caddy"
+  echo "<none>|<none>|<none>|id-dangling"; } >> $G/fd/images
+echo "c1 id-used" > $G/fd/containers
+PATH=$FAKES:$PATH FAKE_DOCKER=$G/fd GOYCE_DEPLOY_BASE=$G/deploy /usr/local/sbin/goyce-image-gc > /tmp/gc.log 2>&1 || { cat /tmp/gc.log; fail "goyce-image-gc"; }
+ok "3+3 release files remain"           test "$(find $G/deploy/prod $G/deploy/staging -name 'images.*.env' | wc -l)" = 6
+ok "3+3 release dirs remain"            test "$(find $G/deploy/releases -mindepth 1 -maxdepth 1 | wc -l)" = 6
+r12=$(printf '%040x' 12) r4=$(printf '%040x' 4) r3=$(printf '%040x' 3)
+ok "newest releases kept"               test -d "$G/deploy/releases/$r12" -a -d "$G/deploy/releases/$r4" -a ! -d "$G/deploy/releases/$r3"
+ok "images of 3+3 releases kept"        test "$(grep -c '^ghcr.io/ganjali717/goyche-ashig-' $G/fd/images)" = 13
+ok "image used by a container kept"     grep -q '|id-used$' $G/fd/images
+ok "old aze-saz image removed"          bash -c "! grep -q '|id-old$' $G/fd/images"
+ok "foreign images untouched"           grep -q '|id-pg$' $G/fd/images
+ok "caddy untouched"                    grep -q '|id-caddy$' $G/fd/images
+ok "dangling image removed"             bash -c "! grep -q '|id-dangling$' $G/fd/images"
+
+FD=$G/fd2; mkdir -p $FD; : > $FD/images; : > $FD/containers
+out=$(PATH=$FAKES:$PATH FAKE_DOCKER=$FD FAKE_DF_AVAIL_KB=1048576 GOYCE_REPO_URL=/nonexistent \
+      /usr/local/sbin/goyce-deploy staging "$(printf '%040x' 1)" "$(dg 1)" "$(dg 2)" 2>&1 || true)
+ok "deploy refused below 3 GB free"     grep -q "disk almost full: 1 GB free, need 3 GB" <<<"$out"
+out=$(PATH=$FAKES:$PATH FAKE_DOCKER=$FD FAKE_DF_AVAIL_KB=10485760 GOYCE_REPO_URL=/nonexistent \
+      /usr/local/sbin/goyce-deploy staging "$(printf '%040x' 1)" "$(dg 1)" "$(dg 2)" 2>&1 || true)
+ok "deploy goes on with enough space"   bash -c "! grep -q 'disk almost full' <<<\"\$1\"" _ "$out"
+
+ok "disk check installed"               test -x /usr/local/sbin/goyce-disk-check -a -f /etc/systemd/system/goyce-disk-check.timer
+PATH=$FAKES:$PATH FAKE_DOCKER=$FD FAKE_DF_PCT=85 /usr/local/sbin/goyce-disk-check >/dev/null 2>&1 && fail "disk check must fail above 80 %"
+ok "DISK WARNING in goyce-backup status" bash -c "/usr/local/sbin/goyce-backup status | grep -q 'disk .*DISK WARNING 85%'"
+PATH=$FAKES:$PATH FAKE_DOCKER=$FD FAKE_DF_PCT=23 /usr/local/sbin/goyce-disk-check >/dev/null 2>&1 || fail "disk check at 23 %"
+ok "disk OK after cleanup"              bash -c "/usr/local/sbin/goyce-backup status | grep -q 'disk .*OK 23%'"
+
 echo "== versions"
 # shellcheck source=/dev/null
 . /etc/os-release; echo "  $PRETTY_NAME"

@@ -2,7 +2,7 @@
 # Daily backups of the portal (EM 27.12, final stage C.7).
 #   sudo /usr/local/sbin/goyce-backup run      # timer goyce-backup.timer, daily 03:10 UTC
 #   sudo /usr/local/sbin/goyce-backup verify   # timer goyce-backup-verify.timer, Sundays 05:10 UTC
-#   sudo /usr/local/sbin/goyce-backup status   # last results
+#   sudo /usr/local/sbin/goyce-backup status   # last results (and the disk: goyce-disk-check)
 #   sudo /usr/local/sbin/goyce-backup init     # once: creates the restic repository
 # run:    goyce-db-backup prod and staging (local dump + restore check, 14 kept)
 #         → restic snapshot of /var/backups/goyce to the off-site bucket, kept
@@ -50,7 +50,7 @@ restic() { # restic <extra docker args…> -- <restic args…>
 
 case "$CMD" in
   status)
-    for f in prod staging offsite masters verify; do
+    for f in prod staging offsite masters verify disk; do
       printf '%-8s %s\n' "$f" "$(cat "$STATE/$f.last" 2>/dev/null || echo 'never')"
     done
     offsite_ready || echo "off-site: not configured ($CONF)"

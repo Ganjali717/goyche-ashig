@@ -1,0 +1,42 @@
+#!/bin/bash
+# Daily disk insurance (EM 27.12), timer goyce-disk-check.timer:
+#   sudo /usr/local/sbin/goyce-disk-check          # clean + check (what the timer runs)
+#   sudo /usr/local/sbin/goyce-disk-check status   # last result only
+# Clean: goyce-image-gc as deploy (old portal images and releases beyond 3+3,
+# dangling images). Check: use of / and of the Docker root; above $LIMIT % →
+# "DISK WARNING" in the result line, in `goyce-backup status`, and a warning in
+# the journal (journalctl -t goyce-disk-check). Exit 1 on warning, so the timer
+# unit shows as failed in `systemctl --failed`.
+# No e-mail: the mail Worker sends only its three signed CMS letters (password
+# reset, password changed, 2FA reset) and refuses any other text by design.
+# Result: /var/lib/goyce-backup/disk.last
+# Managed by infra/server/modules/95-disk.sh.
+set -euo pipefail
+LIMIT=${LIMIT:-80}
+STATE=/var/lib/goyce-backup
+[[ $EUID == 0 ]] || { echo "run with sudo" >&2; exit 2; }
+if [[ "${1:-}" == status ]]; then cat "$STATE/disk.last" 2>/dev/null || echo "never"; exit 0; fi
+
+if id deploy >/dev/null 2>&1; then
+  runuser -u deploy -- /usr/local/sbin/goyce-image-gc || echo "goyce-image-gc failed" >&2
+fi
+
+worst=0 report=""
+for d in / /var/lib/docker; do
+  [[ -d $d ]] || continue
+  read -r fs pct avail < <(df -Pk "$d" | awk 'NR==2 {gsub("%","",$5); printf "%s %s %d\n", $1, $5, $4/1048576}')
+  [[ " $report " == *" $fs:"* ]] && continue          # same filesystem already counted
+  report+="$fs:${pct}%:${avail}GB-free "
+  (( pct > worst )) && worst=$pct
+done
+install -d -m 700 "$STATE"
+if (( worst > LIMIT )); then
+  line="$(date -u +%FT%TZ) DISK WARNING ${worst}% used (limit ${LIMIT}%) ${report}— see runbook-i2.md «Диск заполнен»"
+  printf '%s\n' "$line" > "$STATE/disk.last"
+  logger -t goyce-disk-check -p user.warning "$line" 2>/dev/null || true
+  echo "$line" >&2
+  exit 1
+fi
+line="$(date -u +%FT%TZ) OK ${worst}% used ${report}"
+printf '%s\n' "$line" > "$STATE/disk.last"
+echo "$line"

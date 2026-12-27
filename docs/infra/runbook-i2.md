@@ -163,6 +163,33 @@ curl -s https://staging.goycheashig.az/api/v1/config        # {"turnstileSiteKey
 | Lighthouse | Chrome DevTools → Lighthouse → Mobile, страницы `/`, `/asiqlar`, одна страница ашыга | цифры — в `docs/quality/LIGHTHOUSE.md` (Developer) |
 | Форма обращения | сайт → форма → отправить с файлом до 90 MB | 201, Turnstile пройден (после правки site key) |
 
+## 11. Место на диске
+Сервер 38 ГБ, prod и staging на одном диске. 27.12 диск заполнили 124 старых образа (33 ГБ): staging-база не запустилась (`No space left on device`).
+
+**Что работает само:**
+- Каждый деплой (и откат) удаляет образы `goyche-ashig-*` / `aze-saz-*` и каталоги релизов старше трёх последних у prod и трёх у staging. Текущий релиз и образы запущенных контейнеров остаются, и откат на них не требует скачивания (`goyce-image-gc`). Чужие образы (postgres, caddy, clamav, rclone, restic) не трогаются. Висячие `<none>` удаляются.
+- Деплой не начинается, если свободно меньше 3 ГБ. Сначала он пробует убрать старые образы, а если места всё равно мало, останавливается с ошибкой «disk almost full … Run: sudo /usr/local/sbin/goyce-disk-check».
+- Каждый день в 02:40 UTC `goyce-disk-check.timer` делает ту же уборку и проверяет `df`. Если занято больше 80 %: строка `DISK WARNING` в `goyce-backup status`, предупреждение в журнале (`journalctl -t goyce-disk-check`), юнит в `systemctl --failed`. Письма нет: Worker почты отправляет только три подписанных письма CMS, другой текст он по замыслу не принимает.
+
+**Посмотреть:**
+```bash
+ssh goyce-prod 'df -h /; sudo docker system df; sudo /usr/local/sbin/goyce-backup status | grep disk'
+```
+
+### Диск заполнен — что делать
+1. Уборка (безопасно, по правилу 3+3):
+   ```bash
+   ssh goyce-prod 'sudo /usr/local/sbin/goyce-disk-check; df -h /'
+   ```
+   Что будет удалено, без удаления: `ssh goyce-prod 'sudo -u deploy /usr/local/sbin/goyce-image-gc --dry-run'`.
+2. Если мало до сих пор — кто занимает место:
+   ```bash
+   ssh goyce-prod 'sudo docker system df -v | head -40; sudo du -xh --max-depth=2 /var /opt /srv 2>/dev/null | sort -h | tail -15'
+   ```
+   Частые причины: логи (`journalctl --vacuum-size=500M`), локальные дампы `/var/backups/goyce` (хранится 14), кэш сборки (`docker builder prune -f`).
+3. Только если и это не помогло — `docker image prune -a --filter until=24h`. Эта команда удалит и образы прошлых релизов, так что откат будет скачивать их заново. Тома (`docker volume …`) — база и медиа — **не удалять**.
+4. После уборки повторить деплой (Actions → Re-run).
+
 ## Что уже сделано по HANDOVER §6
 - Бакеты карантина, CORS (оба домена) и правила жизненного цикла: `runbook-r2-setup.md` «Карантин…». `S3_QUARANTINE_BUCKET`: `runbook-deploy.md` §7.
 - ClamAV: файлы до 512 MB сканируются целиком (`--max-filesize/--max-scansize 512M` у одноразового `clamscan`). `StreamMaxLength` относится к `clamd`, а `clamd` у нас нет.

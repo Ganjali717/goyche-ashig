@@ -1,0 +1,11 @@
+# Managed by infra/server/modules/95-disk.sh
+[Unit]
+Description=Daily goyce disk check
+
+[Timer]
+OnCalendar=*-*-* 02:40:00
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
