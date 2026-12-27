@@ -15,7 +15,7 @@ Bu siyahı kod işi deyil: məzmuna redaksiya qərar verir. Siyahı saytın 27.1
 | Hava | 23 | **23** | — |
 | Məkan | 132 | **94** | 38-də koordinat |
 | Nəşr | 526 | **526** | — (305-i müəllifsiz) |
-| Şeir | 126 | 0 | mətn |
+| Şeir | 689 | **658** (+17 həcv) | mətn: 14 |
 | Səhifə | 2 | **2** | — |
 | Tarixi fotoşəkil | 27 | **27** | — |
 
@@ -38,7 +38,7 @@ Avtomatik əlavə olunan mənbə materialın **haradan götürüldüyünü** gö
 | 5 | «Tarixi fotoşəkillər»: mövzu və imza | 27 şəkil | cədvəli tərtibatçıya göndərin | #233 |
 | 6 | «Ruhani» və «Urfani»: ifaçı, tip, mənbə, lisenziya | 2 | Media | #235 |
 | 7 | İşləməyən xarici keçidlər | 18 | Materiallar → Nəşr | #242 |
-| 8 | Mətni olmayan şeirlər | 126 başlıq | Materiallar → Şeir | #223 |
+| 8 | Şeirlərin dərci | 675 mətn, 14 başlıq | Materiallar → Şeir | #223 |
 | 9 | Hava ilə aşıq arasında mənbəsiz əlaqə | 7 | Materiallar → Hava | #222 |
 | 10 | Aşıqların bioqrafiyası və portreti | 42 aşıq | Materiallar → Aşıq | — |
 | 11 | Zurna və nağara: hissələrin adı | 2 alət | Materiallar → Alət | — |
@@ -238,9 +238,17 @@ Hüquq portalın sahibindədir, «Açıq giriş» qalır (27.12.2026). Qalan iş
 | `wiki-novres-iman` | http://analoq.az/maraq/1612-novres-manaxtarmadi-qohumqardashellerim.html | sayt tapılmır |
 | `wiki-qara-namazov-el-celengi` | http://elibrary.bsu.az/kis/1603.pdf | sayt tapılmır |
 
-## 8. Mətni olmayan şeirlər (#223)
+## 8. Şeirlər (#223)
 
-Aşıq Ələsgərin 126 şeirinin başlığı var, mətni yoxdur. Saytda görünmürlər, yalnız paneldə var: **Materiallar** → **Şeir**.
+675 şeirin mətni var. **Dərcə hazır olanlar** → **Şeir** pəncərəsində **Etiket** seçin və bu sıra ilə dərc edin:
+
+- `mənbə: kitabla yoxlanılıb` — 329 şeir, kitabın səhifəsi göstərilib. Əvvəl bunları;
+- `mənbə: kitab, yoxlanılmayıb` — 193 şeir, kitabın adı var, mətn tutuşdurulmayıb;
+- `mənbə: yalnız Vikimənbə` — 153 şeir, çap mənbəyi tapılmayıb.
+
+17 həcv (`həcv` etiketi) bu pəncərədə yoxdur: hər birini açıb oxuyun və ayrıca dərc edin.
+
+14 başlığın mətni yoxdur: 12-si dastandır, 2-si təkrardır (təkrarları silin). Saytda görünmürlər, yalnız paneldə var: **Materiallar** → **Şeir**.
 
 1. Şeiri açın, mətni çap olunmuş kitabdan köçürün, sətir-sətir.
 2. **Mənbə** sahəsində kitabı və səhifəni göstərin.

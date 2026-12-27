@@ -113,6 +113,9 @@ func run(args []string) error {
 		}
 		return errors.New(usage)
 	case "content":
+		if len(args) > 0 && (args[0] == "pack" || args[0] == "add") {
+			return contentTransfer(ctx, cfg, logger, os.Stdin, os.Stdout, args)
+		}
 		if len(args) == 0 || args[0] != "ready" || len(args) > 2 || (len(args) == 2 && args[1] != "--dry-run") {
 			return errors.New(usage)
 		}

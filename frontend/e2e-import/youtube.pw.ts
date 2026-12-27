@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 // research/media/youtube-goyce.json → api import → the site (EM 23.12): the
@@ -9,13 +9,25 @@ interface Entry {
   title: string;
   havaSlug?: string | null;
 }
-const manifest = JSON.parse(readFileSync(new URL('../../research/media/youtube-goyce.json', import.meta.url), 'utf8')) as { items: Entry[] };
-const videos = manifest.items.filter((e) => e.source === 'youtube');
+const dir = new URL('../../research/media/', import.meta.url);
+const videos = readdirSync(dir)
+  .filter((f) => f.endsWith('.json'))
+  .flatMap((f) => (JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as { items: Entry[] }).items)
+  .filter((e) => e.source === 'youtube');
 const goycegulu = videos.filter((e) => e.havaSlug === 'goycegulu');
 
 test('every YouTube entry of the manifest has a card on /media', async ({ page }) => {
   expect(videos.length).toBeGreaterThan(0);
   await page.goto('/media');
+  const cards = page.locator('.grid.g3 > *');
+  const more = page.getByRole('button', { name: 'Daha çox göstər' });
+  await expect(cards.first()).toBeVisible();
+  while (await more.isVisible()) {
+    const n = await cards.count();
+    await more.click();
+    await expect.poll(() => cards.count()).toBeGreaterThan(n);
+  }
+  await expect(cards).toHaveCount(videos.length);
   for (const v of videos) await expect(page.getByRole('heading', { name: v.title, exact: true })).toBeVisible();
 });
 

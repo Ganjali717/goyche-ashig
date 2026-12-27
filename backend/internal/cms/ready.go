@@ -30,6 +30,8 @@ type ReadyKind struct {
 	Missing map[string]int `json:"missing"`
 	// NoAuthor: publications that would say «Müəllif göstərilməyib».
 	NoAuthor int `json:"noAuthor"`
+	// Held: complete, but published one by one only (see held).
+	Held int `json:"held"`
 }
 
 // ReadyItem is an item that may be published now.
@@ -39,6 +41,7 @@ type ReadyItem struct {
 	Workflow domain.Workflow `json:"workflow"`
 	NoSource bool            `json:"noSource"`
 	NoAuthor bool            `json:"noAuthor"`
+	Tags     []string        `json:"tags"`
 }
 
 // noAuthor: a publication that names no author. It does not block either.
@@ -59,6 +62,10 @@ type ReadyList struct {
 func waiting(it ItemSummary) bool {
 	return it.Workflow != domain.WfPublished && it.Workflow != domain.WfArchived && !it.IsSample
 }
+
+// held: an editor looks at a satirical poem and publishes it by hand. Taking
+// the label off puts it among the others.
+func held(tags []string) bool { return slices.Contains(tags, domain.TagSatire) }
 
 func needsSource(k domain.Kind) bool {
 	return k != domain.KindSource && k != domain.KindPage && k != domain.KindImage
@@ -89,6 +96,8 @@ func ReadyKinds(ctx context.Context, c Content) ([]ReadyKind, error) {
 			case it.Workflow == domain.WfPublished:
 				r.Published++
 			case !waiting(it):
+			case len(it.MissingRequired) == 0 && held(it.Tags):
+				r.Held++
 			case len(it.MissingRequired) == 0:
 				r.Ready++
 			default:
@@ -136,10 +145,10 @@ func (s *Service) ReadyItems(ctx context.Context, p Principal, kind domain.Kind)
 	}
 	cited := map[string]bool{}
 	for _, it := range items {
-		if !waiting(it) || len(it.MissingRequired) > 0 {
+		if !waiting(it) || len(it.MissingRequired) > 0 || held(it.Tags) {
 			continue
 		}
-		out.Items = append(out.Items, ReadyItem{ID: it.ID, Title: it.Title, Workflow: it.Workflow, NoSource: needsSource(kind) && len(it.SourceIDs) == 0, NoAuthor: noAuthor(it)})
+		out.Items = append(out.Items, ReadyItem{ID: it.ID, Title: it.Title, Workflow: it.Workflow, NoSource: needsSource(kind) && len(it.SourceIDs) == 0, NoAuthor: noAuthor(it), Tags: it.Tags})
 		for _, id := range it.SourceIDs {
 			cited[id] = true
 		}
@@ -173,6 +182,12 @@ func (s *Service) PublishReady(ctx context.Context, p Principal, kind domain.Kin
 	sources := 0
 	for _, id := range ids {
 		doc, err := s.content.Get(ctx, kind, id)
+		if err == nil {
+			var w Work
+			if w, err = s.content.Work(ctx, kind, id); err == nil && held(w.Tags) {
+				err = ValidationError{"satire is published one by one"}
+			}
+		}
 		if err == nil {
 			err = s.publishNow(ctx, p, doc)
 		}

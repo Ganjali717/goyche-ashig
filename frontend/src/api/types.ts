@@ -279,6 +279,8 @@ export interface Sourced {
   sources: Source[];
   /** The record names no source, and the page says so. */
   noSource: boolean;
+  /** Where in a source the record stands, by the source's id. */
+  sourcePages?: Record<string, string>;
 }
 
 /** A poem on its page. */

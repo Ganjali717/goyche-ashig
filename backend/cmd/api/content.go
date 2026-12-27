@@ -110,6 +110,7 @@ func packagesFor(name string, cfg config.Config, args []string) (dry bool, dirs,
 		dirs = packageDirs
 	}
 	dirs, mediaDirs = research.MediaDirs(dirs)
+	dirs = research.SiblingPackages(dirs)
 	return dry, dirs, mediaDirs, nil
 }
 
@@ -184,9 +185,9 @@ func contentReady(ctx context.Context, cfg config.Config, out io.Writer) error {
 		return fmt.Errorf("content ready: %w", err)
 	}
 	w := tabwriter.NewWriter(out, 0, 4, 2, ' ', 0)
-	_, _ = fmt.Fprintln(w, "kind\ttotal\tpublished\tready\tnot ready\twithout a source\twithout an author\tmissing")
+	_, _ = fmt.Fprintln(w, "kind\ttotal\tpublished\tready\tnot ready\twithout a source\twithout an author\tone by one\tmissing")
 	for _, k := range kinds {
-		_, _ = fmt.Fprintf(w, "%s\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n", k.Kind, k.Total, k.Published, k.Ready, k.NotReady, k.NoSource, k.NoAuthor, counts(k.Missing))
+		_, _ = fmt.Fprintf(w, "%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n", k.Kind, k.Total, k.Published, k.Ready, k.NotReady, k.NoSource, k.NoAuthor, k.Held, counts(k.Missing))
 	}
 	if err := w.Flush(); err != nil {
 		return err

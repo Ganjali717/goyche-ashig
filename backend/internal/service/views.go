@@ -142,6 +142,8 @@ type PoemCard struct {
 type Sourced struct {
 	Sources  []domain.Source `json:"sources"`
 	NoSource bool            `json:"noSource"`
+	// Pages says where in a source the record stands, by the source's id.
+	Pages map[string]string `json:"sourcePages,omitempty"`
 }
 
 // PoemDetail is a poem with its sources.

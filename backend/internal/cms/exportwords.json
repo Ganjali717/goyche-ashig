@@ -295,6 +295,8 @@
  "cms.action.sitemap_rebuilt": "Sayt xəritəsi yenidən quruldu",
  "cms.action.settings_updated": "Ayarlar dəyişdi",
  "cms.action.coordinates_filled": "Koordinat əlavə olundu (idxal məlumatından)",
+ "cms.action.content_added": "Material əlavə olundu (sınaq saytından gətirilib)",
+ "cms.action.poem_text_added": "Şeirin mətni əlavə olundu (sınaq saytından gətirilib)",
  "cms.action.portraits_queued": "Portretlər yenidən hazırlanır",
  "cms.action.sources_linked": "Mənbə əlavə olundu (idxal məlumatından)",
  "cms.action.ready_published": "Hazır materiallar birlikdə dərc olundu",

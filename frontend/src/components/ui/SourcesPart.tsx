@@ -6,16 +6,16 @@ import { SourcesInline } from './SourcesInline';
 
 /** «Mənbələr» of a detail page: the list, or the note that the record names
  * no source. A source that is not published yet is neither: no block. */
-export function SourcesPart({ of: { sources, noSource } }: { of: Sourced }) {
+export function SourcesPart({ of: { sources, noSource, sourcePages } }: { of: Sourced }) {
   if (noSource) return <NoSource />;
-  return sources.length > 0 ? <SourcesBlock items={sources} /> : null;
+  return sources.length > 0 ? <SourcesBlock items={sources} pages={sourcePages} /> : null;
 }
 
-function SourcesBlock({ items }: { items: Source[] }) {
+function SourcesBlock({ items, pages }: { items: Source[]; pages?: Record<string, string> }) {
   const { t } = useI18n();
   return (
     <Part id="menbeler" title={t('profile.tab.sources')}>
-      <SourcesInline items={items} />
+      <SourcesInline items={items} pages={pages} />
     </Part>
   );
 }

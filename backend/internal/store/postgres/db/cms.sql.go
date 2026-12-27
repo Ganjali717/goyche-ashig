@@ -10,6 +10,29 @@ import (
 	"time"
 )
 
+const addImportTags = `-- name: AddImportTags :execrows
+INSERT INTO item_work (kind, id, tags) VALUES ($1, $2, $3::text[])
+ON CONFLICT (kind, id) DO UPDATE SET tags = item_work.tags || ARRAY(SELECT x FROM unnest($3::text[]) x WHERE x <> ALL (item_work.tags))
+WHERE NOT item_work.tags @> $3::text[]
+  AND NOT EXISTS (SELECT FROM audit_log a WHERE a.entity_kind = item_work.kind AND a.entity_id = item_work.id AND a.action = 'tags_updated')
+`
+
+type AddImportTagsParams struct {
+	Kind string
+	ID   string
+	Tags []string
+}
+
+// Labels of an import. Once somebody changed the labels of the item they are
+// theirs: a label taken off does not come back.
+func (q *Queries) AddImportTags(ctx context.Context, arg AddImportTagsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, addImportTags, arg.Kind, arg.ID, arg.Tags)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const addSubmissionFile = `-- name: AddSubmissionFile :exec
 INSERT INTO submission_files (submission_id, media_id, name) VALUES ($1, $2, $3)
 `

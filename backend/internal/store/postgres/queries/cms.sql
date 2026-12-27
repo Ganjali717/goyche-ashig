@@ -272,3 +272,11 @@ INSERT INTO cms_views (user_id, name, query) VALUES (@user_id, @name, @query) RE
 
 -- name: DeleteView :execrows
 DELETE FROM cms_views WHERE id = @id AND user_id = @user_id;
+
+-- name: AddImportTags :execrows
+-- Labels of an import. Once somebody changed the labels of the item they are
+-- theirs: a label taken off does not come back.
+INSERT INTO item_work (kind, id, tags) VALUES (@kind, @id, @tags::text[])
+ON CONFLICT (kind, id) DO UPDATE SET tags = item_work.tags || ARRAY(SELECT x FROM unnest(@tags::text[]) x WHERE x <> ALL (item_work.tags))
+WHERE NOT item_work.tags @> @tags::text[]
+  AND NOT EXISTS (SELECT FROM audit_log a WHERE a.entity_kind = item_work.kind AND a.entity_id = item_work.id AND a.action = 'tags_updated');

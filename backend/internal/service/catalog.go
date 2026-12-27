@@ -845,6 +845,19 @@ func (c *Catalog) Poem(ctx context.Context, slug string) (PoemDetail, error) {
 		return PoemDetail{}, err
 	}
 	src, err := c.sourced(ctx, p.SourceIDs)
+	if err != nil {
+		return PoemDetail{}, err
+	}
+	// The page of the book stands with the authorship: both are read there.
+	by, err := c.relations(ctx, nil, ref(domain.KindPoem, p.ID), domain.RelAuthorOf)
+	for _, r := range by {
+		if r.SourceID != nil && r.Page != nil && slices.ContainsFunc(src.Sources, func(s domain.Source) bool { return s.ID == *r.SourceID }) {
+			if src.Pages == nil {
+				src.Pages = map[string]string{}
+			}
+			src.Pages[*r.SourceID] = *r.Page
+		}
+	}
 	return PoemDetail{PoemCard: cs[0], Sourced: src}, err
 }
 

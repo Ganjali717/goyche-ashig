@@ -108,6 +108,14 @@ func KeepEditorChanges(ctx context.Context, d *store.Dataset, db StateLookup) ([
 	})
 	rels := d.Relations[:0]
 	for _, r := range d.Relations {
+		if r.Type == domain.RelAuthorOf && r.To.Kind == domain.KindPoem {
+			// The author belongs to the poem: a new poem has one, whatever
+			// the editors changed on the page of the ashiq.
+			if !skip[r.To] && !states[r.From].Trashed {
+				rels = append(rels, r)
+			}
+			continue
+		}
 		if skip[r.From] || (skip[r.To] && states[r.To].Trashed) {
 			continue
 		}
@@ -212,5 +220,8 @@ func drop(d *store.Dataset, skip map[domain.Ref]bool) {
 	d.Media = filter(d.Media, domain.KindMedia, func(x domain.MediaAsset) string { return x.ID }, skip)
 	d.Sources = filter(d.Sources, domain.KindSource, func(x domain.Source) string { return x.ID }, skip)
 	d.Images = filter(d.Images, domain.KindImage, func(x domain.Image) string { return x.ID }, skip)
+	for r := range skip {
+		delete(d.Tags, r)
+	}
 	d.Pages = filter(d.Pages, domain.KindPage, func(x domain.Page) string { return x.ID }, skip)
 }

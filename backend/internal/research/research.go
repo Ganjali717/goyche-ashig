@@ -54,6 +54,7 @@ type Report struct {
 	SkippedRelations int // invalid shape or pointing at a candidate
 	DroppedSourceIDs int // sourceIds that name no source of the packages
 	Poems            int // title-only poems from poems-elesger-index.json
+	PoemTexts        int // of them with a text
 	SkippedPoems     int // without title or with an unknown author
 	// NotPoems are the ids earlier imports gave to section headings of the
 	// poem index (QA #223). The import hides the ones it finds.
@@ -135,6 +136,7 @@ func (r *reader) readDir(dir string) error {
 		{"relations.json", r.relations},
 		{"havas-goyce.json", r.havas},
 		{"poems-elesger-index.json", r.poemIndex},
+		{"poems.json", r.poemTexts},
 		{"publications.json", r.publications},
 		{"images.json", r.images},
 		{"goyce-overview.json", r.overview},
@@ -450,6 +452,9 @@ func (r *reader) poemIndex(b []byte) error {
 		if folder[search.NFC(path.Base(x.URL))] {
 			r.rep.NotPoems = append(r.rep.NotPoems, id)
 			continue
+		}
+		if i, ok := r.ix[domain.KindPoem][id]; ok && !r.d.Poems[i].Text.Empty() {
+			continue // its text was read before the index
 		}
 		var from []string
 		if site, ok := r.siteOf(x.URL); ok {
