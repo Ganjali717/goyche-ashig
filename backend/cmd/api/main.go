@@ -104,6 +104,16 @@ func run(args []string) error {
 			return sampleCheck(ctx, cfg, logger)
 		}
 		return errors.New(usage)
+	case "research":
+		if len(args) == 0 || args[0] != "sources" {
+			return errors.New(usage)
+		}
+		return researchSources(ctx, cfg, os.Stdout, args[1:])
+	case "content":
+		if len(args) == 0 || args[0] != "ready" || len(args) > 2 || (len(args) == 2 && args[1] != "--dry-run") {
+			return errors.New(usage)
+		}
+		return contentReady(ctx, cfg, os.Stdout)
 	case "reference":
 		if len(args) != 1 || args[0] != "sync" {
 			return errors.New(usage)

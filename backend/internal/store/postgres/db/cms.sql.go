@@ -48,7 +48,7 @@ FROM items i
 LEFT JOIN item_work w ON w.kind = i.kind AND w.id = i.id
 WHERE ($1::text = '' OR i.workflow = $1)
   AND ($2::text = '' OR ($2 = 'none' AND w.assignee_id IS NULL) OR w.assignee_id::text = $2)
-  AND ($3::text = '' OR ($3 = 'none' AND i.source_ids = '{}') OR ($3 = 'any' AND i.source_ids <> '{}') OR i.source_status = $3)
+  AND ($3::text = '' OR ($3 = 'none' AND i.source_ids = '{}' AND i.kind NOT IN ('source', 'page')) OR ($3 = 'any' AND i.source_ids <> '{}') OR i.source_status = $3)
   AND ($4::text = '' OR $4 = ANY (w.tags))
   AND (i.no_text OR NOT $5::boolean)
   AND ($6::timestamptz IS NULL OR i.stage_at < $6)
@@ -121,7 +121,7 @@ LEFT JOIN item_work w ON w.kind = i.kind AND w.id = i.id
 LEFT JOIN users u ON u.id = w.assignee_id
 WHERE ($1::text = '' OR i.workflow = $1)
   AND ($2::text = '' OR ($2 = 'none' AND w.assignee_id IS NULL) OR w.assignee_id::text = $2)
-  AND ($3::text = '' OR ($3 = 'none' AND i.source_ids = '{}') OR ($3 = 'any' AND i.source_ids <> '{}') OR i.source_status = $3)
+  AND ($3::text = '' OR ($3 = 'none' AND i.source_ids = '{}' AND i.kind NOT IN ('source', 'page')) OR ($3 = 'any' AND i.source_ids <> '{}') OR i.source_status = $3)
   AND ($4::text = '' OR $4 = ANY (w.tags))
   AND (i.no_text OR NOT $5::boolean)
   AND ($6::timestamptz IS NULL OR i.stage_at < $6)

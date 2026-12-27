@@ -52,6 +52,9 @@ var CMSRoutes = []CMSRoute{
 	{Method: "GET", Pattern: "/cms/session", handler: (*api).cmsSession},
 	{Method: "GET", Pattern: "/cms/items", handler: (*api).cmsItems},
 	{Method: "POST", Pattern: "/cms/bulk", handler: (*api).cmsBulk},
+	{Method: "GET", Pattern: "/cms/ready", handler: (*api).cmsReady},
+	{Method: "GET", Pattern: "/cms/ready/{kind}", handler: (*api).cmsReadyItems},
+	{Method: "POST", Pattern: "/cms/ready/{kind}", handler: (*api).cmsPublishReady},
 	{Method: "GET", Pattern: "/cms/export", handler: (*api).cmsExport},
 	{Method: "POST", Pattern: "/cms/exports", handler: (*api).cmsExportList},
 	{Method: "POST", Pattern: "/cms/import", handler: (*api).cmsImport},
@@ -411,6 +414,43 @@ func (a *api) cmsBulk(w http.ResponseWriter, r *http.Request, p cms.Principal) {
 		return
 	}
 	res, err := a.cms.Bulk(r.Context(), p, in)
+	if err != nil {
+		a.cmsFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, res)
+}
+
+// cmsReady: how many items of each kind may be published now.
+func (a *api) cmsReady(w http.ResponseWriter, r *http.Request, p cms.Principal) {
+	res, err := a.cms.Ready(r.Context(), p)
+	if err != nil {
+		a.cmsFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"kinds": res})
+}
+
+// cmsReadyItems: which ones of a kind.
+func (a *api) cmsReadyItems(w http.ResponseWriter, r *http.Request, p cms.Principal) {
+	res, err := a.cms.ReadyItems(r.Context(), p, domain.Kind(r.PathValue("kind")))
+	if err != nil {
+		a.cmsFail(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, res)
+}
+
+// cmsPublishReady publishes the confirmed ones.
+func (a *api) cmsPublishReady(w http.ResponseWriter, r *http.Request, p cms.Principal) {
+	var in struct {
+		IDs []string `json:"ids"`
+	}
+	if err := decodeStrict(r, &in); err != nil {
+		a.bodyFail(w, r, err)
+		return
+	}
+	res, err := a.cms.PublishReady(r.Context(), p, domain.Kind(r.PathValue("kind")), in.IDs)
 	if err != nil {
 		a.cmsFail(w, r, err)
 		return

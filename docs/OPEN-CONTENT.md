@@ -12,12 +12,22 @@ Bu siyahı kod işi deyil: məzmuna redaksiya qərar verir. Siyahı saytın 27.1
 | Növ | Cəmi | Dərcə hazırdır | Nə çatmır |
 |---|---|---|---|
 | Aşıq | 42 | **42** | — |
-| Hava | 23 | 0 | mənbə |
-| Məkan | 132 | 0 | mənbə; 43-də koordinat da yoxdur |
-| Nəşr | 526 | 0 | mənbə; 305-də müəllif də yoxdur |
-| Şeir | 126 | 0 | mətn və mənbə |
+| Hava | 23 | **23** | — |
+| Məkan | 132 | **89** | 43-də koordinat |
+| Nəşr | 526 | **221** | 305-də müəllif |
+| Şeir | 126 | 0 | mətn |
+| Səhifə | 2 | **2** | — |
+| Tarixi fotoşəkil | 27 | **27** | — |
 
-Bir neçə materialı birdən dərc etmək üçün siyahıda onları seçin və statusu dəyişin (bir dəfəyə 200-ə qədər). Mənbəsi olmayan material dərc olunmur, bu qayda məqsədlidir.
+Bir növün hazır materiallarını birdən dərc etmək üçün: **Materiallar** → **Dərcə hazır olanlar** → növün yanında **Siyahı** → siyahıya baxın, istəmədiyinizi çıxarın → **Hamısını dərc et**. Materialların mənbələri də onlarla birlikdə dərc olunur.
+
+**Əvvəlcə 6 məkan.** «Göyçə» mahalının və 5 rayonun (Aşağı Qaranlıq, Basarkeçər, Çəmbərək, Kəvər, Yelenovka) koordinatı yoxdur, ona görə dərc olunmurlar. Onlarsız kəndlərin səhifəsində rayon görünməyəcək. **Materiallar** → **Məkanlar** bölməsində enini və uzunluğunu yazın.
+
+**Mənbəsi olmayan materiallar.** Mənbə artıq dərcə mane olmur, amma saytda «Mənbə göstərilməyib» yazılır. Yığılmış materialların hamısının mənbəsi məlumatda var idi və əlavə olunub. Mənbəsiz qalanlar: **2** («Ruhani» və «Urfani» yazıları, 6-cı iş). Siyahını istədiyiniz vaxt görmək üçün: **Materiallar** → **Mənbəsiz** düyməsi. Mənbəni əlavə edəndə qeyd özü itir.
+
+> **Diqqət:** «Ruhani» və «Urfani»nin hüququ həll olunmayıb, amma panel onları hazır sayır, çünki **Hüquq** sahəsində «Açıq giriş» yazılıb. Medianı birdən dərc etməzdən əvvəl ikisinə də «İcazə gözləyir» seçin və ya siyahıda işarələrini götürün.
+
+Avtomatik əlavə olunan mənbə materialın **haradan götürüldüyünü** göstərir: çox vaxt Vikipediya məqaləsi, kitabxana siyahısı və ya saytdır. Çap mənbəsi tapsanız, onu da əlavə edin.
 
 | № | İş | Say | Haradadır | Issue |
 |---|---|---|---|---|

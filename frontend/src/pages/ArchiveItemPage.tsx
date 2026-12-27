@@ -15,6 +15,7 @@ import { formatDate } from '../lib/format';
 import { useLabels } from '../lib/labels';
 import '../features/catalog/catalog.css';
 import { Pending } from '../components/ui/Pending';
+import { SourcesPart } from '../components/ui/SourcesPart';
 import { Icon } from '../components/ui/Icon';
 import { ScrollText } from '../components/ui/icons';
 
@@ -44,6 +45,7 @@ export function ArchiveItemPage() {
               </div>
               )}
               {a.description ? <RichText of={a} field="description" plain={a.description} /> : <Pending>{t('archive.descriptionPending')}</Pending>}
+              <SourcesPart of={a} />
               <PrevNext prev={a.prev} next={a.next} to={paths.archiveItem} label={t('archive.prevNext')} />
             </div>
             <aside className="prof-side" aria-label={t('profile.facts')}>

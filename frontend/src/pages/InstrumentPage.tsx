@@ -10,7 +10,7 @@ import { Part } from '../components/ui/Part';
 import { PagePicture } from '../components/ui/Picture';
 import { toneAt } from '../components/ui/tone';
 import { AshiqCard } from '../features/ashiqs/AshiqCard';
-import { Sources } from '../features/ashiqs/AshiqParts';
+import { SourcesPart } from '../components/ui/SourcesPart';
 import { HavaCard } from '../features/havas/HavaCard';
 import { SazAnatomy } from '../features/home/SazAnatomy';
 import { useInstrument } from '../features/instruments/api';
@@ -84,7 +84,7 @@ function About({ of: ins }: { of: InstrumentDetail }) {
       {ins.media.length > 0 && <Part id="media" title={t('instruments.media')}><div className="grid g3">{ins.media.map((m, i) => <MediaCard key={m.id} media={m} tone={toneAt(i)} />)}</div></Part>}
       {ins.havas.length > 0 && <Part id="havalar" title={t('instruments.havas')}><div className="grid g3">{ins.havas.map((h, i) => <HavaCard key={h.id} hava={h} tone={toneAt(i)} />)}</div></Part>}
       {ins.ashiqs.length > 0 && <Part id="asiqlar" title={t('instruments.ashiqs')}><div className="people">{ins.ashiqs.map((a, i) => <AshiqCard key={a.id} ashiq={a} tone={toneAt(i)} />)}</div></Part>}
-      {ins.sources.length > 0 && <Part id="menbeler" title={t('instruments.sources')}><Sources items={ins.sources} /></Part>}
+      <SourcesPart of={ins} />
     </>
   );
 }

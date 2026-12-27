@@ -90,6 +90,8 @@ type AshiqDetail struct {
 	Family      []LinkedAshiq `json:"family"`
 	Instruments []NamedRef    `json:"instruments"`
 	Counts      AshiqCounts   `json:"counts"`
+	// NoSource: the record names none, and the page says so.
+	NoSource bool `json:"noSource"`
 	RichView
 }
 
@@ -119,8 +121,10 @@ type HavaDetail struct {
 	HavaCard
 	Instruments []NamedRef `json:"instruments"`
 	Counts      HavaCounts `json:"counts"`
-	Prev        *HavaRef   `json:"prev"`
-	Next        *HavaRef   `json:"next"`
+	// NoSource: the record names none, and the page says so.
+	NoSource bool     `json:"noSource"`
+	Prev     *HavaRef `json:"prev"`
+	Next     *HavaRef `json:"next"`
 	RichView
 }
 
@@ -131,14 +135,34 @@ type PoemCard struct {
 	Hava   *HavaRef  `json:"hava"`
 }
 
+// Sourced is what a record rests on. A record without any source is on the
+// site all the same (the owner, 27.12) and its page says so: NoSource. When
+// the record names one that is not published yet, both are empty.
+type Sourced struct {
+	Sources  []domain.Source `json:"sources"`
+	NoSource bool            `json:"noSource"`
+}
+
+// PoemDetail is a poem with its sources.
+type PoemDetail struct {
+	PoemCard
+	Sourced
+}
+
+// MediaDetail is a recording with its sources.
+type MediaDetail struct {
+	MediaCard
+	Sourced
+}
+
 // PublicationDetail is a library record with the items it is about.
 type PublicationDetail struct {
 	domain.Publication
 	About  []domain.Ref `json:"about"`
 	Ashiqs []AshiqRef   `json:"ashiqs"` // the published ones of About
 	// AuthorAshiqs wrote it themselves.
-	AuthorAshiqs []AshiqRef      `json:"authorAshiqs"`
-	Sources      []domain.Source `json:"sources"`
+	AuthorAshiqs []AshiqRef `json:"authorAshiqs"`
+	Sourced
 	RichView
 }
 
@@ -171,18 +195,18 @@ type PlaceCard struct {
 // PlaceDetail adds children, ashiqs and sources.
 type PlaceDetail struct {
 	PlaceCard
-	Children []PlaceRef      `json:"children"`
-	Ashiqs   []AshiqCard     `json:"ashiqs"`
-	Sources  []domain.Source `json:"sources"`
+	Children []PlaceRef  `json:"children"`
+	Ashiqs   []AshiqCard `json:"ashiqs"`
+	Sourced
 }
 
 // InstrumentDetail is the page of an instrument with what is tied to it.
 type InstrumentDetail struct {
 	domain.Instrument
-	Ashiqs  []AshiqCard     `json:"ashiqs"`
-	Havas   []HavaCard      `json:"havas"`
-	Media   []MediaCard     `json:"media"`
-	Sources []domain.Source `json:"sources"`
+	Ashiqs []AshiqCard `json:"ashiqs"`
+	Havas  []HavaCard  `json:"havas"`
+	Media  []MediaCard `json:"media"`
+	Sourced
 	RichView
 }
 
@@ -205,6 +229,7 @@ type NewsDetail struct {
 // ArchiveDetail is an archive record with prev/next.
 type ArchiveDetail struct {
 	domain.ArchiveItem
+	Sourced
 	Prev *NamedRef `json:"prev"`
 	Next *NamedRef `json:"next"`
 	RichView

@@ -20,20 +20,29 @@ export function Checklist({ readiness: r }: { readiness: Readiness }) {
       </button>
     </li>
   );
+  const noSource = r.missingRecommended.includes('sources');
+  const recommended = r.missingRecommended.filter((n) => n !== 'sources');
   return (
     <section className="cms-check" aria-label={t('cms.check.title')}>
       {r.missingRequired.length === 0 ? <p className="ok"><Icon of={Check} size={16} side="before" />{t('cms.check.ready')}</p> : <p>{t('cms.check.required')}</p>}
       <ul>
         {r.missingRequired.map((n) => chip(n, true))}
-        {all && r.missingRecommended.map((n) => chip(n, false))}
-        {r.missingRecommended.length > 0 && (
+        {all && recommended.map((n) => chip(n, false))}
+        {recommended.length > 0 && (
           <li>
             <button type="button" className="rest" aria-expanded={all} onClick={() => { setAll(!all); }}>
-              {t(all ? 'cms.check.less' : 'cms.check.more').replace('{n}', String(r.missingRecommended.length))}
+              {t(all ? 'cms.check.less' : 'cms.check.more').replace('{n}', String(recommended.length))}
             </button>
           </li>
         )}
       </ul>
+      {noSource && (
+        <div className="note" role="note">
+          <b>{t('cms.check.noSource')}</b>
+          <p>{t('cms.check.noSourceHint')}</p>
+          <button type="button" className="cms-btn" onClick={() => { goTo('sources'); }}>{t('cms.check.addSource')}</button>
+        </div>
+      )}
     </section>
   );
 }

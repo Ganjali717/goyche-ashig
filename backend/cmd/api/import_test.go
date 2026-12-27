@@ -41,6 +41,20 @@ func TestImportAndSeedGates(t *testing.T) {
 	}
 }
 
+// Sources are given to imported items where the import runs, never in
+// production; an unknown flag is no directory.
+func TestResearchSourcesGates(t *testing.T) {
+	ctx := context.Background()
+	for env, want := range map[string]string{"development": "DATABASE_URL is not set", "staging": "DATABASE_URL is not set", "production": "not run when APP_ENV=production"} {
+		if err := researchSources(ctx, envConfig(t, env), io.Discard, []string{"--dry-run"}); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: %v", env, err)
+		}
+	}
+	if err := researchSources(ctx, envConfig(t, "staging"), io.Discard, []string{"--dryrun"}); err == nil || !strings.Contains(err.Error(), "usage") {
+		t.Errorf("a mistyped flag: %v", err)
+	}
+}
+
 var discardLog = slog.New(slog.NewTextHandler(io.Discard, nil))
 
 func TestSamplePurgeRefusedInProduction(t *testing.T) {

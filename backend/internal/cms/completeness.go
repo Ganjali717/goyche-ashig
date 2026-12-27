@@ -10,8 +10,10 @@ import (
 
 // rule lists the fields a finished item of a kind has (EM 23.12). required
 // ones block publishing; both count in the percentage. Every item also needs
-// decided rights and (except sources and pages) a source: Check adds them to
-// the required ones.
+// decided rights. A source is asked for (except of sources and pages) but
+// does not block: some of the heritage has none, and its page says so (the
+// owner, 27.12). Check adds both. The tie of a tune to an ashiq still needs
+// its source (domain.Relation.Unsourced).
 type rule struct{ required, recommended []string }
 
 var rules = map[domain.Kind]rule{
@@ -30,6 +32,8 @@ var rules = map[domain.Kind]rule{
 	domain.KindPage:        {[]string{"title"}, []string{"lead", "body"}},
 	domain.KindInstrument:  {[]string{"name"}, []string{"summary", "description", "history", "tradition", "strings", "frets", "parts", "image"}},
 	domain.KindGlossary:    {[]string{"term", "definition"}, nil},
+	// A picture of the gallery: published with its licence or not at all.
+	domain.KindImage: {[]string{"title", "url", "licenses"}, []string{"author", "taken"}},
 }
 
 // UnknownFields are the dates of a kind that an editor may mark «naməlum».
@@ -82,22 +86,22 @@ func Check(kind domain.Kind, fields map[string]any, x Facts) Readiness {
 		return filled(fields[f]) || slices.Contains(x.Unknown, f)
 	}
 	r := rules[kind]
-	required := slices.Clone(r.required)
-	if kind != domain.KindSource && kind != domain.KindPage {
-		required = append(required, "sources")
+	required := append(slices.Clone(r.required), "rights")
+	recommended := r.recommended
+	if needsSource(kind) {
+		recommended = append([]string{"sources"}, recommended...)
 	}
-	required = append(required, "rights")
 	for _, f := range required {
 		if !has(f) {
 			out.MissingRequired = append(out.MissingRequired, f)
 		}
 	}
-	for _, f := range r.recommended {
+	for _, f := range recommended {
 		if !has(f) {
 			out.MissingRecommended = append(out.MissingRecommended, f)
 		}
 	}
-	total := len(required) + len(r.recommended)
+	total := len(required) + len(recommended)
 	out.Filled = (total - len(out.MissingRequired) - len(out.MissingRecommended)) * 100 / total
 	return out
 }

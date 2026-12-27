@@ -447,6 +447,10 @@ var kinds = map[domain.Kind]kindOps{
 	domain.KindGlossary: ops(func(s *Store) store.Collection[domain.GlossaryTerm] { return s.Glossary() },
 		func(x *domain.GlossaryTerm) *domain.Editorial { return &x.Editorial }, func(x *domain.GlossaryTerm) string { return x.Slug },
 		func(d *store.Dataset, x domain.GlossaryTerm) { d.Glossary = append(d.Glossary, x) }),
+	// Pictures of the gallery: read and published, not edited.
+	domain.KindImage: ops(func(s *Store) store.Collection[domain.Image] { return s.Images() },
+		func(x *domain.Image) *domain.Editorial { return &x.Editorial }, func(x *domain.Image) string { return x.Slug },
+		func(d *store.Dataset, x domain.Image) { d.Images = append(d.Images, x) }),
 	domain.KindInstrument: ops(func(s *Store) store.Collection[domain.Instrument] { return s.Instruments() },
 		func(x *domain.Instrument) *domain.Editorial { return &x.Editorial }, func(x *domain.Instrument) string { return x.Slug },
 		func(d *store.Dataset, x domain.Instrument) { d.Instruments = append(d.Instruments, x) }),

@@ -109,6 +109,16 @@ type reader struct {
 	pubKeys map[string]string
 	alias   map[string]string
 	notes   map[string]map[string]any // "kind/id" → editor note parts
+	// srcKeys: the source record of an address (or title and edition), so
+	// that one source is one record; articleOf: the source record of the
+	// Wikipedia article of an ashiq; cited: the articles that hold a
+	// reference, by its words; chopin: how the overview names the list of
+	// 1829–1832, onList: the places that rest on it alone.
+	srcKeys   map[string]string
+	articleOf map[string]string
+	cited     map[string][]string
+	chopin    string
+	onList    []string
 	// candidateRel holds relations to candidates, by the end that exists.
 	candidateRel map[domain.Ref][]json.RawMessage
 }
@@ -228,6 +238,7 @@ func (r *reader) sources(b []byte) error {
 		Author, Year, Publisher, Place, URL, Pages *string
 		CiteKind                                   *string `json:"citeKind"`
 		Newspaper                                  *string
+		About                                      []string
 	}
 	if err := json.Unmarshal(b, &xs); err != nil {
 		return err
@@ -252,6 +263,15 @@ func (r *reader) sources(b []byte) error {
 			s.Citation = &c
 		}
 		put(r, domain.KindSource, &r.d.Sources, x.ID, s)
+		r.keySource(s)
+		if x.CiteKind != nil && *x.CiteKind == "vikipediya" {
+			if r.articleOf == nil {
+				r.articleOf = map[string]string{}
+			}
+			for _, a := range x.About {
+				r.articleOf[a] = x.ID
+			}
+		}
 	}
 	return nil
 }
@@ -276,7 +296,7 @@ func (r *reader) places(b []byte) error {
 		}
 		_ = json.Unmarshal(x.Research, &res) // an absent or odd _research only means no coordinates
 		p := domain.Place{
-			Editorial: r.editorial(x.envelope, domain.RightsOpen, nil), ID: x.ID, Slug: cmp.Or(x.Slug, search.Slug(x.Name)),
+			Editorial: r.editorial(x.envelope, domain.RightsOpen, r.placeSources(x.Research)), ID: x.ID, Slug: cmp.Or(x.Slug, search.Slug(x.Name)),
 			Name: x.Name, SortKey: search.SortKey(x.Name), HistName: x.HistoricalName, ModernName: x.ModernName,
 			AltNames: orEmpty(x.AltNames), Level: x.Level, ParentID: x.ParentID,
 		}
@@ -284,6 +304,9 @@ func (r *reader) places(b []byte) error {
 			p.Lat, p.Lon = &c.Lat, &c.Lon
 		}
 		put(r, domain.KindPlace, &r.d.Places, x.ID, p)
+		if strings.Contains(string(x.Research), chopinMark) {
+			r.onList = append(r.onList, x.ID)
+		}
 		r.note(domain.KindPlace, x.ID, "_research", x.Research)
 	}
 	return nil
@@ -428,8 +451,12 @@ func (r *reader) poemIndex(b []byte) error {
 			r.rep.NotPoems = append(r.rep.NotPoems, id)
 			continue
 		}
+		var from []string
+		if site, ok := r.siteOf(x.URL); ok {
+			from = []string{site}
+		}
 		put(r, domain.KindPoem, &r.d.Poems, id, domain.Poem{
-			Editorial: r.editorial(envelope{}, domain.RightsOpen, nil), ID: id, Slug: slug, Title: title, SortKey: search.SortKey(title),
+			Editorial: r.editorial(envelope{}, domain.RightsOpen, from), ID: id, Slug: slug, Title: title, SortKey: search.SortKey(title),
 			Genre: genre, IsEpic: genre == "dastan", Chapters: []string{}, Text: domain.PoemText{Variants: []domain.PoemVariant{}},
 		})
 		r.relate(domain.Relation{ID: "rel-author-" + slug, Type: domain.RelAuthorOf, From: domain.Ref{Kind: domain.KindAshiq, ID: ashiq},
@@ -463,7 +490,7 @@ func (r *reader) havas(b []byte) error {
 		id := "hava-" + x.Slug
 		region := Goyce
 		h := domain.Hava{
-			Editorial: r.editorial(x.envelope, domain.RightsOpen, nil), ID: id, Slug: x.Slug, Name: x.Name,
+			Editorial: r.editorial(x.envelope, domain.RightsOpen, r.srcOf(x.Research)), ID: id, Slug: x.Slug, Name: x.Name,
 			SortKey: search.SortKey(x.Name), AltNames: orEmpty(x.AltNames), Group: deref(x.Group),
 			Features: []domain.HavaFeature{}, Tuning: x.Tuning, PoemForm: x.PoemForm, Region: &region,
 		}
@@ -514,18 +541,16 @@ func (r *reader) dictionary(t domain.RelationType, raw json.RawMessage) (source,
 		if err != nil || u.Host != dictionaryHost {
 			continue
 		}
-		if !r.has(domain.KindSource, dictionaryID) {
-			const title = "Explanatory dictionary of ashyg art"
-			home := "https://" + dictionaryHost + "/"
-			put(r, domain.KindSource, &r.d.Sources, dictionaryID, domain.Source{
-				Editorial: r.editorial(envelope{}, domain.RightsOpen, nil), ID: dictionaryID, Title: title,
-				SortKey: search.SortKey(title), URL: &home,
-			})
-		}
-		id, p := dictionaryID, strings.TrimPrefix(u.Path, "/")
+		id, p := r.dictionarySource(), strings.TrimPrefix(u.Path, "/")
 		return &id, &p
 	}
 	return nil, nil
+}
+
+// dictionarySource is the one record of the dictionary, whatever its page.
+func (r *reader) dictionarySource() string {
+	home := "https://" + dictionaryHost + "/"
+	return r.source(domain.Source{ID: dictionaryID, Title: "Explanatory dictionary of ashyg art", URL: &home})
 }
 
 // --- publications -----------------------------------------------------------------
@@ -586,6 +611,7 @@ func (r *reader) publications(b []byte) error {
 			r.dups[dup.Of] = append(r.dups[dup.Of], raws[i])
 			r.rep.SkippedDuplicates++
 			if kept, ok := r.alias[x.ID]; ok {
+				r.addSources(kept, r.pubSources(x.Research, x.About))
 				// Its "about" links stay, on the kept record (A-005).
 				for _, a := range x.About {
 					r.relate(domain.Relation{
@@ -620,7 +646,7 @@ func (r *reader) publications(b []byte) error {
 			authors = []string{strings.TrimSpace(*x.Author)}
 		}
 		p := domain.Publication{
-			Editorial: r.editorial(x.envelope, domain.RightsBiblioOnly, nil), ID: x.ID,
+			Editorial: r.editorial(x.envelope, domain.RightsBiblioOnly, r.pubSources(x.Research, x.About)), ID: x.ID,
 			Slug: cleanSlug(cmp.Or(x.Slug, strings.TrimPrefix(x.ID, "pub-"))), Title: title, SortKey: search.SortKey(title),
 			Type: typ, Authors: orEmpty(authors), Year: x.Year, Meta: meta,
 		}
@@ -760,8 +786,12 @@ func facts(xs []fact) []domain.PageFact {
 }
 
 func (r *reader) page(e envelope, id, slug, title string, order int, fs []fact, lists []domain.PageList) {
+	var from []string
+	for _, f := range fs {
+		from = append(from, f.Src...)
+	}
 	p := domain.Page{
-		Editorial: r.editorial(e, domain.RightsOpen, nil), ID: id, Slug: slug, Section: domain.SectionGoyce,
+		Editorial: r.editorial(e, domain.RightsOpen, r.webs(from)), ID: id, Slug: slug, Section: domain.SectionGoyce,
 		Title: title, SortKey: fmt.Sprintf("%s-%04d", domain.SectionGoyce, order), Order: order,
 		Facts: facts(fs), Lists: lists,
 	}
@@ -794,6 +824,7 @@ func (r *reader) overview(b []byte) error {
 	if err := json.Unmarshal(b, &x); err != nil {
 		return err
 	}
+	r.chopin = deref(x.ChopinSource)
 	r.page(x.envelope, x.ID, x.Slug, x.Title, orderUmumi, x.Facts, []domain.PageList{
 		{Key: ListChopin1829, Items: orEmpty(x.Chopin), Source: x.ChopinSource},
 		{Key: ListDestroyed1826, Items: orEmpty(x.Destroyed)},
@@ -849,6 +880,12 @@ func (r *reader) candidates(b []byte) error {
 // finish drops dangling source ids, adds located_in for ashiqs with a place
 // (as the seed does), writes the editor notes and counts the result.
 func (r *reader) finish() {
+	if len(r.onList) > 0 {
+		from := r.chopinSources()
+		for _, id := range r.onList {
+			r.d.Places[r.ix[domain.KindPlace][id]].SourceIDs = orEmpty(slices.Clone(from))
+		}
+	}
 	for i := range r.d.Ashiqs {
 		a := &r.d.Ashiqs[i]
 		kept := a.SourceIDs[:0]

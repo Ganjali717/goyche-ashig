@@ -9,11 +9,12 @@ import { QueryError } from './QueryError';
 import { ago, num, personName } from './hello';
 import { filterQuery, isFiltered, LIST_KEYS, type ListKey } from './listParams';
 import { Choices, Menu, type Choice } from './Menu';
-import { FLOW, KINDS, type Kind } from './model';
+import { FLOW, KINDS, canPublish, type Kind } from './model';
 import { useFieldLabel, useLabel } from './msg';
 import { publicPath } from './seoPaths';
 import { ExportMenu } from './ExportMenu';
 import { ImportDialog } from './ImportDialog';
+import { ReadyDialog } from './ReadyDialog';
 import { BulkBar } from './BulkBar';
 import { ViewsMenu } from './ViewsMenu';
 import type { Failure } from './useBulk';
@@ -39,6 +40,7 @@ export function MaterialsPage({ user, tabs }: { user: Principal; tabs: ReactNode
   const url = useListUrl('material', LIST_KEYS);
   const f = url.values;
   const [importing, setImporting] = useState(false);
+  const [ready, setReady] = useState(false);
   const [more, setMore] = useState(false);
   const set = (k: ListKey, v: string) => { url.set({ [k]: v }); };
   const box = useSearchBox(f.q, (q) => { set('q', q); });
@@ -106,6 +108,11 @@ export function MaterialsPage({ user, tabs }: { user: Principal; tabs: ReactNode
               { value: 'import', label: t('cms.csv.import'), run: () => { setImporting(true); } },
             ]}
           />
+          {canPublish(user.role) && (
+            <button type="button" className="cms-btn" onClick={() => { setReady(true); }}>
+              {t('cms.ready.title')}
+            </button>
+          )}
           <Link className="cms-btn primary" to={`${paths.cms()}/yeni`}>
             {t('cms.newItem')}
           </Link>
@@ -148,6 +155,10 @@ export function MaterialsPage({ user, tabs }: { user: Principal; tabs: ReactNode
         {(people.data?.tags.length ?? 0) > 0 && (
           <Filter label={t('cms.filter.tag')} value={f.tag} onChoose={(v) => { set('tag', v); }} options={(people.data?.tags ?? []).map((x) => ({ value: x, label: x }))} />
         )}
+        {/* What still needs a source: its page says that it has none. */}
+        <button type="button" className="cms-pill" aria-pressed={f.source === 'none'} onClick={() => { set('source', f.source === 'none' ? '' : 'none'); }}>
+          {t('cms.filter.noSource')}
+        </button>
         {/* Poems of which only the title is known: they are not on the site. */}
         {(f.kind === 'poem' || f.text) && (
           <button type="button" className="cms-pill" aria-pressed={f.text === 'none'} onClick={() => { set('text', f.text ? '' : 'none'); }}>
@@ -257,6 +268,7 @@ export function MaterialsPage({ user, tabs }: { user: Principal; tabs: ReactNode
       )}
       <Pagination page={url.page} size={url.size} total={list.data?.total} onPage={url.setPage} onSize={url.setSize} top={top} settled={settled} />
       {settled && list.data.total === 0 && <Nothing filtered={isFiltered(f)} />}
+      {ready && <ReadyDialog kind={f.kind} onClose={() => { setReady(false); }} />}
       {importing && <ImportDialog user={user} kind={f.kind} onClose={() => { setImporting(false); }} />}
     </>
   );
@@ -302,6 +314,7 @@ function Second({ item }: { item: ItemSummary }) {
     else if (d.mediaKind) parts.push((meta.data?.mediaKinds.find((x) => x.value === d.mediaKind)?.label ?? d.mediaKind).toLocaleLowerCase('az'));
     if (d.durationSec) parts.push(`${String(Math.floor(d.durationSec / 60))}:${String(d.durationSec % 60).padStart(2, '0')}`);
   }
+  if (item.missingRecommended.includes('sources')) parts.push(t('cms.side.noSource'));
   if (d.fileError) parts.push(t('cms.media.sendAgain'));
   if (parts.length === 0) parts.push(publicPath(item.kind, item.slug) ?? item.slug);
   if (item.isSample) parts.push(t('card.sample'));

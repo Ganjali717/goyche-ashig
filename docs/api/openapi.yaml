@@ -451,7 +451,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/PoemCard'
+                $ref: '#/components/schemas/PoemDetail'
         '400': *id001
         '404': *id003
   /publications:
@@ -630,7 +630,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/MediaCard'
+                $ref: '#/components/schemas/MediaDetail'
         '400': *id001
         '404': *id003
   /notations:
@@ -1181,6 +1181,80 @@ paths:
       - cms
       security:
       - session: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error envelope (401 sign-in, 403 role or CSRF, 404, 409, 422 validation, 429 locked, 503 no database)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /cms/ready:
+    get:
+      operationId: cmsReady
+      summary: How many items of each kind may be published now, and what the others miss (publishers only).
+      tags:
+      - cms
+      security:
+      - session: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error envelope (401 sign-in, 403 role or CSRF, 404, 409, 422 validation, 429 locked, 503 no database)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /cms/ready/{kind}:
+    get:
+      operationId: cmsReadyItems
+      summary: The items of a kind that may be published now.
+      tags:
+      - cms
+      security:
+      - session: []
+      parameters:
+      - name: kind
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error envelope (401 sign-in, 403 role or CSRF, 404, 409, 422 validation, 429 locked, 503 no database)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: cmsPublishReady
+      summary: Publishes the confirmed items of a kind (`ids`, up to 200) from any stage before it, with the sources they cite. Every item is checked again and audited.
+      tags:
+      - cms
+      security:
+      - session: []
+      parameters:
+      - name: kind
+        in: path
+        required: true
+        schema:
+          type: string
       responses:
         '200':
           description: OK
@@ -4308,6 +4382,7 @@ components:
             noindex: {type: boolean}
     ArchiveDetail:
       allOf:
+      - $ref: '#/components/schemas/Sourced'
       - $ref: '#/components/schemas/RichView'
       - $ref: '#/components/schemas/ArchiveItem'
       - type: object
@@ -4441,6 +4516,9 @@ components:
       - $ref: '#/components/schemas/AshiqCard'
       - type: object
         properties:
+          noSource:
+            type: boolean
+            description: The record names no source, and the page says «Mənbə göstərilməyib».
           teachers:
             type: array
             items:
@@ -4474,6 +4552,7 @@ components:
             - sources
             - links
         required:
+        - noSource
         - teachers
         - students
         - family
@@ -4738,6 +4817,9 @@ components:
       - $ref: '#/components/schemas/HavaCard'
       - type: object
         properties:
+          noSource:
+            type: boolean
+            description: The record names no source, and the page says «Mənbə göstərilməyib».
           instruments:
             type: array
             items:
@@ -4765,6 +4847,7 @@ components:
             - $ref: '#/components/schemas/HavaRef'
             nullable: true
         required:
+        - noSource
         - instruments
         - counts
         - prev
@@ -4961,6 +5044,7 @@ components:
         - images
     InstrumentDetail:
       allOf:
+      - $ref: '#/components/schemas/Sourced'
       - $ref: '#/components/schemas/RichView'
       - $ref: '#/components/schemas/Instrument'
       - type: object
@@ -4977,15 +5061,10 @@ components:
             type: array
             items:
               $ref: '#/components/schemas/MediaCard'
-          sources:
-            type: array
-            items:
-              $ref: '#/components/schemas/Source'
         required:
         - ashiqs
         - havas
         - media
-        - sources
     InstrumentList:
       type: object
       properties:
@@ -5233,6 +5312,10 @@ components:
         - durationSec
         - recordedAt
         - transcript
+    MediaDetail:
+      allOf:
+      - $ref: '#/components/schemas/MediaCard'
+      - $ref: '#/components/schemas/Sourced'
     MediaCard:
       allOf:
       - $ref: '#/components/schemas/MediaAsset'
@@ -5640,6 +5723,7 @@ components:
       - nextCursor
     PlaceDetail:
       allOf:
+      - $ref: '#/components/schemas/Sourced'
       - $ref: '#/components/schemas/PlaceCard'
       - type: object
         properties:
@@ -5651,14 +5735,9 @@ components:
             type: array
             items:
               $ref: '#/components/schemas/AshiqCard'
-          sources:
-            type: array
-            items:
-              $ref: '#/components/schemas/Source'
         required:
         - children
         - ashiqs
-        - sources
     PlaceRef:
       type: object
       properties:
@@ -5699,6 +5778,10 @@ components:
         - isEpic
         - chapters
         - text
+    PoemDetail:
+      allOf:
+      - $ref: '#/components/schemas/PoemCard'
+      - $ref: '#/components/schemas/Sourced'
     PoemCard:
       allOf:
       - $ref: '#/components/schemas/Poem'
@@ -5792,6 +5875,7 @@ components:
         - meta
     PublicationDetail:
       allOf:
+      - $ref: '#/components/schemas/Sourced'
       - $ref: '#/components/schemas/RichView'
       - $ref: '#/components/schemas/Publication'
       - type: object
@@ -5809,15 +5893,10 @@ components:
             description: Ashiqs who wrote it.
             items:
               $ref: '#/components/schemas/AshiqRef'
-          sources:
-            type: array
-            items:
-              $ref: '#/components/schemas/Source'
         required:
         - about
         - ashiqs
         - authorAshiqs
-        - sources
     PublicationList:
       type: object
       properties:
@@ -5943,6 +6022,20 @@ components:
         - type
         - citation
         - url
+    Sourced:
+      type: object
+      description: What a record rests on. Both are empty when the record names a source that is not published yet.
+      properties:
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/Source'
+        noSource:
+          type: boolean
+          description: The record names no source, and the page says «Mənbə göstərilməyib».
+      required:
+      - sources
+      - noSource
     SourceList:
       type: object
       properties:

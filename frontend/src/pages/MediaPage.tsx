@@ -9,6 +9,7 @@ import { DetailState } from '../components/ui/DetailState';
 import { PageHead } from '../components/ui/PageHead';
 import { LinkCard } from '../components/ui/LinkCard';
 import { Part } from '../components/ui/Part';
+import { SourcesPart } from '../components/ui/SourcesPart';
 import { PlayerStub } from '../components/ui/PlayerStub';
 import { AudioPlayer } from '../features/player/AudioPlayer';
 import { VideoPlayer } from '../features/player/VideoPlayer';
@@ -64,6 +65,8 @@ export function MediaPage() {
                   </div>
                 </Part>
               )}
+              {/* The page it was taken from stands among the facts already. */}
+              <SourcesPart of={{ noSource: m.noSource, sources: m.sources.filter((s) => s.url === null || s.url !== m.sourceUrl) }} />
             </div>
             <aside className="prof-side" aria-label={t('profile.facts')}>
               <FactsCard

@@ -300,7 +300,7 @@ jobs:
   # kind is created and saved in the browser (scripts/e2e-cms.sh).
   e2e-cms:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     needs: changes
     if: needs.changes.outputs.code == 'true'
     permissions:

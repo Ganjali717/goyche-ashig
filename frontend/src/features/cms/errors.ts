@@ -120,6 +120,8 @@ const RULES: readonly Rule[] = [
   [/^only draft or archived/, 'cms.err.delete'],
   [/^an item with this id exists again/, 'cms.err.restore'],
   [/^too many sources/, 'cms.err.sources'],
+  [/^from 1 to (\d+) items at once$/, 'cms.err.upTo', count],
+  [/^a sample is never published$/, 'cms.err.sample'],
   [/^too many relations/, 'cms.err.relations'],
   [/^slug: /, 'cms.err.slug'],
   [/^(invalid e-mail|contacts\.email: )/, 'cms.err.email'],

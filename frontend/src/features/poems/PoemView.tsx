@@ -1,6 +1,6 @@
 import { Fragment, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import type { Poem, PoemText } from '../../api/types';
+import type { Poem, PoemDetail, PoemText } from '../../api/types';
 import { availableLayers, LAYERS, layerLabel } from './layers';
 import { paths } from '../../app/paths';
 import { Marks, RightsBadge, StatusBadge } from '../../components/ui/Badges';
@@ -9,6 +9,7 @@ import { LinkCard } from '../../components/ui/LinkCard';
 import { PageHead } from '../../components/ui/PageHead';
 import { FactsCard } from '../../components/ui/Facts';
 import { Part, SideCard } from '../../components/ui/Part';
+import { SourcesPart } from '../../components/ui/SourcesPart';
 import { Tabs } from '../../components/ui/Tabs';
 import { useSubList } from '../catalog/api';
 import { Icon } from '../../components/ui/Icon';
@@ -97,7 +98,7 @@ function Others({ author, slug }: { author: string; slug: string }) {
   );
 }
 
-export function PoemView({ poem }: { poem: Poem }) {
+export function PoemView({ poem }: { poem: PoemDetail }) {
   const { t } = useI18n();
   const { taxonomy } = useLabels();
   return (
@@ -132,6 +133,7 @@ export function PoemView({ poem }: { poem: Poem }) {
               </ol>
             </section>
           )}
+          <SourcesPart of={poem} />
         </div>
         <aside className="prof-side" aria-label={t('profile.facts')}>
           <FactsCard

@@ -99,6 +99,13 @@ func KeepEditorChanges(ctx context.Context, d *store.Dataset, db StateLookup) ([
 		return kept, nil
 	}
 	drop(d, skip)
+	// A source an editor deleted is not named by the import any more.
+	renameSources(d, func(id string) string {
+		if r := (domain.Ref{Kind: domain.KindSource, ID: id}); skip[r] && states[r].Trashed {
+			return ""
+		}
+		return id
+	})
 	rels := d.Relations[:0]
 	for _, r := range d.Relations {
 		if skip[r.From] || (skip[r.To] && states[r.To].Trashed) {
