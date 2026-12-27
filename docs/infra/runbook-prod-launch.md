@@ -89,7 +89,7 @@ Lighthouse · форма с Turnstile · радио · 3D · PDF · восста
 ## 8. Бэкапы prod
 См. `runbook-backup.md`: настройка off-site один раз, затем:
 ```bash
-ssh goyce-prod 'sudo systemctl start goyce-backup.service goyce-backup-verify.service; sudo /usr/local/sbin/goyce-backup status'
+ssh goyce-prod 'sudo systemctl start goyce-backup.service && sudo systemctl start goyce-backup-verify.service; sudo /usr/local/sbin/goyce-backup status'
 ```
 Дата и результат проверки восстановления — строка `verify` в выводе.
 

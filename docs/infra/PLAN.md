@@ -130,6 +130,7 @@ docs/infra/
 - [ ] Резервные копии Hetzner (Backups, +20 %) — **не включаем**: бэкапы данных делает restic (8.4), а сервер пересоздаётся из `infra/server` за час.
 
 ### 4.4. Бэкапы — Backblaze B2 (вариант C, решение EM 22.12.2026)
+> **27.12.2026:** off-site — R2-бакет `goyce-backup` того же аккаунта (решение Ganjali; бесплатно до 10 ГБ). Как сделано — `runbook-backup.md`.
 - [ ] Аккаунт Backblaze, регион **EU Central**, 2FA. Первые 10 GB бесплатно, дальше $6/TB в месяц.
 - [ ] Бакеты `goyce-backup-db` и `goyce-masters-backup` создаёт Ganjali на I4 (private, Object Lock не нужен), lifecycle «keep prior versions 30 days».
 - [ ] **Ключ сервера** — только на эти бакеты, **без `deleteFiles`** (Ganjali создаёт и сам кладёт в `/etc/goyce/backup.env`, 600). **Админ-ключ** — только в менеджере паролей; им Ganjali раз в месяц делает prune (`runbook-backup-restore.md`).
