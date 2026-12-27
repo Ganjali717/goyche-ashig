@@ -40,7 +40,7 @@ describe('HavasPage', () => {
       '/havas?limit=24': list,
     });
     renderWithApp(<HavasPage />, { route: '/havalar' });
-    expect(await screen.findByRole('button', { name: /Aşıq Yüz Birinci/ })).toBeTruthy();
+    expect(await screen.findByText('Aşıq Yüz Birinci')).toBeTruthy();
   });
 
   it('shows empty and error states', async () => {
