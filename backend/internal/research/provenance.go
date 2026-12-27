@@ -185,8 +185,20 @@ func (r *reader) siteOf(raw string) (string, bool) {
 }
 
 // placeSources: the article of the village, or what the package says the
-// place rests on instead.
+// place rests on instead; and last the page its coordinates are from, when
+// that is another one (coordSource).
 func (r *reader) placeSources(raw json.RawMessage) []string {
+	out := r.placeBasis(raw)
+	var x struct{ CoordSource string }
+	if json.Unmarshal(raw, &x) == nil && x.CoordSource != "" {
+		if id, ok := r.web(x.CoordSource, ""); ok && !slices.Contains(out, id) {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
+func (r *reader) placeBasis(raw json.RawMessage) []string {
 	var x struct {
 		Wikipedia string
 		Revid     int

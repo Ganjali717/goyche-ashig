@@ -559,13 +559,7 @@ func LinkSources(ctx context.Context, pool *pgxpool.Pool, add []domain.Source, l
 	n := 0
 	err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
 		q := db.New(tx)
-		d := store.Dataset{Sources: add}
-		for _, r := range derive.All(d) {
-			if _, err := writeIndex(ctx, q, r); err != nil {
-				return fmt.Errorf("source %s: %w", r.ID, err)
-			}
-		}
-		if err := writeTyped(ctx, q, d); err != nil {
+		if err := writeSources(ctx, q, add); err != nil {
 			return err
 		}
 		for _, l := range links {
@@ -582,6 +576,57 @@ func LinkSources(ctx context.Context, pool *pgxpool.Pool, add []domain.Source, l
 				return err
 			}
 			if err := q.InsertAudit(ctx, db.InsertAuditParams{Action: "sources_linked", EntityKind: strPtr(string(l.Ref.Kind)), EntityID: strPtr(l.Ref.ID), Diff: diff}); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	return n, err
+}
+
+func writeSources(ctx context.Context, q *db.Queries, add []domain.Source) error {
+	d := store.Dataset{Sources: add}
+	for _, r := range derive.All(d) {
+		if _, err := writeIndex(ctx, q, r); err != nil {
+			return fmt.Errorf("source %s: %w", r.ID, err)
+		}
+	}
+	return writeTyped(ctx, q, d)
+}
+
+// OnceOnMap implements research.CoordinateLookup.
+func (l Lookup) OnceOnMap(ctx context.Context) ([]string, error) {
+	return db.New(l.Pool).PlacesOnceOnMap(ctx)
+}
+
+// FillCoordinates puts places on the map with the source of the point, in
+// one transaction, each with a line in the journal. It returns how many
+// places were changed.
+func FillCoordinates(ctx context.Context, pool *pgxpool.Pool, add []domain.Source, points []research.Point, at time.Time) (int, error) {
+	n := 0
+	err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
+		q := db.New(tx)
+		if err := writeSources(ctx, q, add); err != nil {
+			return err
+		}
+		for _, p := range points {
+			got, err := q.FillPlaceCoordinates(ctx, db.FillPlaceCoordinatesParams{ID: p.ID, Lat: &p.Lat, Lon: &p.Lon})
+			if err != nil {
+				return fmt.Errorf("place %s: %w", p.ID, err)
+			}
+			if got == 0 {
+				continue
+			}
+			n++
+			now, err := q.AddItemSource(ctx, db.AddItemSourceParams{Kind: string(domain.KindPlace), ID: p.ID, Source: p.Source, UpdatedAt: at})
+			if err != nil {
+				return fmt.Errorf("place %s: %w", p.ID, err)
+			}
+			diff, err := json.Marshal(map[string]any{"lat": []any{nil, p.Lat}, "lon": []any{nil, p.Lon}, "sourceIds": []any{p.Had, now}})
+			if err != nil {
+				return err
+			}
+			if err := q.InsertAudit(ctx, db.InsertAuditParams{Action: "coordinates_filled", EntityKind: strPtr(string(domain.KindPlace)), EntityID: strPtr(p.ID), Diff: diff}); err != nil {
 				return err
 			}
 		}

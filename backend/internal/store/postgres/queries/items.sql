@@ -207,3 +207,20 @@ ORDER BY i.kind, i.id;
 -- Only an item that still has none: what an editor chose meanwhile stays.
 UPDATE items SET source_ids = @source_ids, updated_at = @updated_at, rev = rev + 1
 WHERE kind = @kind AND id = @id AND source_ids = '{}';
+
+-- name: PlacesOnceOnMap :many
+-- For `api research coordinates`: the places an editor took the coordinates
+-- off. An older version of them has a latitude.
+SELECT DISTINCT v.id FROM item_versions v
+WHERE v.kind = 'place' AND jsonb_typeof(v.doc #> '{fields,lat}') = 'number';
+
+-- name: FillPlaceCoordinates :execrows
+-- Only a place that still has none: what an editor entered stays.
+UPDATE places SET lat = @lat, lon = @lon WHERE id = @id AND lat IS NULL AND lon IS NULL;
+
+-- name: AddItemSource :one
+-- Adds one source unless the item has it, and marks the item as changed.
+UPDATE items SET source_ids = CASE WHEN @source::text = ANY (source_ids) THEN source_ids ELSE array_append(source_ids, @source::text) END,
+                 updated_at = @updated_at, rev = rev + 1
+WHERE kind = @kind AND id = @id
+RETURNING source_ids;

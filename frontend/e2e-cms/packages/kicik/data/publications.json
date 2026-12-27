@@ -1,0 +1,21 @@
+[
+  {
+    "id": "pub-e2e-muellifsiz",
+    "slug": "e2e-muellifsiz",
+    "title": "Müəllifsiz sınaq kitabı",
+    "pubType": "kitab",
+    "year": 1999,
+    "rights": "biblio_only",
+    "sourceStatus": "checking"
+  },
+  {
+    "id": "pub-e2e-muellifli",
+    "slug": "e2e-muellifli",
+    "title": "Müəllifli sınaq kitabı",
+    "pubType": "kitab",
+    "year": 2001,
+    "rights": "biblio_only",
+    "sourceStatus": "checking",
+    "author": "Sınaq M."
+  }
+]

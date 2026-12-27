@@ -1,6 +1,6 @@
 // M2.5 section pages: every list renders a fixture, an empty state and an
 // API error; every detail renders, and answers 404 for an unknown slug.
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
 import { Route, Routes } from 'react-router-dom';
@@ -252,6 +252,14 @@ describe('the sources of a record (27.12)', () => {
     await open({ sources: [src] });
     expect(screen.getByText('Mənbə kitabı')).toBeTruthy();
     expect(screen.queryByText('Mənbə göstərilməyib')).toBeNull();
+  });
+  it('says that no author is given, unless an ashiq is tied to it as the author', async () => {
+    await open({ authors: [] });
+    expect(document.querySelector('.phead-lead')?.textContent).toContain('Müəllif göstərilməyib');
+    cleanup();
+    await open({ authors: [], authorAshiqs: [{ slug: 'a', displayName: 'Aşıq A', glyph: 'A', sourceStatus: 'checking', isSample: false }] });
+    expect(document.querySelector('.phead-lead')?.textContent).toContain('Aşıq A');
+    expect(screen.queryByText(/Müəllif göstərilməyib/)).toBeNull();
   });
   it('claims neither while the source is not published', async () => {
     await open({});

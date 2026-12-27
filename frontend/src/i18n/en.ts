@@ -626,7 +626,7 @@ export const en: Partial<Messages> = {
   'library.field': 'Field',
   'library.rights': 'Rights',
   'library.authors': 'Author(s)',
-  'library.authorsUnknown': 'Author unknown',
+  'library.noAuthor': 'No author is given',
   'library.year': 'Year',
   'library.abstract': 'Abstract',
   'library.abstractPending': 'The editorial board is preparing the abstract.',

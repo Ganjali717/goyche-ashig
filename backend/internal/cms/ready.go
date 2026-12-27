@@ -28,6 +28,8 @@ type ReadyKind struct {
 	NoSource int `json:"noSource"`
 	// Missing counts the not ready items by the required fields they lack.
 	Missing map[string]int `json:"missing"`
+	// NoAuthor: publications that would say «Müəllif göstərilməyib».
+	NoAuthor int `json:"noAuthor"`
 }
 
 // ReadyItem is an item that may be published now.
@@ -36,6 +38,12 @@ type ReadyItem struct {
 	Title    string          `json:"title"`
 	Workflow domain.Workflow `json:"workflow"`
 	NoSource bool            `json:"noSource"`
+	NoAuthor bool            `json:"noAuthor"`
+}
+
+// noAuthor: a publication that names no author. It does not block either.
+func noAuthor(it ItemSummary) bool {
+	return it.Kind == domain.KindPublication && slices.Contains(it.MissingRecommended, "authors")
 }
 
 // ReadyList is what «Hamısını dərc et» is about to publish.
@@ -73,6 +81,9 @@ func ReadyKinds(ctx context.Context, c Content) ([]ReadyKind, error) {
 		for _, it := range items {
 			if needsSource(k) && len(it.SourceIDs) == 0 {
 				r.NoSource++
+			}
+			if noAuthor(it) {
+				r.NoAuthor++
 			}
 			switch {
 			case it.Workflow == domain.WfPublished:
@@ -128,7 +139,7 @@ func (s *Service) ReadyItems(ctx context.Context, p Principal, kind domain.Kind)
 		if !waiting(it) || len(it.MissingRequired) > 0 {
 			continue
 		}
-		out.Items = append(out.Items, ReadyItem{ID: it.ID, Title: it.Title, Workflow: it.Workflow, NoSource: needsSource(kind) && len(it.SourceIDs) == 0})
+		out.Items = append(out.Items, ReadyItem{ID: it.ID, Title: it.Title, Workflow: it.Workflow, NoSource: needsSource(kind) && len(it.SourceIDs) == 0, NoAuthor: noAuthor(it)})
 		for _, id := range it.SourceIDs {
 			cited[id] = true
 		}

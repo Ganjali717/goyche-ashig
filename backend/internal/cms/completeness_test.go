@@ -55,7 +55,16 @@ func TestRulesPerKind(t *testing.T) {
 					less[g] = v
 				}
 			}
-			if r := cms.Check(k, less, tc.facts); !slices.Equal(r.MissingRequired, []string{f}) {
+			r := cms.Check(k, less, tc.facts)
+			if k == domain.KindPublication && f == "authors" {
+				// Asked for, but it does not block (the owner, 27.12): the
+				// page says «Müəllif göstərilməyib».
+				if len(r.MissingRequired) != 0 || !slices.Contains(r.MissingRecommended, "authors") {
+					t.Errorf("a publication without an author: %+v", r)
+				}
+				continue
+			}
+			if !slices.Equal(r.MissingRequired, []string{f}) {
 				t.Errorf("%s without %s: %+v", k, f, r)
 			}
 		}

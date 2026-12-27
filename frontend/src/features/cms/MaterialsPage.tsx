@@ -159,6 +159,12 @@ export function MaterialsPage({ user, tabs }: { user: Principal; tabs: ReactNode
         <button type="button" className="cms-pill" aria-pressed={f.source === 'none'} onClick={() => { set('source', f.source === 'none' ? '' : 'none'); }}>
           {t('cms.filter.noSource')}
         </button>
+        {/* Publications that name no author: their pages say so. */}
+        {(f.kind === 'publication' || f.author) && (
+          <button type="button" className="cms-pill" aria-pressed={f.author === 'none'} onClick={() => { set('author', f.author ? '' : 'none'); }}>
+            {t('cms.filter.noAuthor')}
+          </button>
+        )}
         {/* Poems of which only the title is known: they are not on the site. */}
         {(f.kind === 'poem' || f.text) && (
           <button type="button" className="cms-pill" aria-pressed={f.text === 'none'} onClick={() => { set('text', f.text ? '' : 'none'); }}>
@@ -167,7 +173,7 @@ export function MaterialsPage({ user, tabs }: { user: Principal; tabs: ReactNode
         )}
         <ViewsMenu query={query} onOpen={open} />
         {isFiltered(f) && (
-          <button type="button" className="cms-btn plain" onClick={() => { open(filterQuery({ ...f, workflow: '', assignee: '', source: '', tag: '', text: '', q: '' })); }}>
+          <button type="button" className="cms-btn plain" onClick={() => { open(filterQuery({ ...f, workflow: '', assignee: '', source: '', tag: '', text: '', author: '', q: '' })); }}>
             {t('cms.list.reset')}
           </button>
         )}
@@ -314,6 +320,7 @@ function Second({ item }: { item: ItemSummary }) {
     else if (d.mediaKind) parts.push((meta.data?.mediaKinds.find((x) => x.value === d.mediaKind)?.label ?? d.mediaKind).toLocaleLowerCase('az'));
     if (d.durationSec) parts.push(`${String(Math.floor(d.durationSec / 60))}:${String(d.durationSec % 60).padStart(2, '0')}`);
   }
+  if (item.missingRecommended.includes('authors')) parts.push(t('cms.side.noAuthor'));
   if (item.missingRecommended.includes('sources')) parts.push(t('cms.side.noSource'));
   if (d.fileError) parts.push(t('cms.media.sendAgain'));
   if (parts.length === 0) parts.push(publicPath(item.kind, item.slug) ?? item.slug);

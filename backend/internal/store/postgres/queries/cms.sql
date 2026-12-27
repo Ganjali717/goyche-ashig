@@ -173,6 +173,7 @@ WHERE (@workflow::text = '' OR i.workflow = @workflow)
   AND (@source::text = '' OR (@source = 'none' AND i.source_ids = '{}' AND i.kind NOT IN ('source', 'page')) OR (@source = 'any' AND i.source_ids <> '{}') OR i.source_status = @source)
   AND (@tag::text = '' OR @tag = ANY (w.tags))
   AND (i.no_text OR NOT @no_text::boolean)
+  AND (NOT @no_author::boolean OR EXISTS (SELECT 1 FROM publications x WHERE i.kind = 'publication' AND x.id = i.id AND x.authors = '{}'))
   AND (sqlc.narg(stage_before)::timestamptz IS NULL OR i.stage_at < sqlc.narg(stage_before))
   AND (cardinality(@patterns::text[]) = 0 OR i.slug::text LIKE ALL (@patterns::text[]) OR i.search_norm || ' ' || az_fold(coalesce(
       CASE i.kind
@@ -207,6 +208,7 @@ WHERE (@workflow::text = '' OR i.workflow = @workflow)
   AND (@source::text = '' OR (@source = 'none' AND i.source_ids = '{}' AND i.kind NOT IN ('source', 'page')) OR (@source = 'any' AND i.source_ids <> '{}') OR i.source_status = @source)
   AND (@tag::text = '' OR @tag = ANY (w.tags))
   AND (i.no_text OR NOT @no_text::boolean)
+  AND (NOT @no_author::boolean OR EXISTS (SELECT 1 FROM publications x WHERE i.kind = 'publication' AND x.id = i.id AND x.authors = '{}'))
   AND (sqlc.narg(stage_before)::timestamptz IS NULL OR i.stage_at < sqlc.narg(stage_before))
   AND (cardinality(@patterns::text[]) = 0 OR i.slug::text LIKE ALL (@patterns::text[]) OR i.search_norm || ' ' || az_fold(coalesce(
       CASE i.kind

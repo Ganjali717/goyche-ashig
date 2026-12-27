@@ -18,7 +18,7 @@ import (
 func TestRealDataAnswers(t *testing.T) {
 	t.Run("all published", func(t *testing.T) { realDataAnswers(t, false) })
 	// What «Dərcə hazır olanlar» publishes (27.12): places without
-	// coordinates (all the districts) and works without an author wait.
+	// coordinates wait, the mahal among them.
 	t.Run("only the ready ones", func(t *testing.T) { realDataAnswers(t, true) })
 }
 
@@ -41,9 +41,7 @@ func realDataAnswers(t *testing.T, onlyReady bool) {
 		}
 	}
 	for i := range d.Publications {
-		if !onlyReady || len(d.Publications[i].Authors) > 0 {
-			d.Publications[i].Workflow = domain.WfPublished
-		}
+		d.Publications[i].Workflow = domain.WfPublished
 	}
 	for i := range d.Sources {
 		d.Sources[i].Workflow = domain.WfPublished
@@ -82,6 +80,29 @@ func realDataAnswers(t *testing.T, onlyReady bool) {
 				break
 			}
 		}
+	}
+	// A village says which district it is in, whatever else is published.
+	districts, seen := map[string]string{}, 0
+	for _, p := range d.Places {
+		if p.Level == domain.LevelRayon {
+			districts[p.ID] = p.Slug
+		}
+	}
+	for _, p := range d.Places {
+		if p.ParentID == nil || districts[*p.ParentID] == "" || p.Workflow != domain.WfPublished {
+			continue
+		}
+		var x struct{ Chain []struct{ Slug string } }
+		if err := json.Unmarshal(get("/api/v1/places/"+p.Slug), &x); err != nil {
+			t.Fatal(err)
+		}
+		if len(x.Chain) < 2 || x.Chain[1].Slug != districts[*p.ParentID] {
+			t.Errorf("%s: chain %+v, want its district %s", p.Slug, x.Chain, districts[*p.ParentID])
+		}
+		seen++
+	}
+	if len(districts) != 5 || seen < 80 {
+		t.Errorf("%d districts, %d villages with one", len(districts), seen)
 	}
 	if asked < 300 {
 		t.Errorf("only %d records were asked for", asked)

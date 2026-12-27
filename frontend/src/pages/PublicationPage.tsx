@@ -3,6 +3,7 @@ import { RichText } from '../components/rich/RichText';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { queries } from '../api/queries';
+import type { PublicationDetail } from '../api/types';
 import { paths } from '../app/paths';
 import { Marks, RightsBadge, StatusBadge } from '../components/ui/Badges';
 import { CopyButton } from '../components/ui/CopyButton';
@@ -21,6 +22,9 @@ import { useLabels } from '../lib/labels';
 import '../features/catalog/catalog.css';
 import { Pending } from '../components/ui/Pending';
 
+// Who wrote it: the names of the record, or the ashiqs tied to it as authors.
+const authors = (p: PublicationDetail) => p.authors.join(', ') || (p.authorAshiqs ?? []).map((a) => a.displayName).join(', ');
+
 // Bibliographic record; the full text only where its rights allow it.
 export function PublicationPage() {
   const { t } = useI18n();
@@ -37,7 +41,7 @@ export function PublicationPage() {
               <RightsBadge rights={p.rights} />
               <Marks of={p} />
             </div>
-            <p className="phead-lead">{[p.authors.join(', ') || t('library.authorsUnknown'), p.field, p.year].filter(Boolean).join(' · ')}</p>
+            <p className="phead-lead">{[authors(p) || t('library.noAuthor'), p.field, p.year].filter(Boolean).join(' · ')}</p>
             <div className="phead-actions">
               <ReadLink of={p} />
               <DownloadLink of={p} />
@@ -68,7 +72,7 @@ export function PublicationPage() {
                 title={t('library.biblio')}
                 facts={[
                   [t('library.type'), taxonomy('pub_type', p.type)],
-                  [t('library.authors'), p.authors.join(', ')],
+                  [t('library.authors'), authors(p) || <span className="muted">{t('library.noAuthor')}</span>],
                   [t('library.year'), p.year],
                   [t('library.field'), p.field],
                   [t('library.rights'), option('rights', p.rights)],
