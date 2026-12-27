@@ -59,10 +59,24 @@ func TestPicturesOfOurHostsOnly(t *testing.T) {
 	}
 }
 
+// #237: the counter of Cloudflare is one script on the pages of the site; the
+// CMS has none, and Cloudflare is told not to add one.
+func TestVisitCounter(t *testing.T) {
+	page := CSP("", "https://media.example.org")
+	public := withCounter(page)
+	if want := "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js/ https://challenges.cloudflare.com;"; !strings.Contains(public, want) {
+		t.Errorf("no %q in %s", want, public)
+	}
+	if strings.Count(public, "cloudflareinsights") != 1 || strings.Contains(page, "cloudflareinsights") {
+		t.Errorf("the counter is allowed more than its script: %s", public)
+	}
+}
+
 // Audit A-008: every answer carries a CSP — pages, assets, API, Go errors —
 // and a handler's own stricter policy (/_media) wins.
 func TestSecurityHeadersEverywhere(t *testing.T) {
 	page := CSP("", "https://media.example.org")
+	public := withCounter(page)
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/v1/ashiqs", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(`{}`)) })
 	mux.HandleFunc("GET /_media/x", func(w http.ResponseWriter, _ *http.Request) {
@@ -72,7 +86,8 @@ func TestSecurityHeadersEverywhere(t *testing.T) {
 	mux.HandleFunc("GET /", func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte("<html>")) })
 	h := SecurityHeaders(mux, page)
 	for path, want := range map[string]string{
-		"/": page, "/ashiqlar": page, "/assets/x.js": page,
+		"/": public, "/ashiqlar": public, "/assets/x.js": public, "/cmsx": public,
+		"/cms": page, "/cms/login": page, "/cms/reset": page,
 		"/api/v1/ashiqs": APICSP, "/api/v1/nope": APICSP, "/api": APICSP,
 		"/_media/x": "default-src 'none'; sandbox", "/_media/missing": MediaCSP,
 	} {

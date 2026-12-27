@@ -95,6 +95,16 @@ func TestDetailHeadEscapedNoHeroAnd404(t *testing.T) {
 	}
 }
 
+// #237: Cloudflare may add its visit counter to the site, not to the CMS.
+func TestNoTransformInOffice(t *testing.T) {
+	s := newSite(t)
+	for p, want := range map[string]string{"/": "no-cache", "/ashiq/elesger": "no-cache", "/cms": "no-cache, no-transform", "/cms/reset": "no-cache, no-transform"} {
+		if got := get(s, p).Header().Get("Cache-Control"); got != want {
+			t.Errorf("%s: %q, want %q", p, got, want)
+		}
+	}
+}
+
 func TestStaticFilesAndTraversal(t *testing.T) {
 	s := newSite(t)
 	rec := get(s, "/assets/index-1.js")
