@@ -42,6 +42,7 @@ common() { # common <headers-file> <label>
   [[ "$(hdr x-content-type-options "$f" | sort -u)" == nosniff ]] && ok "$l: nosniff" || bad "$l: nosniff"
   [[ "$(hdr referrer-policy "$f")" == strict-origin-when-cross-origin ]] && ok "$l: Referrer-Policy" || bad "$l: Referrer-Policy"
   [[ -n "$(hdr permissions-policy "$f")" ]] && ok "$l: Permissions-Policy" || bad "$l: Permissions-Policy"
+  [[ "$(hdr permissions-policy "$f")" != *interest-cohort* ]] && ok "$l: no interest-cohort (browsers warn)" || bad "$l: interest-cohort in Permissions-Policy"
   [[ "$(hdr content-security-policy "$f" | wc -l)" == 1 ]] && ok "$l: exactly one CSP" || bad "$l: exactly one CSP"
   [[ -z "$(hdr server "$f")" ]] && ok "$l: no Server header" || bad "$l: no Server header"
 }

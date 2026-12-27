@@ -15,28 +15,26 @@
 
 Строка `disk` в статусе — проверка места (`goyce-disk-check`, раз в сутки). `DISK WARNING` означает, что занято больше 80 %: что делать — в `runbook-i2.md` §11 «Диск заполнен». Локальные дампы лежат на том же диске, хранятся 14 последних.
 
-## Настройка off-site (один раз, Ganjali)
-Off-site — у другого провайдера, не Cloudflare (если пропадёт аккаунт Cloudflare, бэкап должен остаться).
-Вариант по решению EM — Backblaze B2 (бесплатно до 10 GB). Регистрацию и любые платёжные данные Ganjali
-делает сам.
+## Off-site: бакет `goyce-backup` в Cloudflare R2
+**Решение Ganjali 27.12:** off-site — приватный бакет `goyce-backup` в R2 того же аккаунта Cloudflare (вместо Backblaze B2 из PLAN, вариант C). Бесплатно до 10 ГБ хранения; сверх того — $0,015 за ГБ в месяц, с 2027 года $0,0185. Сейчас всё помещается в бесплатный объём (дампы БД маленькие; рост даёт в основном `masters/`).
+**Компромисс:** бэкап и медиа у одного провайдера и в одном аккаунте. Если пропадёт доступ к аккаунту Cloudflare, пропадут оба; от поломки сервера, ошибки в базе и случайного удаления бэкап защищает. Переезд к другому провайдеру — это смена пяти значений ниже и `goyce-backup init`.
 
-1. B2 → Buckets → Create: `goyce-backup`, **Private**, Object Lock — по желанию.
-2. B2 → Application Keys → Add: доступ **только к `goyce-backup`**, Read and Write. Записать keyID и key
-   сразу на сервер (ниже), в чат не присылать.
-3. Пароль шифрования restic — создать и **сохранить в своём менеджере паролей** (без него бэкап не
-   прочитать), затем положить на сервер.
+Настройка (сделана 27.12; для повторения):
+1. R2 → Create bucket: `goyce-backup`, без публичного доступа и без custom domain.
+2. R2 → Manage API tokens → Create: **Object Read & Write только на `goyce-backup`**. Это отдельный токен, не токен медиа. Значения сразу кладутся на сервер (ниже), в чат не присылать.
+3. Пароль шифрования restic — создать и **сохранить в менеджере паролей** (без него бэкап не прочитать).
 4. На сервер (скрытый ввод):
    ```bash
    for k in OFFSITE_S3_ENDPOINT OFFSITE_BUCKET OFFSITE_KEY_ID OFFSITE_KEY RESTIC_PASSWORD; do
      ssh -t goyce-prod sudo /usr/local/sbin/goyce-set-secret backup $k
    done
    ```
-   `OFFSITE_S3_ENDPOINT` — из страницы бакета, вида `https://s3.eu-central-003.backblazeb2.com`;
-   `OFFSITE_BUCKET` = `goyce-backup`.
-5. Создать репозиторий и сделать первый бэкап с проверкой:
+   `OFFSITE_S3_ENDPOINT` = `https://<account-id>.r2.cloudflarestorage.com`, `OFFSITE_BUCKET` = `goyce-backup`.
+5. Репозиторий, первый бэкап и проверка — **по очереди** (проверке нужен уже готовый снимок):
    ```bash
-   ssh goyce-prod 'sudo /usr/local/sbin/goyce-backup init && sudo systemctl start goyce-backup.service goyce-backup-verify.service; sudo /usr/local/sbin/goyce-backup status'
+   ssh goyce-prod 'sudo /usr/local/sbin/goyce-backup init && sudo systemctl start goyce-backup.service && sudo systemctl start goyce-backup-verify.service; sudo /usr/local/sbin/goyce-backup status'
    ```
+   Одновременный запуск тоже безопасен: проверка ждёт, пока закончится бэкап (общая блокировка, `After=` в юните). Если снимков ещё нет, проверка пишет `verify NO-SNAPSHOT` и не помечает юнит как failed.
 
 Пока off-site не настроен, таймер делает только локальные дампы (с проверкой) и пишет `offsite NOT-CONFIGURED`.
 

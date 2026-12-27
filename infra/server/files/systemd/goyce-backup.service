@@ -9,6 +9,6 @@ Type=oneshot
 ExecStart=/usr/local/sbin/goyce-backup run
 # exit 3: off-site not configured yet (local dumps were made)
 SuccessExitStatus=3
-TimeoutStartSec=03:10:00:2h
+TimeoutStartSec=2h
 Nice=10
 IOSchedulingClass=idle

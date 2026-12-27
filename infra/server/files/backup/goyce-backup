@@ -15,8 +15,9 @@
 #         off-site into a scratch postgres and compared with its counts.
 # Off-site settings: /etc/goyce/backup.env (600 root), keys set with
 #   sudo /usr/local/sbin/goyce-set-secret backup KEY
-#   OFFSITE_S3_ENDPOINT  https://s3.<region>.backblazeb2.com (or any S3 endpoint)
-#   OFFSITE_BUCKET       e.g. goyce-backup (private, own provider: not Cloudflare)
+#   OFFSITE_S3_ENDPOINT  any S3 endpoint; now R2 of the same Cloudflare account,
+#                        https://<account-id>.r2.cloudflarestorage.com (Ganjali, 27.12)
+#   OFFSITE_BUCKET       goyce-backup (private; its own key, limited to this bucket)
 #   OFFSITE_KEY_ID / OFFSITE_KEY   application key limited to that bucket
 #   RESTIC_PASSWORD      encrypts the repository; ALSO kept by Ganjali outside the server
 # Without them: local dumps only, and the run reports it (exit 3).
@@ -49,6 +50,10 @@ restic() { # restic <extra docker args…> -- <restic args…>
   docker run --rm --env-file "$WORK/restic.env" --hostname goyce-server -v "$CACHE:/root/.cache/restic:z" "${dargs[@]}" "$RESTIC_IMAGE" "$@"
 }
 
+# run and verify never overlap: the second one waits (verify needs the snapshot
+# that run is making; both read the same repository).
+lock() { exec 8>/run/goyce-backup.lock; flock -w 10800 8 || die "another goyce-backup is still running after 3 h"; }
+
 case "$CMD" in
   status)
     for f in prod staging offsite masters verify disk; do
@@ -62,6 +67,7 @@ case "$CMD" in
     if restic -- cat config >/dev/null 2>&1; then log "repository exists"; else restic -- init; fi
     ;;
   run)
+    lock
     rc=0
     for env in prod staging; do
       if docker inspect "goyce-$env-postgres-1" >/dev/null 2>&1; then
@@ -98,7 +104,12 @@ case "$CMD" in
     ;;
   verify)
     offsite_ready || die "off-site not configured"
+    lock
     restic_env
+    if [[ "$(restic -- snapshots --json 2>/dev/null | tr -d '[:space:]')" == "[]" ]]; then
+      note verify NO-SNAPSHOT "no snapshot yet — run goyce-backup run first"
+      log "no snapshot yet — nothing to verify (run: sudo /usr/local/sbin/goyce-backup run)"; exit 0
+    fi
     restic -- check --read-data-subset=5% >/dev/null 2>"$WORK/check.err" || { tail -5 "$WORK/check.err"; note verify FAILED "restic check"; die "restic check failed"; }
     # The newest prod dump in the latest snapshot, restored from off-site.
     f=$(restic -- ls latest --json 2>/dev/null | grep -oE '"path":"/backup/prod/[0-9TZ]+\.dump"' | sed 's/.*"\/backup\///; s/"$//' | sort | tail -1)

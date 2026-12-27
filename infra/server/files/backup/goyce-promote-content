@@ -143,33 +143,38 @@ SQL
   echo "\\o /tmp/goyce-promote-objects.list"
   echo "SELECT bucket || '|' || object_key FROM media_files UNION SELECT 'goyce-public|' || object_key FROM promote_cdn ORDER BY 1;"
   echo "\\o"
-  if (( DRY )); then echo "ROLLBACK;"; else echo "COMMIT;"; fi
 } > "$WORK/apply.sql"
-docker exec "$P" sh -c 'rm -f /tmp/goyce-promote-*'
-out=$(docker exec -i "$P" psql -U postgres -d goyce -XAtq -v ON_ERROR_STOP=1 \
-      -c "SET goyce.include = '$(IFS=,; echo "${INCLUDE[*]}")'" -f - < "$WORK/apply.sql" 2>&1) || { echo "$out" | tail -20; die "load into prod failed — rolled back, prod unchanged"; }
-grep -E "rewritten" <<<"$out" | sed 's/^.*NOTICE: */[promote] /' || true
-docker exec "$P" cat /tmp/goyce-promote-objects.list > "$WORK/objects.list"   # /tmp is a tmpfs: docker cp cannot see it
+# load ROLLBACK|COMMIT: the same transaction, ended either way. The first pass
+# (always ROLLBACK) lists the media objects; they are copied before the second
+# pass commits, so the prod media-worker never sees a row without its file.
+load() {
+  docker exec "$P" sh -c 'rm -f /tmp/goyce-promote-*'
+  out=$( { cat "$WORK/apply.sql"; echo "$1;"; } | docker exec -i "$P" psql -U postgres -d goyce -XAtq -v ON_ERROR_STOP=1 \
+        -c "SET goyce.include = '$(IFS=,; echo "${INCLUDE[*]}")'" -f - 2>&1) || { echo "$out" | tail -20; die "load into prod failed — rolled back, prod unchanged"; }
+  docker exec "$P" cat /tmp/goyce-promote-objects.list > "$WORK/objects.list"   # /tmp is a tmpfs: docker cp cannot see it
+  docker exec "$P" sh -c 'rm -f /tmp/goyce-promote-*'
+}
+load ROLLBACK
 for b in masters public protected; do sed -n "s/^goyce-$b|//p" "$WORK/objects.list" > "$WORK/$b.list"; done
-docker exec "$P" sh -c 'rm -f /tmp/goyce-promote-*'
 
-# --- Report: staging vs prod --------------------------------------------------------
-printf '\n%-22s %8s %8s\n' table staging prod
-for t in "${INCLUDE[@]}"; do
-  s=$(q "$S" -c "SELECT count(*) FROM $t"); p=$(grep -m1 "^count $t " <<<"$out" | awk '{print $3}')
-  note=""; [[ $t == media_files ]] && note="  (prod: visitor copies are remade from rights)"
-  printf '%-22s %8s %8s%s\n' "$t" "$s" "${p:-?}" "$note"
-done
-printf '\nobjects to copy: masters %s, public %s, protected %s; visitor copies dropped (remade from rights): %s\n' \
-  "$(grep -c . "$WORK/masters.list" || true)" "$(grep -c . "$WORK/public.list" || true)" "$(grep -c . "$WORK/protected.list" || true)" \
-  "$(grep -m1 '^count media_files_dropped ' <<<"$out" | awk '{print $3}')"
-if (( DRY )); then log "dry run: rolled back, nothing copied"; exit 0; fi
-date -u +%FT%T.%6NZ > "$MARK"
+report() {
+
+  printf '\n%-22s %8s %8s\n' table staging prod
+  for t in "${INCLUDE[@]}"; do
+    s=$(q "$S" -c "SELECT count(*) FROM $t"); p=$(grep -m1 "^count $t " <<<"$out" | awk '{print $3}')
+    note=""; [[ $t == media_files ]] && note="  (prod: visitor copies are remade from rights)"
+    printf '%-22s %8s %8s%s\n' "$t" "$s" "${p:-?}" "$note"
+  done
+  printf '\nobjects to copy: masters %s, public %s, protected %s; visitor copies dropped (remade from rights): %s\n' \
+    "$(grep -c . "$WORK/masters.list" || true)" "$(grep -c . "$WORK/public.list" || true)" "$(grep -c . "$WORK/protected.list" || true)" \
+    "$(grep -m1 '^count media_files_dropped ' <<<"$out" | awk '{print $3}')"
+}
+if (( DRY )); then report; log "dry run: rolled back, nothing copied"; exit 0; fi
 
 # --- Media objects -------------------------------------------------------------------
 if (( MEDIA )); then
   envf() { sed -n "s/^$2=//p" "/etc/goyce/$1/app.env"; }
-  [[ -n "$(envf prod S3_ENDPOINT)" && -n "$(envf staging S3_ENDPOINT)" ]] || die "S3_* missing in prod or staging app.env (database is promoted; rerun media with: goyce-promote-content after setting them)"
+  [[ -n "$(envf prod S3_ENDPOINT)" && -n "$(envf staging S3_ENDPOINT)" ]] || die "S3_* missing in prod or staging app.env — nothing promoted (or use --no-media)"
   {
     for side in src:staging dst:prod; do
       n=${side%%:*} e=${side#*:}; N=${n^^}
@@ -182,15 +187,24 @@ if (( MEDIA )); then
     [[ -s "$WORK/$b.list" ]] || continue
     if ! o=$(rc copy "src:goyce-$b-staging" "dst:goyce-$b" --files-from-raw "/w/$b.list" --no-traverse \
              --contimeout 30s --timeout 5m --retries 3 --log-level ERROR 2>&1); then
-      printf '%s\n' "$o" | tail -5; die "copy goyce-$b-staging → goyce-$b failed (database is promoted; a rerun is safe)"
+      printf '%s\n' "$o" | tail -5; die "copy goyce-$b-staging → goyce-$b failed — database not promoted; a rerun is safe"
     fi
     log "goyce-$b: $(grep -c . "$WORK/$b.list") objects present in prod"
   done
-  log "objects copied; the prod media-worker now remakes the visitor copies from the rights (≈ 30 s to start)"
+  log "objects copied — now the database"
 else
   log "--no-media: objects not copied (database only)"
 fi
 
+load COMMIT
+grep -E "rewritten" <<<"$out" | sed 's/^.*NOTICE: */[promote] /' || true
+date -u +%FT%T.%6NZ > "$MARK"
+report
+# Belt and braces: a job that failed for a missing original (an earlier run) goes back to the queue.
+n=$(q "$P" -c "WITH r AS (UPDATE media_jobs SET status = 'queued', error = NULL, updated_at = now()
+               WHERE status = 'failed' AND error LIKE '%object not found%' RETURNING 1) SELECT count(*) FROM r")
+(( n == 0 )) || log "requeued $n media jobs that had failed on a missing original"
+log "media jobs failed: $(q "$P" -c "SELECT count(*) FROM media_jobs WHERE status = 'failed'"); the media-worker remakes the visitor copies from the rights (≈ 30 s to start)"
 docker exec goyce-prod-api-1 /usr/local/bin/api sample check >/dev/null || die "prod: «Nümunə» items found after promotion"
 log "prod: api sample check = 0"
 log "done — marker $(cat "$MARK")"
