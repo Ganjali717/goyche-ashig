@@ -1,0 +1,335 @@
+{
+  "schema": "goyce-media-manifest/v1",
+  "collected": "2026-12-27",
+  "collector": "Content agent",
+  "rules": [
+    "Yalnız YouTube-un öz pleyeri; heç nə endirilmir.",
+    "Aşıq və hava yalnız videonun başlığı və ya təsviri onları adla göstərəndə bağlanır; əlaqənin mənbəyi videonun özüdür."
+  ],
+  "items": [
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "-2RGOqtnyus",
+      "sourceUrl": "https://www.youtube.com/watch?v=-2RGOqtnyus",
+      "title": "Süsənbəri aşıq havası - Ağ Aşıq - Rüstəmov Rəvan",
+      "type": "diger",
+      "performerName": "Rəvan Rüstəmov",
+      "author": "Ashiq Seneti Kafedrasi",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-allahverdi",
+          "role": "about"
+        }
+      ],
+      "havaSlug": "susenberi",
+      "havaName": "Süsənbəri",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Söz: Ağ Aşıq (başlıq)"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "Ci69WS6lzIU",
+      "sourceUrl": "https://www.youtube.com/watch?v=Ci69WS6lzIU",
+      "title": "Aşıq İmran Həsənov-Çoban Məhəmmədin Qars səfəri",
+      "type": "diger",
+      "performerName": "Aşıq İmran Həsənov",
+      "author": "Məhəmmədəli Məşədiyev",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-coban-mehemmed",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-imran",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "_4krXjv8zjQ",
+      "sourceUrl": "https://www.youtube.com/watch?v=_4krXjv8zjQ",
+      "title": "Aşıq Talıb- Göyçə gözəlləməsi",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Talıb",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-talib",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "goyce-gozellemesi",
+      "havaName": "Göyçə gözəlləməsi",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "heYMotOU_Q8",
+      "sourceUrl": "https://www.youtube.com/watch?v=heYMotOU_Q8",
+      "title": "Cilli Aşıq Müseyib - \"Qaragöz\"",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Müseyib",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-museyib",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "qaragoz",
+      "havaName": "Qaragöz",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "VqbOt4elYS8",
+      "sourceUrl": "https://www.youtube.com/watch?v=VqbOt4elYS8",
+      "title": "Aşıq Hacı və Aşıq Nuriddin - Ağır şərili",
+      "type": "diger",
+      "performerName": "Aşıq Hacı, Aşıq Nuriddin",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "performed"
+        },
+        {
+          "id": "ashiq-nuriddin",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "agir-serili",
+      "havaName": "Ağır Şərili",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "5vmsUP6A2JM",
+      "sourceUrl": "https://www.youtube.com/watch?v=5vmsUP6A2JM",
+      "title": "Miskin Abdal - Dağlar | Fizuli Rəhimoğlu",
+      "type": "diger",
+      "performerName": "Fizuli Rəhimoğlu",
+      "author": "Fizuli Rəhimoğlu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-miskin-abdal",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Qiraət"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "1P4hQUbnfuE",
+      "sourceUrl": "https://www.youtube.com/watch?v=1P4hQUbnfuE",
+      "title": "\"Aşıq Musa və Mələknisə xanım\" dastanı",
+      "type": "radio-ve-tv",
+      "performerName": "Aşıq Ələddin Göyçəli, Aşıq İxtiyar Qaraqoyunlu",
+      "author": "AZƏRBAYCAN AŞIQLAR BİRLİYİ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-musa",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Təsvirdə: Aşıq Musa Səfəroğlu. Mədəniyyət kanalı, «Saz-söz axşamı»"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "rNC8hSMuidQ",
+      "sourceUrl": "https://www.youtube.com/watch?v=rNC8hSMuidQ",
+      "title": "Daşkəndli Aşıq Nəcəf (Mədəniyyət TV - 2018)",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-necef-daskendli",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Mədəniyyət TV, 2018"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "nw_QQUuIiLk",
+      "sourceUrl": "https://www.youtube.com/watch?v=nw_QQUuIiLk",
+      "title": "\"Növrəs İman dastan hekayəti\"nin yeni təqdimatı. Söyləyir ustad aşıq Arif Əsgərov",
+      "type": "diger",
+      "performerName": "Aşıq Arif Əsgərov",
+      "author": "AZƏRBAYCAN AŞIQLAR BİRLİYİ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-novres-iman",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan-hekayət"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "aNBUv3SjYws",
+      "sourceUrl": "https://www.youtube.com/watch?v=aNBUv3SjYws",
+      "title": "Aşıq Əsəd Rzayev - Çoban bayatısı",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Əsəd Rzayev",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-esed",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "YRB7q0yR8hg",
+      "sourceUrl": "https://www.youtube.com/watch?v=YRB7q0yR8hg",
+      "title": "Aşıq İslam Yusifov və Aşıqlar xoru - Paşaköçdü",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq İslam Yusifov, Aşıqlar xoru",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-islam-yusifov",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "vG9CItI_aCw",
+      "sourceUrl": "https://www.youtube.com/watch?v=vG9CItI_aCw",
+      "title": "Zodlu Aşıq Ağayarın Aşıq Ələsgər haqqında xatirələri",
+      "type": "musahibe",
+      "performerName": "Aşıq Ağayar",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-agayar",
+          "role": "featured"
+        },
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Xatirələr, 1970-ci illərin sonu (təsvir)"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "m72NjdVAV-M",
+      "sourceUrl": "https://www.youtube.com/watch?v=m72NjdVAV-M",
+      "title": "Aşıq Savad (Olarmı)",
+      "type": "diger",
+      "performerName": "Lilpar Cəmşidqızı",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-savad",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Aşıq Savadın «Olarmı» qoşması, qiraət (təsvir)"
+    }
+  ]
+}
