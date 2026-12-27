@@ -419,6 +419,10 @@ func TestTuneTiesNeedASource(t *testing.T) {
 	if h = must[HavaDetail](t)(bare.Hava(ctx, "goyce-gulu")); len(h.Ashiqs) != 1 || h.Ashiqs[0].Slug != "asiq-veli" {
 		t.Errorf("shown without a source: %+v", h.Ashiqs)
 	}
+	// The page itself read the ties without that rule and crashed: 500.
+	if d := must[AshiqDetail](t)(bare.Ashiq(ctx, "asiq-bilal")); d.Counts.Havas != 0 {
+		t.Errorf("counted on the page of the ashiq: %+v", d.Counts)
+	}
 	if hs := must[[]LinkedHava](t)(bare.AshiqHavas(ctx, "asiq-bilal")); len(hs) != 0 {
 		t.Errorf("on the page of the ashiq: %+v", hs)
 	}
