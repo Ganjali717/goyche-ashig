@@ -1,0 +1,115 @@
+#!/bin/bash
+# Daily backups of the portal (EM 27.12, final stage C.7).
+#   sudo /usr/local/sbin/goyce-backup run      # timer goyce-backup.timer, daily 03:10 UTC
+#   sudo /usr/local/sbin/goyce-backup verify   # timer goyce-backup-verify.timer, Sundays 05:10 UTC
+#   sudo /usr/local/sbin/goyce-backup status   # last results
+#   sudo /usr/local/sbin/goyce-backup init     # once: creates the restic repository
+# run:    goyce-db-backup prod and staging (local dump + restore check, 14 kept)
+#         → restic snapshot of /var/backups/goyce to the off-site bucket, kept
+#           14 daily / 8 weekly / 12 monthly
+#         → originals of prod media (goyce-masters) copied to <bucket>/masters with
+#           `rclone copy` (never deletes there: a lost or deleted original stays
+#           recoverable). Visitor copies (public/protected) are not backed up: the
+#           media-worker remakes them from the originals.
+# verify: restic check (5 % of the data read back), latest prod dump restored from
+#         off-site into a scratch postgres and compared with its counts.
+# Off-site settings: /etc/goyce/backup.env (600 root), keys set with
+#   sudo /usr/local/sbin/goyce-set-secret backup KEY
+#   OFFSITE_S3_ENDPOINT  https://s3.<region>.backblazeb2.com (or any S3 endpoint)
+#   OFFSITE_BUCKET       e.g. goyce-backup (private, own provider: not Cloudflare)
+#   OFFSITE_KEY_ID / OFFSITE_KEY   application key limited to that bucket
+#   RESTIC_PASSWORD      encrypts the repository; ALSO kept by Ganjali outside the server
+# Without them: local dumps only, and the run reports it (exit 3).
+# Results: /var/lib/goyce-backup/{prod,staging,offsite,masters,verify}.last
+# Managed by infra/server/modules/90-backup.sh.
+set -euo pipefail
+CMD=${1:-}
+CONF=/etc/goyce/backup.env
+STATE=/var/lib/goyce-backup
+CACHE=/var/cache/goyce-restic
+RESTIC_IMAGE=restic/restic:0.17.3@sha256:8f5a62b422a2cb1277ea0dd6e826fe1acf649e5b9f02d60e5268d5fd1976255a
+RCLONE_IMAGE=rclone/rclone:1.69@sha256:1f497a86a6466395e62a5886613a14b7b18809543566ef9fa35fa1371a7ecc0f
+log() { printf '[goyce-backup] %s\n' "$*"; }
+note() { install -d -m 700 "$STATE"; printf '%s %s %s\n' "$(date -u +%FT%TZ)" "$2" "${3:-}" > "$STATE/$1.last"; }
+die() { printf '[goyce-backup] ERROR: %s\n' "$*" >&2; exit 1; }
+[[ $EUID == 0 ]] || { echo "run with sudo" >&2; exit 2; }
+
+cfg() { sed -n "s/^$1=//p" "$CONF" 2>/dev/null | tail -1; }
+offsite_ready() { [[ -n "$(cfg OFFSITE_S3_ENDPOINT)" && -n "$(cfg OFFSITE_BUCKET)" && -n "$(cfg OFFSITE_KEY_ID)" && -n "$(cfg OFFSITE_KEY)" && -n "$(cfg RESTIC_PASSWORD)" ]]; }
+WORK=$(mktemp -d /var/tmp/goyce-backup.XXXX); chmod 700 "$WORK"; trap 'rm -rf "$WORK"' EXIT
+restic_env() {
+  umask 077
+  printf 'RESTIC_REPOSITORY=s3:%s/%s/restic\nRESTIC_PASSWORD=%s\nAWS_ACCESS_KEY_ID=%s\nAWS_SECRET_ACCESS_KEY=%s\n' \
+    "$(cfg OFFSITE_S3_ENDPOINT)" "$(cfg OFFSITE_BUCKET)" "$(cfg RESTIC_PASSWORD)" "$(cfg OFFSITE_KEY_ID)" "$(cfg OFFSITE_KEY)" > "$WORK/restic.env"
+}
+restic() { # restic <extra docker args…> -- <restic args…>
+  local dargs=(); while [[ $1 != -- ]]; do dargs+=("$1"); shift; done; shift
+  install -d -m 700 "$CACHE"
+  docker run --rm --env-file "$WORK/restic.env" --hostname goyce-server -v "$CACHE:/root/.cache/restic:z" "${dargs[@]}" "$RESTIC_IMAGE" "$@"
+}
+
+case "$CMD" in
+  status)
+    for f in prod staging offsite masters verify; do
+      printf '%-8s %s\n' "$f" "$(cat "$STATE/$f.last" 2>/dev/null || echo 'never')"
+    done
+    offsite_ready || echo "off-site: not configured ($CONF)"
+    ;;
+  init)
+    offsite_ready || die "set OFFSITE_* and RESTIC_PASSWORD first (see runbook-backup.md)"
+    restic_env
+    if restic -- cat config >/dev/null 2>&1; then log "repository exists"; else restic -- init; fi
+    ;;
+  run)
+    rc=0
+    for env in prod staging; do
+      if docker inspect "goyce-$env-postgres-1" >/dev/null 2>&1; then
+        /usr/local/sbin/goyce-db-backup "$env" >/dev/null || { log "$env: dump or its restore check FAILED"; rc=1; }
+        log "$env: $(cut -d' ' -f3- "$STATE/$env.last")"
+      fi
+    done
+    if ! offsite_ready; then log "off-site not configured — local dumps only"; note offsite NOT-CONFIGURED; exit 3; fi
+    restic_env
+    if out=$(restic -v /var/backups/goyce:/backup:ro,z -- backup --tag daily --one-file-system /backup 2>&1); then
+      restic -- forget --tag daily --keep-daily 14 --keep-weekly 8 --keep-monthly 12 --prune >/dev/null 2>&1 || log "forget/prune failed (next run retries)"
+      snap=$(grep -oE 'snapshot [0-9a-f]+ saved' <<<"$out" | awk '{print $2}')
+      note offsite OK "snapshot=$snap"; log "off-site snapshot $snap"
+    else
+      tail -5 <<<"$out"; note offsite FAILED; rc=1
+    fi
+    # Originals of prod media → <bucket>/masters (copy only: nothing is deleted there).
+    envf() { sed -n "s/^$1=//p" /etc/goyce/prod/app.env | tail -1; }
+    if [[ -n "$(envf S3_ENDPOINT)" ]]; then
+      printf 'RCLONE_CONFIG_R2_TYPE=s3\nRCLONE_CONFIG_R2_PROVIDER=Cloudflare\nRCLONE_CONFIG_R2_ENDPOINT=%s\nRCLONE_CONFIG_R2_ACCESS_KEY_ID=%s\nRCLONE_CONFIG_R2_SECRET_ACCESS_KEY=%s\nRCLONE_CONFIG_R2_NO_CHECK_BUCKET=true\nRCLONE_CONFIG_OFF_TYPE=s3\nRCLONE_CONFIG_OFF_PROVIDER=Other\nRCLONE_CONFIG_OFF_ENDPOINT=%s\nRCLONE_CONFIG_OFF_ACCESS_KEY_ID=%s\nRCLONE_CONFIG_OFF_SECRET_ACCESS_KEY=%s\nRCLONE_CONFIG_OFF_NO_CHECK_BUCKET=true\n' \
+        "$(envf S3_ENDPOINT)" "$(envf S3_ACCESS_KEY_ID)" "$(envf S3_SECRET_ACCESS_KEY)" \
+        "$(cfg OFFSITE_S3_ENDPOINT)" "$(cfg OFFSITE_KEY_ID)" "$(cfg OFFSITE_KEY)" > "$WORK/rclone.env"
+      if out=$(docker run --rm --env-file "$WORK/rclone.env" "$RCLONE_IMAGE" copy r2:goyce-masters "off:$(cfg OFFSITE_BUCKET)/masters" \
+               --immutable --contimeout 30s --timeout 10m --retries 3 --stats-log-level ERROR --log-level ERROR 2>&1); then
+        n=$(docker run --rm --env-file "$WORK/rclone.env" "$RCLONE_IMAGE" size "off:$(cfg OFFSITE_BUCKET)/masters" --json 2>/dev/null | sed -n 's/.*"count":\([0-9]*\).*/\1/p')
+        note masters OK "objects=${n:-?}"; log "masters off-site: ${n:-?} objects"
+      else
+        tail -5 <<<"$out"; note masters FAILED; rc=1
+      fi
+    else
+      log "prod S3_* not set — media originals not copied"
+    fi
+    exit $rc
+    ;;
+  verify)
+    offsite_ready || die "off-site not configured"
+    restic_env
+    restic -- check --read-data-subset=5% >/dev/null 2>"$WORK/check.err" || { tail -5 "$WORK/check.err"; note verify FAILED "restic check"; die "restic check failed"; }
+    # The newest prod dump in the latest snapshot, restored from off-site.
+    f=$(restic -- ls latest --json 2>/dev/null | grep -oE '"path":"/backup/prod/[0-9TZ]+\.dump"' | sed 's/.*"\/backup\///; s/"$//' | sort | tail -1)
+    [[ -n "$f" ]] || { note verify FAILED "no prod dump in the latest snapshot"; die "no prod dump in the latest snapshot"; }
+    install -d -m 700 "$WORK/r"
+    restic -v "$WORK/r:/restore:z" -- restore latest --target /restore --include "/backup/$f" --include "/backup/$f.counts" >/dev/null \
+      || { note verify FAILED "restore"; die "restic restore failed"; }
+    if /usr/local/sbin/goyce-db-backup prod --check "$WORK/r/backup/$f"; then
+      note verify OK "restored $f from off-site; counts equal"
+    else
+      note verify FAILED "restored $f: counts differ"; exit 1
+    fi
+    ;;
+  *) echo "usage: goyce-backup run|verify|status|init" >&2; exit 2 ;;
+esac

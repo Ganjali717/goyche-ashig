@@ -1,0 +1,195 @@
+#!/bin/bash
+# Carries the editorial content of staging into prod (final stage B, EM 27.12).
+#   sudo /usr/local/sbin/goyce-promote-content --dry-run     # everything, then ROLLBACK; nothing copied
+#   sudo /usr/local/sbin/goyce-promote-content               # for real
+#   … [--no-media]                                           # database only (R2 not ready yet)
+#
+# What goes over (published and draft content of the editors):
+#   items and every per-kind table, relations, sources, fields, translations, SEO,
+#   pages, «Sayt» documents and their published versions, settings, taxonomies,
+#   featured slots, weeks, lineage, redirects, media records.
+# What does not: users and everything about them (sessions, 2FA, recovery codes,
+#   profiles, invitation links, password resets, views), audit log, submissions of
+#   the forms and their files, comments, assignments and schedules of staging
+#   editors, unfinished uploads, the media queue — and the item history
+#   (item_versions, trash): it holds staging editors' e-mails and test edits; prod
+#   history starts at the promotion, staging keeps the old one. «Nümunə» items
+#   (is_sample) are refused before and deleted after, to be sure.
+# Media: only the originals in goyce-masters-staging are copied (same keys) to
+#   goyce-masters; the media rows keep only those. The prod media-worker then makes
+#   the visitor copies again from the rights (#199): restricted/unknown get none.
+#   Research pictures already in the public bucket (open licences) are copied as is.
+#   Addresses *-staging.goycheashig.az in the content are rewritten to prod.
+# Safety: refuses when editors already worked in prod (history rows) or content
+#   changed after the last promotion, when submissions/comments/plans exist in
+#   prod, when migration versions differ, or when staging has «Nümunə» items.
+#   Before writing: a verified prod backup (goyce-db-backup). Everything in one
+#   transaction. Idempotent while prod is untouched: a re-run replaces the same set.
+# Managed by infra/server/modules/90-backup.sh.
+set -euo pipefail
+DRY=0 MEDIA=1
+for a in "$@"; do case "$a" in --dry-run) DRY=1 ;; --no-media) MEDIA=0 ;; *) echo "usage: goyce-promote-content [--dry-run] [--no-media]" >&2; exit 2 ;; esac; done
+[[ $EUID == 0 ]] || { echo "run with sudo" >&2; exit 2; }
+S=goyce-staging-postgres-1 P=goyce-prod-postgres-1
+MARK=/opt/goyce/deploy/prod/promoted-at
+RCLONE_IMAGE=rclone/rclone:1.69@sha256:1f497a86a6466395e62a5886613a14b7b18809543566ef9fa35fa1371a7ecc0f
+WORK=$(mktemp -d /var/tmp/goyce-promote.XXXX); chmod 700 "$WORK"; trap 'rm -rf "$WORK"' EXIT
+log() { printf '[promote] %s\n' "$*"; }
+die() { printf '[promote] ERROR: %s\n' "$*" >&2; exit 1; }
+q() { docker exec -i "$1" psql -U postgres -d goyce -XAtq -v ON_ERROR_STOP=1 "${@:2}"; }
+
+INCLUDE=(items ashiqs havas poems places publications instruments lessons news notations
+  archive_items images glossary_terms sources relations item_fields item_translations item_seo
+  pages site_docs site_versions site_settings taxonomies featured_slots ashiq_weeks
+  ashiq_week_excluded lineage_drafts lineage_pins lineage_versions redirects
+  media_assets media_files media_folders media_in_folder)
+# Excluded on purpose (see the header). Every table must be in one of the two lists.
+EXCLUDE=(users sessions audit_log cms_views login_throttle recovery_codes totp_enrolments
+  user_profiles password_resets team_links media_uploads media_jobs submissions
+  submission_files item_comments item_work item_plans item_versions trash goose_db_version)
+# Excluded tables that reference included ones: emptied together with them; must be empty in prod.
+DEPENDENT=(item_comments item_work item_plans media_uploads submission_files)
+
+# --- Preconditions --------------------------------------------------------------
+for c in "$S" "$P"; do
+  [[ "$(docker inspect -f '{{.State.Health.Status}}' "$c" 2>/dev/null)" == healthy ]] || die "$c is not running (deploy prod first)"
+done
+vs=$(q "$S" -c "SELECT max(version_id) FROM goose_db_version WHERE is_applied")
+vp=$(q "$P" -c "SELECT max(version_id) FROM goose_db_version WHERE is_applied")
+[[ "$vs" == "$vp" ]] || die "migration versions differ: staging $vs, prod $vp — deploy the same release to both"
+mapfile -t tables < <(q "$S" -c "SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE' ORDER BY 1")
+for t in "${tables[@]}"; do
+  [[ " ${INCLUDE[*]} ${EXCLUDE[*]} " == *" $t "* ]] || die "table $t is in neither list — decide in goyce-promote-content (INCLUDE or EXCLUDE)"
+done
+# Stricter than `api sample check` (that one counts only what visitors are served): any row.
+ns=$(q "$S" -c "SELECT count(*) FROM items WHERE is_sample")
+[[ "$ns" == 0 ]] || die "staging has $ns «Nümunə» items — run: sudo /usr/local/sbin/goyce-deploy staging api sample purge"
+for t in "${DEPENDENT[@]}"; do
+  n=$(q "$P" -c "SELECT count(*) FROM $t"); [[ "$n" == 0 ]] || die "prod $t has $n rows — prod is in use; promotion would delete them"
+done
+pitems=$(q "$P" -c "SELECT count(*) FROM items")
+# Editing in the CMS leaves history (item_versions, trash), which is never promoted:
+# history in prod means editors worked there.
+hist=$(q "$P" -c "SELECT (SELECT count(*) FROM item_versions) + (SELECT count(*) FROM trash)")
+[[ "$hist" == 0 ]] || die "prod has $hist history rows — editors worked in prod; refusing to overwrite their work"
+if [[ -f "$MARK" ]]; then
+  plast=$(q "$P" -c "SELECT coalesce(max(updated_at), 'epoch')::text FROM items")
+  [[ "$(q "$P" -c "SELECT '$plast'::timestamptz <= '$(cat "$MARK")'::timestamptz")" == t ]] \
+    || die "prod content changed after the last promotion ($(cat "$MARK")) — refusing to overwrite it"
+fi
+log "checks ok: migrations $vs, staging without «Nümunə», prod untouched ($pitems items)"
+
+# --- Backup of prod (verified) -----------------------------------------------------
+if (( DRY )); then log "dry run: prod backup skipped"; else
+  /usr/local/sbin/goyce-db-backup prod >/dev/null || die "prod backup or its restore check failed"
+  log "prod backup verified: $(cut -d' ' -f1-3 /var/lib/goyce-backup/prod.last)"
+fi
+
+# --- Data -----------------------------------------------------------------------------
+targs=(); for t in "${INCLUDE[@]}"; do targs+=(-t "public.$t"); done
+docker exec "$S" pg_dump -U postgres -d goyce -Fc --data-only --no-owner "${targs[@]}" > "$WORK/content.dump"
+log "staging content dump: $(du -h "$WORK/content.dump" | cut -f1)"
+docker exec -i "$P" pg_restore -f - --data-only --disable-triggers --no-owner < "$WORK/content.dump" > "$WORK/content.sql" 2>/dev/null \
+  || docker run --rm -i --network none "$(docker inspect -f '{{.Config.Image}}' "$P")" pg_restore -f - --data-only --disable-triggers --no-owner < "$WORK/content.dump" > "$WORK/content.sql"
+truncate_list=$(IFS=,; echo "${INCLUDE[*]},${DEPENDENT[*]},media_jobs")
+{
+  echo "\\set ON_ERROR_STOP 1"
+  echo "BEGIN;"
+  echo "TRUNCATE $truncate_list;"
+  cat "$WORK/content.sql"
+  echo "SET search_path = public; SET client_min_messages = notice;"
+  cat <<'SQL'
+-- «Nümunə» never reaches prod.
+DELETE FROM items WHERE is_sample;
+-- Media (#199): a visitor copy of an item with an original is made again in prod
+-- from its rights; a copy without an original stays only where its rights allow it
+-- (open → public, portal_only → protected); uploads in quarantine are dropped.
+CREATE TEMP TABLE promote_drop AS
+SELECT f.media_id, f.role, f.variant FROM media_files f LEFT JOIN items i ON i.id = f.media_id
+WHERE f.bucket = 'goyce-quarantine-staging'
+   OR (f.bucket IN ('goyce-public-staging', 'goyce-protected-staging') AND (
+        EXISTS (SELECT 1 FROM media_files o WHERE o.media_id = f.media_id AND o.bucket = 'goyce-masters-staging')
+        OR f.bucket <> CASE i.rights WHEN 'open' THEN 'goyce-public-staging' WHEN 'portal_only' THEN 'goyce-protected-staging' ELSE '' END));
+DELETE FROM media_files f USING promote_drop d WHERE (f.media_id, f.role, f.variant) = (d.media_id, d.role, d.variant);
+SELECT 'count media_files_dropped ' || count(*) FROM promote_drop;
+UPDATE media_files SET bucket = regexp_replace(bucket, '-staging$', '') WHERE bucket LIKE 'goyce-%-staging';
+-- Addresses of staging in the content → prod; pictures on the prod CDN are listed for copying.
+CREATE TEMP TABLE promote_cdn (object_key text PRIMARY KEY);
+DO $$
+DECLARE r record; n bigint; total bigint := 0;
+BEGIN
+  FOR r IN SELECT c.table_name, c.column_name, c.data_type FROM information_schema.columns c
+           JOIN information_schema.tables t USING (table_schema, table_name)
+           WHERE c.table_schema = 'public' AND t.table_type = 'BASE TABLE'
+             AND c.data_type IN ('text', 'jsonb', 'character varying')
+             AND c.table_name = ANY (string_to_array(current_setting('goyce.include'), ','))
+  LOOP
+    EXECUTE format($f$UPDATE %I SET %I = replace(replace(replace(%I::text,
+        'https://cdn-staging.goycheashig.az', 'https://cdn.goycheashig.az'),
+        'https://media-staging.goycheashig.az', 'https://media.goycheashig.az'),
+        'https://staging.goycheashig.az', 'https://goycheashig.az')::%s
+      WHERE %I::text LIKE '%%staging.goycheashig.az%%'$f$,
+      r.table_name, r.column_name, r.column_name, r.data_type, r.column_name);
+    GET DIAGNOSTICS n = ROW_COUNT; total := total + n;
+    EXECUTE format($f$INSERT INTO promote_cdn SELECT DISTINCT m[1] FROM %I,
+        regexp_matches(%I::text, 'https://cdn\.goycheashig\.az/([A-Za-z0-9][A-Za-z0-9._/-]*)', 'g') AS m
+      ON CONFLICT DO NOTHING$f$, r.table_name, r.column_name);
+  END LOOP;
+  RAISE NOTICE 'staging addresses rewritten in % values', total;
+END $$;
+SQL
+  for t in "${INCLUDE[@]}"; do echo "SELECT 'count $t ' || count(*) FROM $t;"; done
+  echo "\\o /tmp/goyce-promote-objects.list"
+  echo "SELECT bucket || '|' || object_key FROM media_files UNION SELECT 'goyce-public|' || object_key FROM promote_cdn ORDER BY 1;"
+  echo "\\o"
+  if (( DRY )); then echo "ROLLBACK;"; else echo "COMMIT;"; fi
+} > "$WORK/apply.sql"
+docker exec "$P" sh -c 'rm -f /tmp/goyce-promote-*'
+out=$(docker exec -i "$P" psql -U postgres -d goyce -XAtq -v ON_ERROR_STOP=1 \
+      -c "SET goyce.include = '$(IFS=,; echo "${INCLUDE[*]}")'" -f - < "$WORK/apply.sql" 2>&1) || { echo "$out" | tail -20; die "load into prod failed — rolled back, prod unchanged"; }
+grep -E "rewritten" <<<"$out" | sed 's/^.*NOTICE: */[promote] /' || true
+docker exec "$P" cat /tmp/goyce-promote-objects.list > "$WORK/objects.list"   # /tmp is a tmpfs: docker cp cannot see it
+for b in masters public protected; do sed -n "s/^goyce-$b|//p" "$WORK/objects.list" > "$WORK/$b.list"; done
+docker exec "$P" sh -c 'rm -f /tmp/goyce-promote-*'
+
+# --- Report: staging vs prod --------------------------------------------------------
+printf '\n%-22s %8s %8s\n' table staging prod
+for t in "${INCLUDE[@]}"; do
+  s=$(q "$S" -c "SELECT count(*) FROM $t"); p=$(grep -m1 "^count $t " <<<"$out" | awk '{print $3}')
+  note=""; [[ $t == media_files ]] && note="  (prod: visitor copies are remade from rights)"
+  printf '%-22s %8s %8s%s\n' "$t" "$s" "${p:-?}" "$note"
+done
+printf '\nobjects to copy: masters %s, public %s, protected %s; visitor copies dropped (remade from rights): %s\n' \
+  "$(grep -c . "$WORK/masters.list" || true)" "$(grep -c . "$WORK/public.list" || true)" "$(grep -c . "$WORK/protected.list" || true)" \
+  "$(grep -m1 '^count media_files_dropped ' <<<"$out" | awk '{print $3}')"
+if (( DRY )); then log "dry run: rolled back, nothing copied"; exit 0; fi
+date -u +%FT%T.%6NZ > "$MARK"
+
+# --- Media objects -------------------------------------------------------------------
+if (( MEDIA )); then
+  envf() { sed -n "s/^$2=//p" "/etc/goyce/$1/app.env"; }
+  [[ -n "$(envf prod S3_ENDPOINT)" && -n "$(envf staging S3_ENDPOINT)" ]] || die "S3_* missing in prod or staging app.env (database is promoted; rerun media with: goyce-promote-content after setting them)"
+  {
+    for side in src:staging dst:prod; do
+      n=${side%%:*} e=${side#*:}; N=${n^^}
+      printf 'RCLONE_CONFIG_%s_TYPE=s3\nRCLONE_CONFIG_%s_PROVIDER=Cloudflare\nRCLONE_CONFIG_%s_ENDPOINT=%s\nRCLONE_CONFIG_%s_ACCESS_KEY_ID=%s\nRCLONE_CONFIG_%s_SECRET_ACCESS_KEY=%s\nRCLONE_CONFIG_%s_NO_CHECK_BUCKET=true\n' \
+        "$N" "$N" "$N" "$(envf "$e" S3_ENDPOINT)" "$N" "$(envf "$e" S3_ACCESS_KEY_ID)" "$N" "$(envf "$e" S3_SECRET_ACCESS_KEY)" "$N"
+    done
+  } > "$WORK/rclone.env"; chmod 600 "$WORK/rclone.env"
+  rc() { docker run --rm --env-file "$WORK/rclone.env" -v "$WORK:/w:ro" "$RCLONE_IMAGE" "$@"; }
+  for b in masters public protected; do
+    [[ -s "$WORK/$b.list" ]] || continue
+    if ! o=$(rc copy "src:goyce-$b-staging" "dst:goyce-$b" --files-from-raw "/w/$b.list" --no-traverse \
+             --contimeout 30s --timeout 5m --retries 3 --log-level ERROR 2>&1); then
+      printf '%s\n' "$o" | tail -5; die "copy goyce-$b-staging → goyce-$b failed (database is promoted; a rerun is safe)"
+    fi
+    log "goyce-$b: $(grep -c . "$WORK/$b.list") objects present in prod"
+  done
+  log "objects copied; the prod media-worker now remakes the visitor copies from the rights (≈ 30 s to start)"
+else
+  log "--no-media: objects not copied (database only)"
+fi
+
+docker exec goyce-prod-api-1 /usr/local/bin/api sample check >/dev/null || die "prod: «Nümunə» items found after promotion"
+log "prod: api sample check = 0"
+log "done — marker $(cat "$MARK")"
