@@ -11,9 +11,13 @@ import (
 //     only after a click. Covers are our own copies in the public bucket
 //     (EM 23.12), so i.ytimg.com is not allowed.
 //   - Cloudflare Turnstile on the public forms: script, frame and its calls.
+//   - The visit counter of Cloudflare (Ganjali 27.12, #237): one script, put
+//     into the page by Cloudflare itself. It sends its numbers to /cdn-cgi/rum
+//     of this site, so connect-src stays as it is. Not in the CMS.
 const (
 	youtubeEmbed = "https://www.youtube-nocookie.com"
 	turnstile    = "https://challenges.cloudflare.com"
+	counter      = "https://static.cloudflareinsights.com/beacon.min.js/"
 )
 
 // CSP is the Content-Security-Policy of the site's pages. uploadTo is the
@@ -79,16 +83,27 @@ const MediaCSP = "default-src 'none'; sandbox"
 // APICSP is the policy of JSON answers: nothing may load or frame them.
 const APICSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 
+// withCounter lets a page run the visit counter.
+func withCounter(policy string) string {
+	return strings.Replace(policy, "script-src 'self' ", "script-src 'self' "+counter+" ", 1)
+}
+
+// inOffice tells the pages of the CMS from those of the site.
+func inOffice(p string) bool { return p == "/cms" || strings.HasPrefix(p, "/cms/") }
+
 // SecurityHeaders sets a Content-Security-Policy on every response of the
 // server, before the handler runs (audit A-008: the CSP belongs to the
-// application, not to Caddy): page for everything outside /api/, APICSP for
-// /api/. A handler may set a stricter one itself (/_media does). Errors
+// application, not to Caddy): page for everything outside /api/ (with the
+// visit counter outside the CMS), APICSP for /api/. A handler may set a stricter one itself (/_media does). Errors
 // written by Go (404, 405, 500 after a panic) carry it too, and so does
 // X-Content-Type-Options.
 func SecurityHeaders(h http.Handler, page string) http.Handler {
+	public := withCounter(page)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		p := page
+		p := public
 		switch {
+		case inOffice(r.URL.Path):
+			p = page
 		case r.URL.Path == "/api" || strings.HasPrefix(r.URL.Path, "/api/"):
 			p = APICSP
 		case strings.HasPrefix(r.URL.Path, "/_media/"):

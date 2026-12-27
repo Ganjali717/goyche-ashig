@@ -312,7 +312,13 @@ func (s *site) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	b.WriteString(s.withFirst(head.First, built, lang))
 	h := w.Header()
 	h.Set("Content-Type", "text/html; charset=utf-8")
-	h.Set("Cache-Control", "no-cache")
+	cache := "no-cache"
+	if inOffice(p) {
+		// Nothing on the way may add to these pages: Cloudflare would put its
+		// visit counter here too, and it reports the address of the page.
+		cache = "no-cache, no-transform"
+	}
+	h.Set("Cache-Control", cache)
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Add("Vary", "Accept-Encoding")
 	body := b.Bytes()
