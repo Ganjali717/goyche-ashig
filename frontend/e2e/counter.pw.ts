@@ -13,16 +13,16 @@ test('the visit counter runs on the site and never in the office', async ({ page
   page.on('pageerror', (e) => bad.push(`${page.url()}: ${e.message}`));
   await stub(page);
   let ran = 0;
-  await page.route(`${SRC}`, (r) => {
+  await page.route(SRC, (r) => {
     ran++;
     return r.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: "navigator.sendBeacon('/cdn-cgi/rum', '{}');" });
   });
-  await page.route('**/cdn-cgi/rum', (r) => r.fulfill({ status: 204 }));
+  await page.route('**/cdn-cgi/rum*', (r) => r.fulfill({ status: 204 }));
   // What Cloudflare does on the way: adds the script unless told «no-transform».
   await page.route((u) => u.host === 'localhost:4173' && !/^\/(api|assets|cdn-cgi)\//.test(u.pathname), async (route) => {
     if (route.request().resourceType() !== 'document') return route.fallback();
     const res = await route.fetch();
-    if (res.headers()['cache-control']?.includes('no-transform')) return route.fulfill({ response: res });
+    if (res.headers()['cache-control'].includes('no-transform')) return route.fulfill({ response: res });
     const body = (await res.text()).replace('</body>', `<script type="module" src="${SRC}" crossorigin="anonymous"></script></body>`);
     return route.fulfill({ response: res, body });
   });
