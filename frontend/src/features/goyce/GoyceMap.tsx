@@ -9,6 +9,7 @@ import { useVision } from '../vision/vision';
 import { mapColours } from './colours';
 import { arrange, type Box, type Label } from './labels';
 import { isPlaced, names, type Placed } from './onMap';
+import { openStill, stillFirst } from './still';
 import type { View } from './view';
 import './map.css';
 import { Icon } from '../../components/ui/Icon';
@@ -31,7 +32,8 @@ interface Props {
 }
 
 /** «Göyçə xəritəsi»: the land from OpenStreetMap and SRTM (view.ts, loaded
- * when the map is seen), the villages from the portal. The names are buttons
+ * when the map is seen; on a phone a picture of it first, still.ts, and the
+ * live map when it is touched), the villages from the portal. The names are buttons
  * over the picture, so the keyboard and a screen reader have them too. */
 export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props) {
   const { t, tn } = useI18n();
@@ -40,10 +42,13 @@ export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props
   const perPlace = useQuery(queries.ashiqsPerPlace());
   const counts = only ?? perPlace.data;
   const [chosen, setChosen] = useState<string | null>(null);
-  const [state, setState] = useState<'wait' | 'open' | 'off'>('wait');
+  const [state, setState] = useState<'wait' | 'still' | 'open' | 'off'>('wait');
+  const [waking, setWaking] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const ground = useRef<HTMLDivElement>(null);
   const view = useRef<View | null>(null);
+  /** From the picture to the live map, and then what was asked of it. */
+  const wake = useRef<(then?: (v: View) => void) => void>(() => undefined);
 
   const all = places.data?.items;
   const dots = useMemo(() => {
@@ -71,12 +76,13 @@ export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props
     if (!v || !f) return;
     const box = f.getBoundingClientRect();
     const items = new Map([...f.querySelectorAll<HTMLLIElement>('li[data-id]')].map((li) => [li.dataset.id ?? '', li]));
+    const moves: [HTMLLIElement, number, number][] = [];
     const label = (id: string, at: { lat: number; lon: number }, area = false): Label[] => {
       const el = items.get(id);
       const text = el?.querySelector<HTMLElement>('[data-name]');
       if (!el || !text) return [];
       const p = v.project(at.lat, at.lon);
-      el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+      moves.push([el, p.x, p.y]);
       return [{ id, x: p.x, y: p.y, w: text.offsetWidth, h: text.offsetHeight, area }];
     };
     // What floats over the map keeps its place: no name goes under it.
@@ -92,6 +98,8 @@ export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props
       ...regions.flatMap((r) => label(r.id, r, true)),
       ...dots.filter((p) => p.slug !== key && !(counts?.get(p.slug) ?? 0)).flatMap((p) => label(p.slug, p)),
     ];
+    // All is measured before anything moves: one layout, not one for each name.
+    for (const [el, x, y] of moves) el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     const sides = arrange(labels, { w: f.clientWidth, h: f.clientHeight }, taken);
     for (const [id, el] of items) {
       const side = sides.get(id);
@@ -111,11 +119,18 @@ export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props
     const g = ground.current;
     if (!el || !g || !ready) return;
     let gone = false;
-    const start = () => {
-      if (gone) return;
-      const at = dots.find((p) => p.slug === focus);
+    const at = dots.find((p) => p.slug === focus);
+    const spotOf = at && { lat: at.lat, lon: at.lon };
+    const onMove = () => { latest.current(); };
+    const named = () => { if ('fonts' in document) void document.fonts.ready.then(onMove); };
+    const live = (then?: (v: View) => void) => {
       const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('v-still');
-      const fail = () => { if (!gone) { view.current = null; setState('off'); } };
+      const fail = () => {
+        if (gone) return;
+        view.current?.close();
+        view.current = null;
+        setState('off');
+      };
       import('./view')
         .then((m) =>
           gone
@@ -124,19 +139,40 @@ export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props
                 colours: mapColours(el),
                 still,
                 words: { map: t('map.name'), wheel: t('map.wheel'), wheelMac: t('map.wheelMac'), touch: t('map.touch') },
-                focus: at && { lat: at.lat, lon: at.lon },
-                onMove: () => { latest.current(); },
+                focus: spotOf,
+                onMove,
                 onFail: fail,
               }),
         )
         .then((v) => {
           if (!v) return;
           if (gone) { v.close(); return; }
+          view.current?.close(); // the picture, if there was one
           view.current = v;
           setState('open');
-          if ('fonts' in document) void document.fonts.ready.then(() => { latest.current(); });
+          named();
+          then?.(v);
         })
         .catch(fail);
+    };
+    const start = () => {
+      if (gone) return;
+      if (!stillFirst(el)) { live(); return; }
+      let asked = false;
+      wake.current = (then) => {
+        if (asked) return;
+        asked = true;
+        setWaking(true);
+        live(then);
+      };
+      openStill(g, { colours: mapColours(el), focus: spotOf, onMove })
+        .then((v) => {
+          if (gone) { v.close(); return; }
+          view.current = v;
+          setState('still');
+          named();
+        })
+        .catch(() => { if (!gone) live(); });
     };
     if (!('IntersectionObserver' in window)) { start(); return () => { gone = true; view.current?.close(); view.current = null; }; }
     const seen = new IntersectionObserver((e) => {
@@ -174,6 +210,10 @@ export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props
     setChosen(p.slug);
     onChoose?.(p.slug);
   };
+  const zoom = (by: number) => {
+    if (state === 'still') wake.current((v) => { v.zoom(by); });
+    else view.current?.zoom(by);
+  };
   const count = (p: Place) => tn(counts?.get(p.slug) ?? 0, 'goyce.ashiqWord');
 
   if (state === 'off') {
@@ -194,9 +234,10 @@ export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props
   }
   return (
     <div className="goyce-map-box">
-      <div ref={frame} className="goyce-map" data-state={state} aria-busy={state === 'wait'}>
-        <div ref={ground} className="ground" />
-        {state === 'wait' && <p className="goyce-map-wait">{t('page.loading')}</p>}
+      <div ref={frame} className="goyce-map" data-state={state} aria-busy={state === 'wait' || (state === 'still' && waking)}>
+        {/* The buttons beside it do the same for the keyboard. */}
+        <div ref={ground} className="ground" onClick={state === 'still' ? () => { wake.current(); } : undefined} />
+        {(state === 'wait' || (state === 'still' && waking)) && <p className="goyce-map-wait">{t('page.loading')}</p>}
         <ul aria-label={t('map.label')}>
           {dots.map((p) => {
             const n = names(p);
@@ -216,10 +257,10 @@ export function GoyceMap({ found, onChoose, only, focus, listed = false }: Props
           <li data-id={LAKE_ID} className="lake"><span data-name>{t('map.lake')}</span></li>
           {regions.map((r) => <li key={r.id} data-id={r.id}><span data-name>{r.name}</span></li>)}
         </ul>
-        {state === 'open' && (
+        {(state === 'open' || state === 'still') && (
           <div className="goyce-map-zoom" data-over>
-            <button type="button" aria-label={t('map.in')} onClick={() => view.current?.zoom(1)}>+</button>
-            <button type="button" aria-label={t('map.out')} onClick={() => view.current?.zoom(-1)}>−</button>
+            <button type="button" aria-label={t('map.in')} onClick={() => { zoom(1); }}>+</button>
+            <button type="button" aria-label={t('map.out')} onClick={() => { zoom(-1); }}>−</button>
             <button type="button" aria-label={t('map.whole')} onClick={() => view.current?.show(null)}>
               <Icon of={Maximize} />
             </button>

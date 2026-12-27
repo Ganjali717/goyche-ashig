@@ -1,4 +1,4 @@
-import { Map as LibreMap, setWorkerUrl, type LayerSpecification } from 'maplibre-gl';
+import { Map as LibreMap, setWorkerUrl, type ExpressionSpecification, type LayerSpecification } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import baseUrl from '@assets/map/base.json?url';
@@ -6,6 +6,7 @@ import contoursUrl from '@assets/map/contours.json?url';
 import reliefUrl from '@assets/map/relief.webp';
 import reliefSmallUrl from '@assets/map/relief-small.webp';
 import { EAST, NORTH, SOUTH, WEST } from './frame';
+import { CLOSE, CONTOURS_FROM, HOME, LINES, PADDING, wellInside } from './plan';
 import { shade, type Rgb } from './relief';
 
 // MapLibre and the data of the map: this file loads when the map is seen.
@@ -33,9 +34,10 @@ export interface View {
 }
 
 const rgb = (c: Rgb, a = 1) => `rgba(${c.join(',')},${String(a)})`;
-const CONTOURS_FROM = 9;
-/** The lake with its shores: what the map opens on. */
-const HOME: [[number, number], [number, number]] = [[44.86, 40.05], [45.98, 40.69]];
+const wide = ([from, to]: readonly [number, number]) => ['interpolate', ['linear'], ['zoom'], 8, from, 12, to] as ExpressionSpecification;
+/** The main roads wider than the others. */
+const wider = (main: readonly [number, number], other: readonly [number, number]) =>
+  ['interpolate', ['linear'], ['zoom'], 8, ['case', ['==', ['get', 'c'], 1], main[0], other[0]], 12, ['case', ['==', ['get', 'c'], 1], main[1], other[1]]] as ExpressionSpecification;
 
 const layers = (c: Colours): LayerSpecification[] => {
   const line = { 'line-join': 'round', 'line-cap': 'round' } as const;
@@ -50,11 +52,11 @@ const layers = (c: Colours): LayerSpecification[] => {
         'line-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0, 10, 0.35],
       },
     },
-    { id: 'river', type: 'line', source: 'base', filter: ['==', ['get', 'k'], 'river'], layout: line, paint: { 'line-color': rgb(c.water), 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 0.8, 12, 2.4] } },
+    { id: 'river', type: 'line', source: 'base', filter: ['==', ['get', 'k'], 'river'], layout: line, paint: { 'line-color': rgb(c.water), 'line-width': wide(LINES.river) } },
     { id: 'water', type: 'fill', source: 'base', filter: ['in', ['get', 'k'], ['literal', ['lake', 'water']]], paint: { 'fill-color': rgb(c.water) } },
-    { id: 'shore', type: 'line', source: 'base', filter: ['==', ['get', 'k'], 'lake'], layout: line, paint: { 'line-color': rgb(c.shore), 'line-width': 1.2 } },
-    { id: 'road-edge', type: 'line', source: 'base', filter: ['==', ['get', 'k'], 'road'], layout: line, paint: { 'line-color': rgb(c.land), 'line-width': ['interpolate', ['linear'], ['zoom'], 8, ['case', ['==', ['get', 'c'], 1], 2.6, 1.8], 12, ['case', ['==', ['get', 'c'], 1], 6, 4]] } },
-    { id: 'road', type: 'line', source: 'base', filter: ['==', ['get', 'k'], 'road'], layout: line, paint: { 'line-color': rgb(c.road), 'line-width': ['interpolate', ['linear'], ['zoom'], 8, ['case', ['==', ['get', 'c'], 1], 1.3, 0.8], 12, ['case', ['==', ['get', 'c'], 1], 3.4, 2]] } },
+    { id: 'shore', type: 'line', source: 'base', filter: ['==', ['get', 'k'], 'lake'], layout: line, paint: { 'line-color': rgb(c.shore), 'line-width': LINES.shore[0] } },
+    { id: 'road-edge', type: 'line', source: 'base', filter: ['==', ['get', 'k'], 'road'], layout: line, paint: { 'line-color': rgb(c.land), 'line-width': wider(LINES.mainEdge, LINES.edge) } },
+    { id: 'road', type: 'line', source: 'base', filter: ['==', ['get', 'k'], 'road'], layout: line, paint: { 'line-color': rgb(c.road), 'line-width': wider(LINES.main, LINES.road) } },
   ];
 };
 
@@ -102,7 +104,7 @@ export async function openMap(box: HTMLElement, o: Options): Promise<View> {
       layers: layers(o.colours).filter((l) => l.id !== 'relief' && l.id !== 'contours'),
     },
     bounds: HOME,
-    fitBoundsOptions: { padding: 12 },
+    fitBoundsOptions: { padding: PADDING },
     maxBounds: [[WEST, SOUTH], [EAST, NORTH]],
     maxZoom: 13,
     attributionControl: false, // our own line under the map
@@ -121,7 +123,7 @@ export async function openMap(box: HTMLElement, o: Options): Promise<View> {
   });
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
-  if (o.focus) map.jumpTo({ center: [o.focus.lon, o.focus.lat], zoom: 11 });
+  if (o.focus) map.jumpTo({ center: [o.focus.lon, o.focus.lat], zoom: CLOSE });
   map.on('move', o.onMove);
   map.on('resize', o.onMove);
   map.getCanvas().addEventListener('webglcontextlost', o.onFail);
@@ -152,12 +154,11 @@ export async function openMap(box: HTMLElement, o: Options): Promise<View> {
     zoom: (by) => { move({ zoom: map.getZoom() + by }); },
     show: (at, closer = false) => {
       if (!at) {
-        map.fitBounds(HOME, { padding: 12, duration: o.still ? 0 : 500 });
+        map.fitBounds(HOME, { padding: PADDING, duration: o.still ? 0 : 500 });
         return;
       }
       const p = map.project([at.lon, at.lat]);
-      const { clientWidth: w, clientHeight: h } = box;
-      const seen = p.x > w * 0.12 && p.x < w * 0.88 && p.y > h * 0.12 && p.y < h * 0.88;
+      const seen = wellInside(p, box.clientWidth, box.clientHeight);
       if (!seen || closer) move({ center: [at.lon, at.lat], zoom: Math.max(map.getZoom(), closer ? 10.5 : 0) });
     },
     recolour: (c) => {
