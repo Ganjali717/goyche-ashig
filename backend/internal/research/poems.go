@@ -66,8 +66,8 @@ func (b poemBook) source(id string) domain.Source {
 	return domain.Source{ID: id, Title: b.Title, Type: &kind, Citation: &cite, URL: b.URL}
 }
 
-// poemTexts reads poems.json: the texts of poems whose authors died in 1926 or
-// earlier. Its companion held-back.json (texts we may not show, or are not
+// poemTexts reads poems.json: the texts of poems whose authors died before
+// 1956. Its companion held-back.json (texts we may not show, or are not
 // sure of) is never read.
 func (r *reader) poemTexts(b []byte) error {
 	var f struct {

@@ -152,6 +152,22 @@ ssh goyce-prod 'cd / && sudo /usr/local/sbin/goyce-db-backup prod && sudo -u dep
 - `--poem-texts` даёт текст стихам, которые на prod есть только заголовком, если их не трогал редактор и они не опубликованы. Без него существующие записи не меняются совсем.
 - Запись с файлом, которого ещё нет в хранилище prod, останется в стороне. Команда напишет путь к файлу: его копирует Infra, потом запуск повторяется. Видео с YouTube это не касается.
 
+**Портреты ашыгов.** Кадры 4:5 worker делает сам: после выбора фото, после правки фокуса, после смены прав. Команда показывает, у кого фото, у кого заглушка и где не нашлось лицо. Она ничего не меняет:
+
+```bash
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy staging api media portraits --dry-run'
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy prod api media portraits --dry-run'
+```
+
+Собрать все кадры заново (по одному, в очереди; старые видны, пока не готовы новые):
+
+```bash
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy staging api media portraits --all'
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy prod api media portraits --all'
+```
+
+После правки рисунка заглушки или цветов: `node scripts/share-card.mjs` обновит фон картинок для мессенджеров.
+
 **Раз в месяц:** обновления безопасности (Dependabot в GitHub), состояние бэкапов, счета, свободное место на сервере.
 
 **Главный администратор** создаётся только на сервере, пароль вводится скрыто:

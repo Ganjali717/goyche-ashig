@@ -29,21 +29,23 @@ BOOKS = {
     "miskin2001": ("src-miskin-abdal-ismayilov-2001", dict(title="Miskin Abdal", author="Hüseyn İsmayılov", publisher="Səda", place="Bakı", year=2001, url="https://archive.org/details/huseyn-ismayilov-miskin-abdal-2001")),
     "muhit1997": ("src-xx-esr-goyce-asiq-muhiti-1997", dict(title="XX əsr Göyçə aşıq mühiti (1920–1950-ci illər)", author="Ziyəddin Məhərrəmov", publisher="Azərbaycan Ensiklopediyası NPB", place="Bakı", year=1997, url="https://archive.org/details/xx-esr-goyce-asig-muhiti")),
 }
-# Died in 1926 or earlier: both the life term (art. 25) and the term of a
-# first edition within 30 years of the death (art. 26.3) are over.
+# Died before 1956: the life term (art. 25.1) is over. The sources of the years
+# are in ../README.md. Those who died after 1926 are here by the decision of
+# Ganjali (27.12.2026): the year of the first edition (art. 26.3) is not known.
 ASHIQS = {
     "Aşıq Ələsgər": ("ashiq-elesger", 1926), "Aşıq Alı": ("ashiq-ali", 1911), "Ağ Aşıq": ("ashiq-allahverdi", 1860),
     "Ağ Aşıq Allahverdi": ("ashiq-allahverdi", 1860), "Miskin Abdal": ("ashiq-miskin-abdal", 1535), "Aşıq Musa": ("ashiq-musa", 1912),
     "Aşıq Nəcəf Daşkəndli": ("ashiq-necef-daskendli", 1919), "Şair Alməmməd": ("ashiq-sair-almemmed", 1868), "Aşıq Qurban": ("ashiq-qurban", 1915),
+    "Çoban Məhəmməd": ("ashiq-coban-mehemmed", 1937), "Aşıq Şirin": ("ashiq-sirin", 1940), "Aşıq İslam": ("ashiq-islam-yarpizli", 1943),
+    "Aşıq Əli Şairov": ("ashiq-eli-sairov", 1943), "Muxayıl Göyçəli": ("ashiq-muxayil-goyceli", 1944), "Aşıq İdris": ("ashiq-idris", 1945),
+    "Aşıq Əsəd": ("ashiq-esed", 1951), "Əsəd Rzayev": ("ashiq-esed", 1951),
 }
-# Died in 1927–1955: a first edition of 1957 or later may still be protected.
 # Two poems of the index that az.wikisource lacks and the 2004 book has.
 FROM_BOOK = {"poem-elesger-uzun-menden-niye-dondu": "Gəl, ey mehri-məhəbbətlim,", "poem-elesger-dusdu-qosayarpaq-qosma": "Sevdiciyim, hanı gözəllər xanı?"}
-LATER = {
-    "Çoban Məhəmməd": ("ashiq-coban-mehemmed", 1937), "Aşıq Əsəd": ("ashiq-esed", 1951), "Aşıq Əli Şairov": ("ashiq-eli-sairov", 1943),
-    "Muxayıl Göyçəli": ("ashiq-muxayil-goyceli", 1944), "Aşıq İdris": ("ashiq-idris", 1945), "Aşıq Şirin": ("ashiq-sirin", 1940),
-    "Aşıq İslam": ("ashiq-islam-yarpizli", 1943), "Növrəs İman": ("ashiq-novres-iman", None), "Novrəs İman": ("ashiq-novres-iman", None),
-}
+# Lost in 1932; by some accounts he died in Iran in the 1970s. No text.
+UNKNOWN_DEATH = {"Növrəs İman": "ashiq-novres-iman", "Novrəs İman": "ashiq-novres-iman"}
+RESEARCHER = "Araz Yaquboğlu"  # his articles quote the poems, he is not another author
+SATIRE = {"Yahyoğlu"}  # not in the category on Wikisource
 FORMS = [("dodaqdəyməz", "dodaqdeymez"), ("cığalı", "tecnis"), ("təcnis", "tecnis"), ("gəraylı", "gerayli"), ("divani", "divani"), ("ustadnamə", "ustadname"),
          ("müxəmməs", "diger"), ("qıfılbənd", "diger"), ("bağlama", "diger"), ("qəzəl", "diger"), ("bayatı", "diger"), ("həcv", "diger"), ("təsnif", "diger"), ("qoşma", "qosma")]
 CYR = str.maketrans("аеосрхуіјһАЕОСРХУКМНВТІЈәӘөӨүҮкмт", "aeocpxyijhAEOCPXYKMHBTIJəƏöÖüÜkmt")
@@ -138,7 +140,7 @@ def locate(text, books):
         hits = collections.Counter(i for k in set(ks) for i in set(at.get(k, [])))
         if not hits:
             continue
-        top = max(hits, key=lambda i: sum(hits[j] for j in (i, i + 1)))
+        top = max(sorted(hits), key=lambda i: sum(hits[j] for j in (i, i + 1)))  # printed twice: the first place
         near = [i for i in hits if top - 1 <= i <= top + 3 and hits[i] >= 2] or [top]
         share = sum(any(i in near for i in at.get(k, [])) for k in ks) / len(ks)
         if best is None or share > best[0] + 1e-9:
@@ -179,6 +181,9 @@ def cited(h, t):
 
 
 def basis(died):
+    if died > 1926:
+        end = {0: "cı", 3: "cü", 4: "cü"}.get(died % 10, "ci")
+        return f"Müəllif {died}-{end} ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026"
     return f"İctimai varidat: müəllif {died}-ci ildə vəfat edib (115-IQ saylı Qanun, m. 25.1, 26.3, 27)"
 
 
@@ -207,8 +212,8 @@ def main(cache):
     def shared_with_others(t):
         me = ASHIQS[info[t]["who"]][0]
         mine = {k for k in keys(info[t]["body"]) if len(k) > 14}
-        c = collections.Counter(o for k in mine for o in lines[k] if o != t and not prose(o) and ASHIQS.get(info[o]["who"], (info[o]["who"],))[0] != me and info[o]["who"])
-        return [f"{o} ({info[o]['who']})" for o, n in c.items() if n >= 3 and n / len(mine) >= .25]
+        c = collections.Counter(o for k in mine for o in lines[k] if o != t and not prose(o) and ASHIQS.get(info[o]["who"], (info[o]["who"],))[0] != me and info[o]["who"] not in ("", RESEARCHER))
+        return [f"{o} ({info[o]['who']})" for o, n in sorted(c.items()) if n >= 3 and n / len(mine) >= .25]
 
     held, poems, used = [], [], {}
 
@@ -229,7 +234,7 @@ def main(cache):
         cite = cited(i["h"], p["text"])
         if not ok:
             flags.append("kitabla-tutuşdurulmayıb" if cite else "yalnız-vikimənbə")
-        if "həcv" in " ".join(i["cats"]):
+        if "həcv" in " ".join(i["cats"]) or t in SATIRE:
             flags.append("həcv")
         poems.append(dict(
             id=ident, slug=slug, exists=exists, title=title, ashiqId=ashiq, genre=genre, form=form,
@@ -280,12 +285,12 @@ def main(cache):
     # 2. Poems the site does not have.
     slugs = {p["slug"] for p in poems} | {x["id"].removeprefix("poem-") for x in existing}
     seen = [(set(keys(p["text"]["published"])), p["id"]) for p in poems]
-    order = sorted((t for t, i in info.items() if i["who"] in ASHIQS and t not in used), key=lambda t: (-(locate(info[t]["body"], books) or [0])[0] if info[t]["body"] else 0, t))
+    order = sorted((t for t, i in info.items() if i["who"] in ASHIQS and t not in used), key=lambda t: (ASHIQS[info[t]["who"]][1] > 1926, -(locate(info[t]["body"], books) or [0])[0] if info[t]["body"] else 0, t))
     for t in order:
         i = info[t]
         ashiq = ASHIQS[i["who"]][0]
         t2 = re.sub(r" — (?:" + "|".join(ASHIQS) + r")\)$", ")", t)
-        name = latin(re.sub(r"\s*\((?:[^()]*, )?(?:" + "|".join(ASHIQS) + r"|Aşıq Nəcəf|Daşkəndli Aşıq Nəcəf|qoşma|gəraylı|divani|müxəmməs|təcnis)\)$", "", t2))
+        name = latin(re.sub(r"\s*\((?:[^()]*, )?(?:" + "|".join(ASHIQS) + r"|Aşıq Nəcəf|Şair Məhəmməd|Daşkəndli Aşıq Nəcəf|qoşma|gəraylı|divani|müxəmməs|təcnis)\)$", "", t2))
         if prose(t):
             hold("dastan, rəvayət və ya deyişmə: tək müəllifi yoxdur", name, ashiq, t)
             continue
@@ -319,11 +324,10 @@ def main(cache):
         record(t, "poem-" + slug, slug, name, genre, form, False, [])
         seen.append((ks, "poem-" + slug))
 
-    # 3. Authors whose term is not clear: names only, no text.
+    # 3. The year of the death is not known: names only, no text.
     for t, i in info.items():
-        if i["who"] in LATER and i["body"]:
-            ashiq, died = LATER[i["who"]]
-            hold(f"hüquq: müəllif {died or '1932 (?)'}-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)", latin(t), ashiq, t)
+        if i["who"] in UNKNOWN_DEATH and i["body"]:
+            hold("hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)", latin(t), UNKNOWN_DEATH[i["who"]], t)
 
     DATA.mkdir(exist_ok=True)
     head = dict(collected=ACCESSED, collector="Content agent", dump="azwikisource 2026-12-01")

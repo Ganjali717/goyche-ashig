@@ -9,6 +9,7 @@ import (
 	"github.com/Ganjali717/aze-saz/backend/internal/domain"
 	"github.com/Ganjali717/aze-saz/backend/internal/media"
 	"github.com/Ganjali717/aze-saz/backend/internal/mediaurl"
+	"github.com/Ganjali717/aze-saz/backend/internal/portrait"
 	"github.com/Ganjali717/aze-saz/backend/internal/storage"
 )
 
@@ -50,6 +51,28 @@ func TestURLsByRights(t *testing.T) {
 	for _, mf := range got {
 		if mf.Audio != nil && strings.Contains(mf.Audio.URL, "original") {
 			t.Fatal("original exposed")
+		}
+	}
+}
+
+// The portrait follows the rights of its picture, not where it was made for.
+func TestPortraitURLs(t *testing.T) {
+	now := time.Now()
+	u := media.URLs{PublicBase: "https://cdn.example", SignedBase: "https://media.example", Secret: []byte(strings.Repeat("s", 32)), Buckets: testBuckets, Now: func() time.Time { return now }}
+	files := []portrait.File{{Key: portrait.Prefix("media-a", "k", "00000000") + "320.webp", Mime: "image/webp", Width: 320, Height: 400}}
+	if got := u.Portrait(domain.RightsOpen, testBuckets.Public, files); len(got) != 1 || got[0].URL != "https://cdn.example/"+files[0].Key || got[0].Height != 400 {
+		t.Errorf("open: %+v", got)
+	}
+	got := u.Portrait(domain.RightsPortalOnly, testBuckets.Protected, files)
+	if len(got) != 1 {
+		t.Fatalf("portal only: %+v", got)
+	}
+	if key, err := mediaurl.Verify(u.Secret, strings.TrimPrefix(got[0].URL, "https://media.example"), now); err != nil || key != files[0].Key {
+		t.Errorf("signed address: %v %s", err, key)
+	}
+	for _, r := range []domain.Rights{domain.RightsRestricted, "unknown", "pending", "", domain.RightsPortalOnly} {
+		if got := u.Portrait(r, testBuckets.Public, files); got != nil {
+			t.Errorf("%q with a file in the public bucket: %+v", r, got)
 		}
 	}
 }

@@ -39,6 +39,7 @@ type AshiqRef struct {
 	Glyph        string              `json:"glyph"`
 	SourceStatus domain.SourceStatus `json:"sourceStatus"`
 	IsSample     bool                `json:"isSample"`
+	Image        *domain.Picture     `json:"image,omitempty"` // the portrait, where the page shows faces
 }
 
 // LinkedAshiq is an ashiq reached through a typed relation.

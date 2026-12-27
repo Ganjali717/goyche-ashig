@@ -490,6 +490,9 @@ type Site struct {
 	checked      time.Time
 }
 
+// Brand is the name of the site as the build has it.
+func (s *Site) Brand() string { return s.cur.Load().brand }
+
 // New loads dist (index.html and the Vite manifest).
 func New(dir, baseURL string, routes []Route) (*Site, error) {
 	st, err := statIn(dir, "index.html")

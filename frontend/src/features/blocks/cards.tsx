@@ -26,7 +26,7 @@ function PlaceCard({ place, tone }: { place: Place; tone: ArtTone }) {
 // The card of each kind, as its own list draws it. The server sends the data
 // of the very same lists.
 const CARDS: Record<string, (x: unknown, tone: ArtTone) => ReactNode> = {
-  ashiq: (x, tone) => <AshiqCard ashiq={x as Ashiq} tone={tone} />,
+  ashiq: (x) => <AshiqCard ashiq={x as Ashiq} />,
   hava: (x, tone) => <HavaCard hava={x as Hava} tone={tone} />,
   poem: (x) => <PoemCard poem={x as Poem} />,
   publication: (x, tone) => <PublicationCard pub={x as Publication} tone={tone} />,

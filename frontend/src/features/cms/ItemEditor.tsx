@@ -205,7 +205,7 @@ function Form({ doc, user, create }: { doc: ItemDoc; user: Principal; create: bo
           </label>
         </div>
       ) : (
-        <ItemField kind={doc.kind} name={k} value={fields[k]} onChange={(v) => { setField(k, v); }} />
+        <ItemField kind={doc.kind} id={doc.id} name={k} value={fields[k]} onChange={(v) => { setField(k, v); }} />
       )}
     </div>
   );

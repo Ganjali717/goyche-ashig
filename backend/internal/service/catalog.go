@@ -25,7 +25,9 @@ type Catalog struct {
 	s     store.Store
 	now   func() time.Time
 	files MediaFilesFunc
-	pdfs  PDFFilesFunc
+	// portraits is nil without an object store.
+	portraits PortraitsFunc
+	pdfs      PDFFilesFunc
 	// translations is nil without a CMS: every text is Azerbaijani.
 	translations TranslationsFunc
 }
@@ -198,7 +200,7 @@ func idList[T any](items []T, id func(T) string) []string {
 func ref(k domain.Kind, id string) *domain.Ref { return &domain.Ref{Kind: k, ID: id} }
 
 func ashiqRef(a domain.Ashiq) AshiqRef {
-	return AshiqRef{Slug: a.Slug, DisplayName: a.DisplayName, Glyph: a.Glyph, SourceStatus: a.SourceStatus, IsSample: a.IsSample}
+	return AshiqRef{Slug: a.Slug, DisplayName: a.DisplayName, Glyph: a.Glyph, SourceStatus: a.SourceStatus, IsSample: a.IsSample, Image: a.Picture}
 }
 
 // linked lists the visible ashiqs at the given end of rels, keeping the
@@ -302,6 +304,9 @@ func (c *Catalog) Ashiq(ctx context.Context, slug string) (AshiqDetail, error) {
 	ids := slices.Concat(idsOf(teachers, true), idsOf(students, false), idsOf(familyTo, true), idsOf(familyFrom, false))
 	people, err := c.s.Ashiqs().ByIDs(ctx, ids, pub)
 	if err != nil {
+		return AshiqDetail{}, err
+	}
+	if err := withPortraits(ctx, c, people); err != nil {
 		return AshiqDetail{}, err
 	}
 	byID := make(map[string]domain.Ashiq, len(people))
@@ -570,6 +575,9 @@ func (c *Catalog) Lineage(ctx context.Context) (Lineage, error) {
 	if err != nil {
 		return Lineage{}, err
 	}
+	if err := withPictures(ctx, c, ashiqs); err != nil {
+		return Lineage{}, err
+	}
 	slugByID := map[string]string{}
 	for _, a := range ashiqs {
 		slugByID[a.ID] = a.Slug
@@ -642,6 +650,9 @@ func (c *Catalog) Hava(ctx context.Context, slug string) (HavaDetail, error) {
 		return HavaDetail{}, err
 	}
 	cs, err := c.havaCards(ctx, []domain.Hava{h})
+	if err == nil {
+		err = c.faces(ctx, cs[0].Ashiqs)
+	}
 	if err != nil {
 		return HavaDetail{}, err
 	}
@@ -884,6 +895,9 @@ func (c *Catalog) Publication(ctx context.Context, slug string) (PublicationDeta
 	if err != nil {
 		return PublicationDetail{}, err
 	}
+	if err := withPortraits(ctx, c, people); err != nil {
+		return PublicationDetail{}, err
+	}
 	ashiqs := make([]AshiqRef, len(people))
 	for i, a := range people {
 		ashiqs[i] = ashiqRef(a)
@@ -894,6 +908,9 @@ func (c *Catalog) Publication(ctx context.Context, slug string) (PublicationDeta
 	}
 	authors, err := c.s.Ashiqs().ByIDs(ctx, idsOf(by, true), pub)
 	if err != nil {
+		return PublicationDetail{}, err
+	}
+	if err := withPortraits(ctx, c, authors); err != nil {
 		return PublicationDetail{}, err
 	}
 	written := make([]AshiqRef, len(authors))
@@ -1202,6 +1219,9 @@ func (c *Catalog) Instrument(ctx context.Context, slug string) (InstrumentDetail
 	}
 	ashiqs, err := c.s.Ashiqs().ByIDs(ctx, from[domain.KindAshiq], pub)
 	if err != nil {
+		return d, err
+	}
+	if err := withPortraits(ctx, c, ashiqs); err != nil {
 		return d, err
 	}
 	d.Ashiqs = cards(ashiqs, places)

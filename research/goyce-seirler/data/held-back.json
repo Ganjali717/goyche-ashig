@@ -145,7 +145,7 @@
    "wikisource": "https://az.wikisource.org/wiki/Zöhrə_ilə_deyişmə"
   },
   {
-   "reason": "eyni mətn başqa aşığın adına da yazılıb: Eylər-eylər (Xəstə Qasım) (Xəstə Qasım); Eylər-eylər (Aşıq Alı) (Aşıq Alı)",
+   "reason": "eyni mətn başqa aşığın adına da yazılıb: Eylər-eylər (Aşıq Alı) (Aşıq Alı); Eylər-eylər (Xəstə Qasım) (Xəstə Qasım)",
    "title": "Eylər, eylər",
    "ashiqId": "ashiq-sair-almemmed",
    "wikisource": "https://az.wikisource.org/wiki/Eylər,_eylər"
@@ -175,7 +175,7 @@
    "wikisource": "https://az.wikisource.org/wiki/Yol_vermədim"
   },
   {
-   "reason": "eyni mətn başqa aşığın adına da yazılıb: Qayıtdı (Şair Məmmədhüseyn) (Şair Məmmədhüseyn); Qayıtdı (Usta Abdulla) (Usta Abdulla)",
+   "reason": "eyni mətn başqa aşığın adına da yazılıb: Qayıtdı (Usta Abdulla) (Usta Abdulla); Qayıtdı (Şair Məmmədhüseyn) (Şair Məmmədhüseyn)",
    "title": "Qayıtdı",
    "ashiqId": "ashiq-allahverdi",
    "wikisource": "https://az.wikisource.org/wiki/Qayıtdı_(Ağ_Aşıq)"
@@ -271,6 +271,12 @@
    "wikisource": "https://az.wikisource.org/wiki/Ələsgərlə_Səhnəbanı"
   },
   {
+   "reason": "dastan, rəvayət və ya deyişmə: tək müəllifi yoxdur",
+   "title": "Aşıq Ələsgərin Şınıq səfəri",
+   "ashiqId": "ashiq-elesger",
+   "wikisource": "https://az.wikisource.org/wiki/Aşıq_Ələsgərin_Şınıq_səfəri"
+  },
+  {
    "reason": "eyni mətn başqa aşığın adına da yazılıb: Eylər, eylər (Şair Alməmməd); Eylər-eylər (Xəstə Qasım) (Xəstə Qasım)",
    "title": "Eylər-eylər",
    "ashiqId": "ashiq-ali",
@@ -281,12 +287,6 @@
    "title": "Aşıq Ələsgərlə Həcər xanım",
    "ashiqId": "ashiq-elesger",
    "wikisource": "https://az.wikisource.org/wiki/Aşıq_Ələsgərlə_Həcər_xanım"
-  },
-  {
-   "reason": "dastan, rəvayət və ya deyişmə: tək müəllifi yoxdur",
-   "title": "Aşıq Ələsgərin Şınıq səfəri",
-   "ashiqId": "ashiq-elesger",
-   "wikisource": "https://az.wikisource.org/wiki/Aşıq_Ələsgərin_Şınıq_səfəri"
   },
   {
    "reason": "dastan, rəvayət və ya deyişmə: tək müəllifi yoxdur",
@@ -391,1288 +391,814 @@
    "wikisource": "https://az.wikisource.org/wiki/Əyər-əyər"
   },
   {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ay qız (Aşıq Əli Şairov)",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Ay_qız_(Aşıq_Əli_Şairov)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gördüm (Aşıq Əli Şairov)",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Gördüm_(Aşıq_Əli_Şairov)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Keyti dağı",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Keyti_dağı"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qanamı",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Qanamı"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Getdi (Aşıq Əli Şairov)",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Getdi_(Aşıq_Əli_Şairov)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "İndi (Aşıq Əli Şairov)",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/İndi_(Aşıq_Əli_Şairov)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (Aşıq Əli Şairov)",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(Aşıq_Əli_Şairov)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Bu dada",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Bu_dada"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ay fələk",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Ay_fələk"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gedirəm (Aşıq Əli Şairov)",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Gedirəm_(Aşıq_Əli_Şairov)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Görmüyəm",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Görmüyəm"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qabaq",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Qabaq"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "İndi (Muxayıl Göyçəli)",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/İndi_(Muxayıl_Göyçəli)"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Çətindi (Muxayıl Göyçəli)",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/Çətindi_(Muxayıl_Göyçəli)"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Dolanmasın",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/Dolanmasın"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Məni (Muxayıl Göyçəli)",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/Məni_(Muxayıl_Göyçəli)"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yoxdu (Muxayıl Göyçəli)",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/Yoxdu_(Muxayıl_Göyçəli)"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (Muxayıl Göyçəli)",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(Muxayıl_Göyçəli)"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Neyləyim (Muxayıl Göyçəli)",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/Neyləyim_(Muxayıl_Göyçəli)"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ayrılıqdı",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/Ayrılıqdı"
-  },
-  {
-   "reason": "hüquq: müəllif 1944-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Tərsinə gedər (Muxayıl Göyçəli)",
-   "ashiqId": "ashiq-muxayil-goyceli",
-   "wikisource": "https://az.wikisource.org/wiki/Tərsinə_gedər_(Muxayıl_Göyçəli)"
-  },
-  {
-   "reason": "hüquq: müəllif 1945-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Zərnişanım",
-   "ashiqId": "ashiq-idris",
-   "wikisource": "https://az.wikisource.org/wiki/Zərnişanım"
-  },
-  {
-   "reason": "hüquq: müəllif 1945-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Azarım",
-   "ashiqId": "ashiq-idris",
-   "wikisource": "https://az.wikisource.org/wiki/Azarım"
-  },
-  {
-   "reason": "hüquq: müəllif 1945-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Belə (Aşıq İdris)",
-   "ashiqId": "ashiq-idris",
-   "wikisource": "https://az.wikisource.org/wiki/Belə_(Aşıq_İdris)"
-  },
-  {
-   "reason": "hüquq: müəllif 1945-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Dolana bilməzsən",
-   "ashiqId": "ashiq-idris",
-   "wikisource": "https://az.wikisource.org/wiki/Dolana_bilməzsən"
-  },
-  {
-   "reason": "hüquq: müəllif 1945-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Bir gün (Aşıq İdris)",
-   "ashiqId": "ashiq-idris",
-   "wikisource": "https://az.wikisource.org/wiki/Bir_gün_(Aşıq_İdris)"
-  },
-  {
-   "reason": "hüquq: müəllif 1940-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Dağlar (Aşıq Şirin)",
-   "ashiqId": "ashiq-sirin",
-   "wikisource": "https://az.wikisource.org/wiki/Dağlar_(Aşıq_Şirin)"
-  },
-  {
-   "reason": "hüquq: müəllif 1940-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Şir indi",
-   "ashiqId": "ashiq-sirin",
-   "wikisource": "https://az.wikisource.org/wiki/Şir_indi"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (qoşma, Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(qoşma,_Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Dağlar (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Dağlar_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (divani, Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(divani,_Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gözəl qız (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Gözəl_qız_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Eylə (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Eylə_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Hayıf",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Hayıf"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Mən (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Mən_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gəl yetiş",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Gəl_yetiş"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Aralı",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Aralı"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Demək olmaz (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Demək_olmaz_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Sənəm, al (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Sənəm,_al_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var mənim (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Var_mənim_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Zeynalın",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Zeynalın"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "İbtida",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/İbtida"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Haraya qərəz (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Haraya_qərəz_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Salamını aldım, ay cavan aşıq",
-   "ashiqId": "ashiq-eli-sairov",
-   "wikisource": "https://az.wikisource.org/wiki/Salamını_aldım,_ay_cavan_aşıq"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gərək (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Gərək_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Pərvərdigar",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Pərvərdigar"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Şairlərdə əsər çoxdu",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Şairlərdə_əsər_çoxdu"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "A yara, məndən",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/A_yara,_məndən"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qala, yar, qala",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Qala,_yar,_qala"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Nə qala sən, sən",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Nə_qala_sən,_sən"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Çətindi (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Çətindi_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Görünür (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Görünür_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (Ey mələk simalım, qəddi minalım)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(Ey_mələk_simalım,_qəddi_minalım)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ay maral",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Ay_maral"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Deyərsiz",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Deyərsiz"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Dərd üz verib, nitqim söylər kalamı",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Dərd_üz_verib,_nitqim_söylər_kalamı"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Doyunca",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Doyunca"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Fələk (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Fələk_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Hey",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Hey"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "İnciməzmi (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/İnciməzmi_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Kəsildi (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Kəsildi_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qaldı (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Qaldı_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qazağa (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Qazağa_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Mənəm (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Mənəm_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Mənəm, mən (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Mənəm,_mən_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "İstər (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/İstər_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Kağız (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Kağız_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Mənim (divani, Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Mənim_(divani,_Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Əzəl",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Əzəl"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Durur",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Durur"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Bu dərindi bu",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Bu_dərindi_bu"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Bağışla məni (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Bağışla_məni_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Başabaş (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Başabaş_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yox (Aşıq İslam)",
-   "ashiqId": "ashiq-islam-yarpizli",
-   "wikisource": "https://az.wikisource.org/wiki/Yox_(Aşıq_İslam)"
-  },
-  {
-   "reason": "hüquq: müəllif 1943-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Bağlıdı (Aşıq İslam)",
-   "ashiqId": "ashiq-islam-yarpizli",
-   "wikisource": "https://az.wikisource.org/wiki/Bağlıdı_(Aşıq_İslam)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Nə danam indi",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Nə_danam_indi"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gəlib gedib",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Gəlib_gedib"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qəza yazıb sərimə eşq o gülzara, gözəl",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Qəza_yazıb_sərimə_eşq_o_gülzara,_gözəl"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Beşi nə (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Beşi_nə_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Mənim (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Mənim_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Əvəzində (qoşma, Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Əvəzində_(qoşma,_Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yeridi (Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Yeridi_(Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (Gözün açıb, bu dünyaya gül olan)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(Gözün_açıb,_bu_dünyaya_gül_olan)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Səni (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Səni_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ay maral, maral",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Ay_maral,_maral"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ay üzər, üzər",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Ay_üzər,_üzər"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Sin ayəsinə",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Sin_ayəsinə"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Dal əyər, əyər",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Dal_əyər,_əyər"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Bax (Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Bax_(Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Baxın (Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Baxın_(Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Baxın (divani, Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Baxın_(divani,_Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Maralı dağlar",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Maralı_dağlar"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Nara hey yanar",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Nara_hey_yanar"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Sağalam gedəm",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Sağalam_gedəm"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Sədəqəsinnən",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Sədəqəsinnən"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yaxşı danışar",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Yaxşı_danışar"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yananı gözdə",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Yananı_gözdə"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yaralanmamış",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Yaralanmamış"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yaralı mənəm",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Yaralı_mənəm"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yası nəm ağlar",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Yası_nəm_ağlar"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yüzdə mindimi",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Yüzdə_mindimi"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qeyri sinayə",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Qeyri_sinayə"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gözəl (Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Gözəl_(Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Kimidir (Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Kimidir_(Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Bir ay əmindi",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Bir_ay_əmindi"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Nədəndi (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Nədəndi_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "On yeddi (Növrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/On_yeddi_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (Dəryayi-həyatda bir qala gördüm)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(Dəryayi-həyatda_bir_qala_gördüm)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (Əsli-müəmmanın bəhsi momuda)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(Əsli-müəmmanın_bəhsi_momuda)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Var (Bir şəhərdə altı dərviş)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Var_(Bir_şəhərdə_altı_dərviş)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Çəkmişəm (Şəkər - Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Çəkmişəm_(Şəkər_-_Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gəlibsən - Gəlmişəm (Qeysər - Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Gəlibsən_-_Gəlmişəm_(Qeysər_-_Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Mən səni (Qeysər - Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Mən_səni_(Qeysər_-_Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Neçədi - Oldu (Qeysər - Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Neçədi_-_Oldu_(Qeysər_-_Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Xəbər ver - Xəlq olunubdu (Qeysər - Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Xəbər_ver_-_Xəlq_olunubdu_(Qeysər_-_Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "V deyişmə (Qeysər - Novrəs İman)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/V_deyişmə_(Qeysər_-_Novrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Aşıq Sadıqla deyişmə (I)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Aşıq_Sadıqla_deyişmə_(I)"
-  },
-  {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Aşıq Sadıqla deyişmə (II)",
-   "ashiqId": "ashiq-novres-iman",
-   "wikisource": "https://az.wikisource.org/wiki/Aşıq_Sadıqla_deyişmə_(II)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ay qız (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Ay_qız_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Deyər sana",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Deyər_sana"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yetişməz (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Yetişməz_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Baxın (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Baxın_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Bu dağlar mənim",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Bu_dağlar_mənim"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gedim mən",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Gedim_mən"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gördüm (Çoban Məhəmməd)",
+   "reason": "eyni mətn başqa aşığın adına da yazılıb: Gördüm (Aşıq Ələsgər) (Aşıq Ələsgər)",
+   "title": "Gördüm",
    "ashiqId": "ashiq-coban-mehemmed",
    "wikisource": "https://az.wikisource.org/wiki/Gördüm_(Çoban_Məhəmməd)"
   },
   {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Görəndə (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Görəndə_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Eylədi (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Eylədi_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Düşsün (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Düşsün_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qılışdılar",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Qılışdılar"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ola (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Ola_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Verəm (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Verəm_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yazaram (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Yazaram_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yeddidi (Çoban Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Yeddidi_(Çoban_Məhəmməd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ayağa, ayağa (Şair Məhəmməd)",
+   "reason": "eyni mətn başqa aşığın adına da yazılıb: Ay ağa, ağa (Aşıq Ələsgər)",
+   "title": "Ayağa, ayağa",
    "ashiqId": "ashiq-coban-mehemmed",
    "wikisource": "https://az.wikisource.org/wiki/Ayağa,_ayağa_(Şair_Məhəmməd)"
   },
   {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "eyni mətn başqa aşığın adına da yazılıb: Ay sinə, sinə (Aşıq Ələsgər)",
    "title": "Ay \"Sin\"ə, \"Sin\"ə",
    "ashiqId": "ashiq-coban-mehemmed",
    "wikisource": "https://az.wikisource.org/wiki/Ay_\"Sin\"ə,_\"Sin\"ə"
   },
   {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Birə",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Birə"
+   "reason": "mətn yarımçıqdır",
+   "title": "Döndüyüm",
+   "ashiqId": "ashiq-esed",
+   "wikisource": "https://az.wikisource.org/wiki/Döndüyüm_(Aşıq_Əsəd)"
   },
   {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yahyoğlu",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Yahyoğlu"
+   "reason": "mətn yarımçıqdır",
+   "title": "Qabağında",
+   "ashiqId": "ashiq-esed",
+   "wikisource": "https://az.wikisource.org/wiki/Qabağında_(Aşıq_Əsəd)"
   },
   {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Artıqdı",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Artıqdı"
+   "reason": "dastan, rəvayət və ya deyişmə: tək müəllifi yoxdur",
+   "title": "Salamını aldım, ay cavan aşıq",
+   "ashiqId": "ashiq-eli-sairov",
+   "wikisource": "https://az.wikisource.org/wiki/Salamını_aldım,_ay_cavan_aşıq"
   },
   {
-   "reason": "hüquq: müəllif 1937-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Betər (Şair Məhəmməd)",
-   "ashiqId": "ashiq-coban-mehemmed",
-   "wikisource": "https://az.wikisource.org/wiki/Betər_(Şair_Məhəmməd)"
+   "reason": "eyni mətn başqa aşığın adına da yazılıb: İndi (Aşıq Musa) (Aşıq Musa)",
+   "title": "İndi",
+   "ashiqId": "ashiq-esed",
+   "wikisource": "https://az.wikisource.org/wiki/İndi_(Aşıq_Əsəd)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Var (qoşma, Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Var_(qoşma,_Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Dağlar (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Dağlar_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Var (divani, Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Var_(divani,_Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Gözəl qız (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Gözəl_qız_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Eylə (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Eylə_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Hayıf",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Hayıf"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Mən (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Mən_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Gəl yetiş",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Gəl_yetiş"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Aralı",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Aralı"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Demək olmaz (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Demək_olmaz_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Sənəm, al (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Sənəm,_al_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Var mənim (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Var_mənim_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "İbtida",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/İbtida"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Haraya qərəz (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Haraya_qərəz_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Gərək (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Gərək_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Pərvərdigar",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Pərvərdigar"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Şairlərdə əsər çoxdu",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Şairlərdə_əsər_çoxdu"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "A yara, məndən",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/A_yara,_məndən"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Qala, yar, qala",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Qala,_yar,_qala"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Nə qala sən, sən",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Nə_qala_sən,_sən"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Çətindi (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Çətindi_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Görünür (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Görünür_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Var (Ey mələk simalım, qəddi minalım)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Var_(Ey_mələk_simalım,_qəddi_minalım)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Ay maral",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Ay_maral"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Deyərsiz",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Deyərsiz"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Dərd üz verib, nitqim söylər kalamı",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Dərd_üz_verib,_nitqim_söylər_kalamı"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Doyunca",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Doyunca"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Hey",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Hey"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "İnciməzmi (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/İnciməzmi_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Kəsildi (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Kəsildi_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Qaldı (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Qaldı_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Qazağa (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Qazağa_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Mənəm (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Mənəm_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Mənəm, mən (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Mənəm,_mən_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "İstər (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/İstər_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Kağız (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Kağız_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Mənim (divani, Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Mənim_(divani,_Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Əzəl",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Əzəl"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Durur",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Durur"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Bu dərindi bu",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Bu_dərindi_bu"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Bağışla məni (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Bağışla_məni_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Başabaş (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Başabaş_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Nə danam indi",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Nə_danam_indi"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Gəlib gedib",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Gəlib_gedib"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Qəza yazıb sərimə eşq o gülzara, gözəl",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Qəza_yazıb_sərimə_eşq_o_gülzara,_gözəl"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Beşi nə (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Beşi_nə_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Mənim (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Mənim_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Əvəzində (qoşma, Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Əvəzində_(qoşma,_Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Yeridi (Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Yeridi_(Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Var (Gözün açıb, bu dünyaya gül olan)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Var_(Gözün_açıb,_bu_dünyaya_gül_olan)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Səni (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Səni_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Ay maral, maral",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Ay_maral,_maral"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Ay üzər, üzər",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Ay_üzər,_üzər"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Sin ayəsinə",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Sin_ayəsinə"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Dal əyər, əyər",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Dal_əyər,_əyər"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Bax (Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Bax_(Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Baxın (Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Baxın_(Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Baxın (divani, Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Baxın_(divani,_Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Maralı dağlar",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Maralı_dağlar"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Nara hey yanar",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Nara_hey_yanar"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Sağalam gedəm",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Sağalam_gedəm"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Sədəqəsinnən",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Sədəqəsinnən"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Yaxşı danışar",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Yaxşı_danışar"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Yananı gözdə",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Yananı_gözdə"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Yaralanmamış",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Yaralanmamış"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Yaralı mənəm",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Yaralı_mənəm"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Yası nəm ağlar",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Yası_nəm_ağlar"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Yüzdə mindimi",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Yüzdə_mindimi"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Qeyri sinayə",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Qeyri_sinayə"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Gözəl (Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Gözəl_(Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Kimidir (Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Kimidir_(Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Bir ay əmindi",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Bir_ay_əmindi"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Nədəndi (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Nədəndi_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "On yeddi (Növrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/On_yeddi_(Növrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Var (Dəryayi-həyatda bir qala gördüm)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Var_(Dəryayi-həyatda_bir_qala_gördüm)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Var (Əsli-müəmmanın bəhsi momuda)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Var_(Əsli-müəmmanın_bəhsi_momuda)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Var (Bir şəhərdə altı dərviş)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Var_(Bir_şəhərdə_altı_dərviş)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Çəkmişəm (Şəkər - Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Çəkmişəm_(Şəkər_-_Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Gəlibsən - Gəlmişəm (Qeysər - Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Gəlibsən_-_Gəlmişəm_(Qeysər_-_Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Mən səni (Qeysər - Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Mən_səni_(Qeysər_-_Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Neçədi - Oldu (Qeysər - Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Neçədi_-_Oldu_(Qeysər_-_Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Xəbər ver - Xəlq olunubdu (Qeysər - Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Xəbər_ver_-_Xəlq_olunubdu_(Qeysər_-_Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "V deyişmə (Qeysər - Novrəs İman)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/V_deyişmə_(Qeysər_-_Novrəs_İman)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Aşıq Sadıqla deyişmə (I)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Aşıq_Sadıqla_deyişmə_(I)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
+   "title": "Aşıq Sadıqla deyişmə (II)",
+   "ashiqId": "ashiq-novres-iman",
+   "wikisource": "https://az.wikisource.org/wiki/Aşıq_Sadıqla_deyişmə_(II)"
+  },
+  {
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Ağa (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Ağa_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Ağlama (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Ağlama_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Ağlasın (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Ağlasın_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Ay Şəkər (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Ay_Şəkər_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Bağışla məni (bayatılı qoşma, Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Bağışla_məni_(bayatılı_qoşma,_Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Bax (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Bax_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Bax (qoşma, Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Bax_(qoşma,_Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Bakı vilayətin məskən edibsən",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Bakı_vilayətin_məskən_edibsən"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Biləsiz (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Biləsiz_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Bilginən (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Bilginən_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Bilin siz (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Bilin_siz_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Bilmədim (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Bilmədim_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Bir-bir (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Bir-bir_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Çağırram (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Çağırram_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Çətindi (qoşma, Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Çətindi_(qoşma,_Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Danışma (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Danışma_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Deməsin (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Deməsin_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Deyil (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Deyil_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Dilimnən (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Dilimnən_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Dolannam (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Dolannam_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Durnalar (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Durnalar_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Düşdüm (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Düşdüm_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Eylə (qoşma, Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Eylə_(qoşma,_Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Eylər (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Eylər_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Eylər (qoşma, Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Eylər_(qoşma,_Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Eyləyir (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Eyləyir_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Əlidir (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Əlidir_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Əlidir, Əli (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Əlidir,_Əli_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gəldi (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gəldi_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gəlməz (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gəlməz_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gəlməmişəm (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gəlməmişəm_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gəlsin (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gəlsin_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gəzdin (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gəzdin_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gəzirdim (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gəzirdim_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gör (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gör_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gördüm (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gördüm_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Görəydim (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Görəydim_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Görmədim (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Görmədim_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Görmüşəm (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Görmüşəm_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Görünmür (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Görünmür_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Görüşdük (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Görüşdük_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gözəldi (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gözəldi_(Növrəs_İman)"
   },
   {
-   "reason": "hüquq: müəllif 1932 (?)-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
+   "reason": "hüquq: müəllif 1932-ci ildə itkin düşüb, vəfat ili bilinmir (bəzi məlumatlara görə, 1970-ci illər)",
    "title": "Gözlər (Növrəs İman)",
    "ashiqId": "ashiq-novres-iman",
    "wikisource": "https://az.wikisource.org/wiki/Gözlər_(Növrəs_İman)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Qabağında (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Qabağında_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Döndüyüm (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Döndüyüm_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "On il qulluq etdim mən Ələsgərə",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/On_il_qulluq_etdim_mən_Ələsgərə"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gəlincə",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Gəlincə"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Sən məni (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Sən_məni_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yadıma düşdü (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Yadıma_düşdü_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Kimdən öyrəndin (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Kimdən_öyrəndin_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Yol üstündə duran gözəl",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Yol_üstündə_duran_gözəl"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Dürüst olmamış",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Dürüst_olmamış"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Nə qara səni",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Nə_qara_səni"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Eyləməz (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Eyləməz_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Olmasa (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Olmasa_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ağrın alım (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Ağrın_alım_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Xırdaca qız (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Xırdaca_qız_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Minayəsənmi",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Minayəsənmi"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Çata-çat (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Çata-çat_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Hey yanar",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Hey_yanar"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ata-at",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Ata-at"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Hasına",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Hasına"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Səni (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Səni_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Tellərin (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Tellərin_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Telinə (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Telinə_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Boylana-boylana (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Boylana-boylana_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "O gözəldi, bu gözəl",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/O_gözəldi,_bu_gözəl"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "İndi (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/İndi_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Biri nə (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Biri_nə_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ayağa salmaz",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Ayağa_salmaz"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Ya səndədi, ya məndə",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Ya_səndədi,_ya_məndə"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gəlin (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Gəlin_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gözlə, gözlə sən (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Gözlə,_gözlə_sən_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Eylədin (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Eylədin_(Aşıq_Əsəd)"
-  },
-  {
-   "reason": "hüquq: müəllif 1951-ci ildə vəfat edib, ilk nəşrin ili bilinmir (m. 26.3)",
-   "title": "Gəda (Aşıq Əsəd)",
-   "ashiqId": "ashiq-esed",
-   "wikisource": "https://az.wikisource.org/wiki/Gəda_(Aşıq_Əsəd)"
   }
  ]
 }

@@ -68,6 +68,8 @@ type SearchHit struct {
 	Title    string      `json:"title"`
 	Subtitle *string     `json:"subtitle"`
 	IsSample bool        `json:"isSample"`
+	// Image is the portrait of an ashiq.
+	Image *domain.Picture `json:"image,omitempty"`
 }
 
 // SearchGroup is the hits of one category.
@@ -123,9 +125,18 @@ func (c *Catalog) searchCategory(ctx context.Context, cat SearchCategory, folded
 	q := store.Query{Text: folded, Visibility: pub}
 	switch cat {
 	case CatAshiq:
-		return hits(ctx, c.s.Ashiqs(), q, func(a domain.Ashiq) SearchHit {
-			return SearchHit{Kind: domain.KindAshiq, Slug: a.Slug, Title: a.DisplayName, Subtitle: &a.Period, IsSample: a.IsSample}
-		})
+		p, err := c.s.Ashiqs().List(ctx, q)
+		if err != nil {
+			return nil, err
+		}
+		if err := withPortraits(ctx, c, p.Items); err != nil {
+			return nil, err
+		}
+		out := make([]SearchHit, len(p.Items))
+		for i, a := range p.Items {
+			out[i] = SearchHit{Kind: domain.KindAshiq, Slug: a.Slug, Title: a.DisplayName, Subtitle: &a.Period, IsSample: a.IsSample, Image: a.Picture}
+		}
+		return out, nil
 	case CatHava:
 		return hits(ctx, c.s.Havas(), q, func(h domain.Hava) SearchHit {
 			return SearchHit{Kind: domain.KindHava, Slug: h.Slug, Title: h.Name, Subtitle: &h.Group, IsSample: h.IsSample}

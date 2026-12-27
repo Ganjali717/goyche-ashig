@@ -290,6 +290,9 @@ type ImageSrc struct {
 	URL   string `json:"url"`
 	Mime  string `json:"mime"`
 	Width int    `json:"width"`
+	// Height is set for portraits, which are all 4:5: the page keeps their
+	// place before they load.
+	Height int `json:"height,omitempty"`
 }
 
 // MediaFile is one stored object of a media item (role: original, audio,

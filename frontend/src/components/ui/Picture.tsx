@@ -18,6 +18,9 @@ export function Picture({ of, sizes, className = '', eager = false }: { of: Pic;
         src={best.url}
         srcSet={same.map((x) => `${x.url} ${String(x.width)}w`).join(', ')}
         sizes={sizes}
+        // Known for portraits: the place is kept before the file has come.
+        width={best.height ? best.width : undefined}
+        height={best.height}
         alt={of.alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"

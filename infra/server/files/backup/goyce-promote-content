@@ -47,7 +47,8 @@ INCLUDE=(items ashiqs havas poems places publications instruments lessons news n
 # Excluded on purpose (see the header). Every table must be in one of the two lists.
 EXCLUDE=(users sessions audit_log cms_views login_throttle recovery_codes totp_enrolments
   user_profiles password_resets team_links media_uploads media_jobs submissions
-  submission_files item_comments item_work item_plans item_versions trash goose_db_version)
+  submission_files item_comments item_work item_plans item_versions trash goose_db_version
+  portraits)
 # Excluded tables that reference included ones: emptied together with them; must be empty in prod.
 DEPENDENT=(item_comments item_work item_plans media_uploads submission_files)
 

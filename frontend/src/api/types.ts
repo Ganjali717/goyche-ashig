@@ -16,7 +16,7 @@ export interface Editorial {
 }
 
 export interface Picture {
-  srcs: { url: string; mime: string; width: number }[];
+  srcs: { url: string; mime: string; width: number; height?: number }[];
   alt: string;
   caption: string;
   focus?: { x: number; y: number };
@@ -39,6 +39,7 @@ export interface AshiqRef {
   glyph: string;
   sourceStatus: SourceStatus;
   isSample: boolean;
+  image?: Picture;
 }
 
 /** What a tie between an ashiq and a tune rests on. */
@@ -441,6 +442,8 @@ export interface SearchHit {
   title: string;
   subtitle: string | null;
   isSample: boolean;
+  /** The portrait of an ashiq. */
+  image?: Picture;
 }
 
 export interface SearchResult {

@@ -6,7 +6,7 @@ import { StatusBadge } from '../../components/ui/Badges';
 import { useHeadingLevel } from '../../components/ui/headingLevel';
 import { Icon } from '../../components/ui/Icon';
 import { ArrowRight, Info } from '../../components/ui/icons';
-import { Picture } from '../../components/ui/Picture';
+import { Face } from '../../components/ui/Medallion';
 import { useI18n } from '../../i18n/context';
 import { azOrdinal, branches, isProven, type Branch, type Edge, type Kin, type Laid, type Placed } from './lineage';
 import './lineage.css';
@@ -17,17 +17,12 @@ const CARD = 80; // % of a column, the rest is for the strings
 // One year alone says less than the period: «1801–» would look like a living man.
 const years = (a: AshiqCard, term: (v: string | null) => string) => (a.birthYear && a.deathYear ? `${String(a.birthYear)}–${String(a.deathYear)}` : term(a.period) || a.birthYear);
 
-function Face({ a }: { a: AshiqCard }) {
-  if (a.image && a.image.srcs.length > 0) return <Picture of={a.image} sizes="48px" className="line-face" />;
-  return <span className="line-face" aria-hidden="true">{a.glyph}</span>;
-}
-
 function Name({ a }: { a: AshiqCard }) {
   const term = useTerm();
   const more = [years(a, term), a.places[0]?.name].filter(Boolean).join(' · ');
   return (
     <>
-      <Face a={a} />
+      <Face image={a.image} name={a.displayName} className="line-face" />
       <span className="line-name">
         <b>{a.displayName}</b>
         {more && <small>{more}</small>}

@@ -7,7 +7,8 @@ import sys
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
 ROOT = DATA.parent.parent
 GENRES = {"qosma", "gerayli", "tecnis", "ustadname", "dodaqdeymez", "divani", "dastan", "diger"}
-PD = {"ashiq-elesger", "ashiq-ali", "ashiq-allahverdi", "ashiq-miskin-abdal", "ashiq-musa", "ashiq-necef-daskendli", "ashiq-qurban", "ashiq-sair-almemmed"}
+# 70 years after the death are over (art. 25.1) for those who died before 1956.
+LAST_DEATH = 1955
 
 
 def main():
@@ -22,7 +23,7 @@ def main():
         rules = {
             "id twice": p["id"] in ids, "slug twice": p["slug"] in slugs, "id is not poem-<slug>": p["id"] != "poem-" + p["slug"],
             "slug": not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", p["slug"]), "exists flag": p["exists"] != (p["id"] in existing),
-            "ashiq unknown": p["ashiqId"] not in ashiqs, "author not in the public domain": p["ashiqId"] not in PD or ashiqs[p["ashiqId"]]["deathYear"] > 1926,
+            "ashiq unknown": p["ashiqId"] not in ashiqs, "author did not die before 1956": not (ashiqs[p["ashiqId"]]["deathYear"] or 9999) <= LAST_DEATH,
             "genre": p["genre"] not in GENRES, "no title": not p["title"].strip(), "short text": len(text.split("\n")) < 8,
             "markup or Cyrillic": bool(re.search(r"[{}\[\]<>|*\u0400-\u04ff]", text + p["title"])),
             "no source": not (p["book"] or p["wikisource"]), "book without a page": bool(p["book"]) and not p["book"]["pages"],

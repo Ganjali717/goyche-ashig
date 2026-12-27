@@ -393,6 +393,21 @@ type Poem struct {
 	Body     []byte
 }
 
+type Portrait struct {
+	SourceID  string
+	Tag       string
+	Focus     []byte
+	Crop      []byte
+	Status    string
+	Error     *string
+	Face      []byte
+	Width     *int32
+	Height    *int32
+	Bucket    *string
+	Files     []byte
+	UpdatedAt time.Time
+}
+
 type Publication struct {
 	Kind       string
 	ID         string

@@ -33,10 +33,10 @@ func readPoems(t *testing.T) (store.Dataset, Report) {
 	return d, rep
 }
 
-// The texts of 593 poems: 112 that were titles only and 481 new ones.
+// The texts of 675 poems: 112 that were titles only and 563 new ones.
 func TestPoemTexts(t *testing.T) {
 	d, rep := readPoems(t)
-	if rep.PoemTexts != 593 || rep.SkippedPoems != 0 || len(d.Poems) != 126+481 {
+	if rep.PoemTexts != 675 || rep.SkippedPoems != 0 || len(d.Poems) != 126+563 {
 		t.Fatalf("texts %d, skipped %d, poems %d", rep.PoemTexts, rep.SkippedPoems, len(d.Poems))
 	}
 	sources, authors := map[string]domain.Source{}, map[string]domain.Relation{}
@@ -77,8 +77,8 @@ func TestPoemTexts(t *testing.T) {
 			t.Errorf("%s: %v, page %v, %s", p.ID, tags, by.Page, *src.URL)
 		}
 	}
-	want := map[string]int{TagVerified: 314, TagBook: 133, TagWikisource: 146, domain.TagSatire: 16, TagAuthorship: 4}
-	if texts != 593 || !maps.Equal(labels, want) {
+	want := map[string]int{TagVerified: 329, TagBook: 193, TagWikisource: 153, domain.TagSatire: 17, TagAuthorship: 4}
+	if texts != 675 || !maps.Equal(labels, want) {
 		t.Errorf("%d texts, labels %v, want %v", texts, labels, want)
 	}
 }
@@ -96,7 +96,7 @@ func TestPoemTextsBeforeTitles(t *testing.T) {
 			n++
 		}
 	}
-	if n != 593 || len(d.Poems) != 607 {
+	if n != 675 || len(d.Poems) != 689 {
 		t.Errorf("%d texts of %d poems", n, len(d.Poems))
 	}
 }
@@ -108,7 +108,7 @@ func TestHeldBackHasNoText(t *testing.T) {
 		t.Fatal(err)
 	}
 	var f struct{ Items []map[string]any }
-	if err := json.Unmarshal(b, &f); err != nil || len(f.Items) != 276 {
+	if err := json.Unmarshal(b, &f); err != nil || len(f.Items) != 197 {
 		t.Fatalf("%d held back: %v", len(f.Items), err)
 	}
 	d, _ := readPoems(t)
@@ -127,7 +127,8 @@ func TestHeldBackHasNoText(t *testing.T) {
 			}
 		}
 	}
-	// Nobody whose works are still protected has a text.
+	// A text only by those who died before 1956: 70 years are over (art. 25.1).
+	// An unknown year of the death counts as no.
 	died := map[string]int{}
 	for _, a := range d.Ashiqs {
 		if a.DeathYear != nil {
@@ -135,7 +136,7 @@ func TestHeldBackHasNoText(t *testing.T) {
 		}
 	}
 	for _, r := range d.Relations {
-		if r.Type == domain.RelAuthorOf && r.To.Kind == domain.KindPoem && !byID[r.To.ID].Text.Empty() && (died[r.From.ID] == 0 || died[r.From.ID] > 1926) {
+		if r.Type == domain.RelAuthorOf && r.To.Kind == domain.KindPoem && !byID[r.To.ID].Text.Empty() && (died[r.From.ID] == 0 || died[r.From.ID] > 1955) {
 			t.Errorf("%s by %s, who died in %d", r.To.ID, r.From.ID, died[r.From.ID])
 		}
 	}

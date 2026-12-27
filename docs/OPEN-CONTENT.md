@@ -15,7 +15,7 @@ Bu siyahı kod işi deyil: məzmuna redaksiya qərar verir. Siyahı saytın 27.1
 | Hava | 23 | **23** | — |
 | Məkan | 132 | **94** | 38-də koordinat |
 | Nəşr | 526 | **526** | — (305-i müəllifsiz) |
-| Şeir | 607 | **577** (+16 həcv) | mətn: 14 |
+| Şeir | 689 | **658** (+17 həcv) | mətn: 14 |
 | Səhifə | 2 | **2** | — |
 | Tarixi fotoşəkil | 27 | **27** | — |
 
@@ -38,7 +38,7 @@ Avtomatik əlavə olunan mənbə materialın **haradan götürüldüyünü** gö
 | 5 | «Tarixi fotoşəkillər»: mövzu və imza | 27 şəkil | cədvəli tərtibatçıya göndərin | #233 |
 | 6 | «Ruhani» və «Urfani»: ifaçı, tip, mənbə, lisenziya | 2 | Media | #235 |
 | 7 | İşləməyən xarici keçidlər | 18 | Materiallar → Nəşr | #242 |
-| 8 | Şeirlərin dərci | 593 mətn, 14 başlıq | Materiallar → Şeir | #223 |
+| 8 | Şeirlərin dərci | 675 mətn, 14 başlıq | Materiallar → Şeir | #223 |
 | 9 | Hava ilə aşıq arasında mənbəsiz əlaqə | 7 | Materiallar → Hava | #222 |
 | 10 | Aşıqların bioqrafiyası və portreti | 42 aşıq | Materiallar → Aşıq | — |
 | 11 | Zurna və nağara: hissələrin adı | 2 alət | Materiallar → Alət | — |
@@ -240,13 +240,13 @@ Hüquq portalın sahibindədir, «Açıq giriş» qalır (27.12.2026). Qalan iş
 
 ## 8. Şeirlər (#223)
 
-593 şeirin mətni var. **Dərcə hazır olanlar** → **Şeir** pəncərəsində **Etiket** seçin və bu sıra ilə dərc edin:
+675 şeirin mətni var. **Dərcə hazır olanlar** → **Şeir** pəncərəsində **Etiket** seçin və bu sıra ilə dərc edin:
 
-- `mənbə: kitabla yoxlanılıb` — 314 şeir, kitabın səhifəsi göstərilib. Əvvəl bunları;
-- `mənbə: kitab, yoxlanılmayıb` — 133 şeir, kitabın adı var, mətn tutuşdurulmayıb;
-- `mənbə: yalnız Vikimənbə` — 146 şeir, çap mənbəyi tapılmayıb.
+- `mənbə: kitabla yoxlanılıb` — 329 şeir, kitabın səhifəsi göstərilib. Əvvəl bunları;
+- `mənbə: kitab, yoxlanılmayıb` — 193 şeir, kitabın adı var, mətn tutuşdurulmayıb;
+- `mənbə: yalnız Vikimənbə` — 153 şeir, çap mənbəyi tapılmayıb.
 
-16 həcv (`həcv` etiketi) bu pəncərədə yoxdur: hər birini açıb oxuyun və ayrıca dərc edin.
+17 həcv (`həcv` etiketi) bu pəncərədə yoxdur: hər birini açıb oxuyun və ayrıca dərc edin.
 
 14 başlığın mətni yoxdur: 12-si dastandır, 2-si təkrardır (təkrarları silin). Saytda görünmürlər, yalnız paneldə var: **Materiallar** → **Şeir**.
 
@@ -278,7 +278,7 @@ Havanı açın → **Əlaqələr** → əlaqənin yanında mənbəni və səhif�
 
 ## 10. Aşıqların səhifələri
 
-42 aşığın heç birində dərc olunmuş bioqrafiya və portret yoxdur. Buna görə «Həftənin aşığı» bloku da görünmür. Başlamaq üçün: Aşıq Ələsgər, Aşıq Alı, Miskin Abdal, Ağ Aşıq Allahverdi, Növrəs İman.
+42 aşığın heç birində dərc olunmuş bioqrafiya yoxdur. Buna görə «Həftənin aşığı» bloku da görünmür. Portret 6 aşıqda var: Aşıq Bəhmən Ardanışlı, Aşıq Ələsgər, Aşıq Fətulla, Aşıq İdris, Aşıq İslam Yusifov, Kərim Paşayev. Qalan 36 aşıq üçün hüququ aydın şəkil lazımdır. Başlamaq üçün: Aşıq Ələsgər, Aşıq Alı, Miskin Abdal, Ağ Aşıq Allahverdi, Növrəs İman.
 
 ## 11. Zurna və nağara
 

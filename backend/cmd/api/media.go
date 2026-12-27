@@ -160,10 +160,16 @@ func (m *mediaStack) options(cfg config.Config) *httpapi.MediaOptions {
 				}
 			}
 			if best == nil {
+				// A picture of the gallery has one public copy.
+				from, err := m.cms.Portraits().Origins(ctx, []string{id}, m.ours)
+				if o := from[id]; err == nil && o.Bucket == m.pipeline.Buckets.Public {
+					return o.Bucket, o.Key, nil
+				}
 				return "", "", cms.ErrNotFound
 			}
 			return best.Bucket, best.Key, nil
 		},
+		Portrait: m.portraitOf,
 		Original: func(ctx context.Context, id string) (string, string, error) {
 			files, err := m.repo.Files(ctx, []string{id})
 			if err != nil {
@@ -220,6 +226,7 @@ func (m *mediaStack) work(ctx context.Context, logger *slog.Logger, drain bool) 
 			} else if n > 0 {
 				logger.Info("media files do not fit the rights: queued", "count", n)
 			}
+			m.syncPortraits(ctx, logger)
 		}
 		id, qname, orig, ok, err := m.repo.Claim(ctx)
 		if err != nil {
@@ -246,6 +253,9 @@ func (m *mediaStack) work(ctx context.Context, logger *slog.Logger, drain bool) 
 			case err != nil:
 				logger.Warn("media job failed", "media", id, "err", err)
 			}
+			continue
+		}
+		if ctx.Err() == nil && m.workPortrait(ctx, logger) {
 			continue
 		}
 		if drain {
@@ -314,7 +324,7 @@ func queuePosters(ctx context.Context, repo *postgres.MediaRepo, items []domain.
 
 // catalog attaches file URLs to media cards.
 func (m *mediaStack) catalog(c *service.Catalog) *service.Catalog {
-	return c.WithMediaFiles(m.urls.For).WithPDFs(func(ctx context.Context, ids []string) (map[string]service.PDFFile, error) {
+	return c.WithMediaFiles(m.urls.For).WithPortraits(m.portraits).WithPDFs(func(ctx context.Context, ids []string) (map[string]service.PDFFile, error) {
 		files, err := m.repo.Files(ctx, ids)
 		if err != nil {
 			return nil, err

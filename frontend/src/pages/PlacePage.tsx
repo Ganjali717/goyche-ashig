@@ -8,7 +8,6 @@ import { DetailState } from '../components/ui/DetailState';
 import { CardGrid } from '../components/ui/CardGrid';
 import { commas } from '../components/ui/commas';
 import { FactsCard } from '../components/ui/Facts';
-import { toneAt } from '../components/ui/tone';
 import { AshiqCard } from '../features/ashiqs/AshiqCard';
 import { PageHead } from '../components/ui/PageHead';
 import { Part } from '../components/ui/Part';
@@ -63,7 +62,7 @@ export function PlacePage() {
                   <p className="muted">{t('place.noAshiqs')}</p>
                 ) : (
                   <CardGrid>
-                    {p.ashiqs.map((a, n) => <AshiqCard key={a.id} ashiq={a} tone={toneAt(n)} />)}
+                    {p.ashiqs.map((a) => <AshiqCard key={a.id} ashiq={a} />)}
                   </CardGrid>
                 )}
               </Part>

@@ -162,10 +162,10 @@ func TestPackAndAdd(t *testing.T) {
 	row := func(r postgres.AddReport, k domain.Kind) postgres.AddRow {
 		return r.Rows[slices.IndexFunc(r.Rows, func(x postgres.AddRow) bool { return x.Kind == k })]
 	}
-	if p := row(rep, domain.KindPoem); p.InPack != 607 || p.Here != 126 || p.Added != 481-2 || p.Texts != 0 || p.Finished > published {
+	if p := row(rep, domain.KindPoem); p.InPack != 689 || p.Here != 126 || p.Added != 563-2 || p.Texts != 0 || p.Finished > published {
 		t.Errorf("poems: %+v", p)
 	}
-	if p := row(dry, domain.KindPoem); p.Added != 481-2 || p.Texts != 111 {
+	if p := row(dry, domain.KindPoem); p.Added != 563-2 || p.Texts != 111 {
 		t.Errorf("dry run: %+v", p)
 	}
 	if m := row(rep, domain.KindMedia); m.Added != 2 {
@@ -265,7 +265,7 @@ func TestPoemLabels(t *testing.T) {
 		}
 		return len(p.Items)
 	}
-	if count(research.TagVerified) != 314 || count(research.TagBook) != 133 || count(research.TagWikisource) != 146 || count(domain.TagSatire) != 16 {
+	if count(research.TagVerified) != 329 || count(research.TagBook) != 193 || count(research.TagWikisource) != 153 || count(domain.TagSatire) != 17 {
 		t.Errorf("verified %d, book %d, wikisource %d, satire %d", count(research.TagVerified), count(research.TagBook), count(research.TagWikisource), count(domain.TagSatire))
 	}
 	kinds, err := cms.ReadyKinds(ctx, repo)
@@ -273,13 +273,13 @@ func TestPoemLabels(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := kinds[slices.IndexFunc(kinds, func(k cms.ReadyKind) bool { return k.Kind == domain.KindPoem })]
-	if p.Total != 607 || p.Ready != 593-16 || p.Held != 16 || p.NotReady != 14 {
+	if p.Total != 689 || p.Ready != 675-17 || p.Held != 17 || p.NotReady != 14 {
 		t.Errorf("poems: %+v", p)
 	}
 
 	svc, boss := publisher(t, pool)
 	list, err := svc.ReadyItems(ctx, boss, domain.KindPoem)
-	if err != nil || len(list.Items) != 577 {
+	if err != nil || len(list.Items) != 658 {
 		t.Fatalf("%d in the window: %v", len(list.Items), err)
 	}
 	satire := "poem-elesger-gelsin"
@@ -299,7 +299,7 @@ func TestPoemLabels(t *testing.T) {
 	if _, err := postgres.Import(ctx, pool, d); err != nil {
 		t.Fatal(err)
 	}
-	if count(domain.TagSatire) != 15 || number(t, pool, "SELECT max(cardinality(tags)) FROM item_work") > 3 {
+	if count(domain.TagSatire) != 16 || number(t, pool, "SELECT max(cardinality(tags)) FROM item_work") > 3 {
 		t.Errorf("after the second import: %d", count(domain.TagSatire))
 	}
 }

@@ -21,7 +21,7 @@ export function AshiqOfWeek({ week, id = 'home-asiq' }: { week: Week; id?: strin
   return (
     <section className="blk" aria-labelledby={id}>
       <div className={poem ? 'wrap week' : 'wrap week week--short'}>
-        <Medallion image={ashiq.image} letter={ashiq.glyph} tone="teal" sizes="(max-width: 700px) 60vw, 280px" />
+        <Medallion image={ashiq.image} name={ashiq.displayName} sizes="(max-width: 700px) 60vw, 280px" />
         <div className="week-who">
           <p className="eyebrow">{t('home.week.eyebrow')}</p>
           <h2 id={id}><Link to={paths.ashiq(ashiq.slug)}>{ashiq.displayName}</Link></h2>

@@ -1863,6 +1863,60 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /cms/ashiq/{id}/portrait:
+    get:
+      operationId: cmsAshiqPortrait
+      summary: What the media worker knows about the portrait of an ashiq
+      tags:
+      - cms
+      security:
+      - session: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: picture
+        in: query
+        description: The picture chosen in the form; empty = none.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: >-
+            The gallery picture that stands in when none is chosen, the face
+            found in the picture (middle in percent, size in percent of the
+            height) and the size of the original. looked is false while the
+            worker has not seen the picture.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  gallery:
+                    type: object
+                    nullable: true
+                    properties:
+                      id: {type: string}
+                      title: {type: string}
+                  face:
+                    type: object
+                    nullable: true
+                    properties:
+                      x: {type: number}
+                      y: {type: number}
+                      size: {type: number}
+                  looked: {type: boolean}
+                  width: {type: integer}
+                  height: {type: integer}
+                required: [gallery, face, looked, width, height]
+        default:
+          description: Error envelope (401 sign-in, 403 role or CSRF, 404, 409, 422 validation, 429 locked, 503 no database)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /cms/translations:
     get:
       operationId: cmsTranslations
@@ -4573,6 +4627,8 @@ components:
           - disputed
         isSample: &id008
           type: boolean
+        image:
+          $ref: '#/components/schemas/AshiqPortrait'
       required:
       - slug
       - displayName
@@ -5955,6 +6011,33 @@ components:
       required:
       - kind
       - id
+    AshiqPortrait:
+      type: object
+      description: >-
+        The portrait of an ashiq, absent when there is none (the site then draws
+        its placeholder). The files are 4:5, 320, 640 and 960 px wide, cut from
+        the picture the editors chose or from a free picture of the gallery that
+        shows this ashiq. Only where the rights allow a copy.
+      properties:
+        srcs:
+          type: array
+          items:
+            type: object
+            properties:
+              url: {type: string}
+              mime: {type: string}
+              width: {type: integer}
+              height: {type: integer}
+            required: [url, mime, width]
+        alt: {type: string}
+        caption: {type: string}
+        focus: {type: object}
+        crop: {type: object}
+        author: {type: string, nullable: true}
+        license: {type: string, nullable: true}
+        licenseUrl: {type: string, nullable: true}
+        sourceUrl: {type: string, nullable: true}
+      required: [srcs, alt, caption]
     SearchHit:
       type: object
       properties:
@@ -5963,6 +6046,8 @@ components:
         title: *id002
         subtitle: *id004
         isSample: *id008
+        image:
+          $ref: '#/components/schemas/AshiqPortrait'
       required:
       - kind
       - slug
