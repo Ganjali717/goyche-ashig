@@ -36,8 +36,12 @@ for (const width of [1440, 390]) {
     const cards = page.locator('.people .medallion');
     await expect(cards.first()).toBeVisible();
     const ratios = () => cards.evaluateAll((all) => all.map((e) => { const r = e.getBoundingClientRect(); return { ratio: Math.round((r.height / r.width) * 100), top: Math.round(r.top + scrollY) }; }));
-    // The letters are in their own face, so only the photos can move anything.
-    await page.evaluate(() => document.fonts.ready);
+    // The letters are in their own face and the page has come to rest, so
+    // only the photos can move anything.
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null)));
+    });
     const early = await ratios();
     expect(await page.locator('.people .medallion img').first().evaluate((x) => (x as HTMLImageElement).naturalWidth)).toBe(0);
     photosCome();
