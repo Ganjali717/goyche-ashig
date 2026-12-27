@@ -422,7 +422,9 @@ func (c *Catalog) AshiqHavas(ctx context.Context, slug string) ([]LinkedHava, er
 	return c.linkedHavas(ctx, rels)
 }
 
+// linkedHavas leaves out the ties without a source: those are not shown.
 func (c *Catalog) linkedHavas(ctx context.Context, rels []domain.Relation) ([]LinkedHava, error) {
+	rels = slices.DeleteFunc(slices.Clone(rels), domain.Relation.Unsourced)
 	havas, err := c.s.Havas().ByIDs(ctx, idsOf(rels, false), pub)
 	if err != nil {
 		return nil, err
