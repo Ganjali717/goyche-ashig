@@ -448,6 +448,54 @@ func (q *Queries) ItemSlugs(ctx context.Context, arg ItemSlugsParams) ([]ItemSlu
 	return items, nil
 }
 
+const itemSources = `-- name: ItemSources :many
+SELECT i.kind, i.id, i.source_ids,
+       (i.source_ids = '{}' AND EXISTS (
+           SELECT 1 FROM item_versions v
+           WHERE v.kind = i.kind AND v.id = i.id AND jsonb_typeof(v.doc #> '{editorial,sourceIds}') = 'array'
+             AND v.doc #> '{editorial,sourceIds}' <> '[]'::jsonb))::boolean AS removed,
+       EXISTS (SELECT 1 FROM images m WHERE i.kind = 'image' AND m.id = i.id AND coalesce(m.page_url, '') <> '') AS own_page
+FROM items i
+WHERE i.kind = ANY ($1::text[])
+ORDER BY i.kind, i.id
+`
+
+type ItemSourcesRow struct {
+	Kind      string
+	ID        string
+	SourceIds []string
+	Removed   bool
+	OwnPage   bool
+}
+
+// For `api research sources`: the sources of every item of the kinds, and
+// whether an item without one had one once (an editor took it off).
+func (q *Queries) ItemSources(ctx context.Context, kinds []string) ([]ItemSourcesRow, error) {
+	rows, err := q.db.Query(ctx, itemSources, kinds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ItemSourcesRow{}
+	for rows.Next() {
+		var i ItemSourcesRow
+		if err := rows.Scan(
+			&i.Kind,
+			&i.ID,
+			&i.SourceIds,
+			&i.Removed,
+			&i.OwnPage,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const itemStates = `-- name: ItemStates :many
 SELECT k.kind::text AS kind, k.id::text AS id,
        i.workflow AS workflow,
@@ -500,6 +548,32 @@ func (q *Queries) ItemStates(ctx context.Context, arg ItemStatesParams) ([]ItemS
 		return nil, err
 	}
 	return items, nil
+}
+
+const linkItemSources = `-- name: LinkItemSources :execrows
+UPDATE items SET source_ids = $1, updated_at = $2, rev = rev + 1
+WHERE kind = $3 AND id = $4 AND source_ids = '{}'
+`
+
+type LinkItemSourcesParams struct {
+	SourceIds []string
+	UpdatedAt time.Time
+	Kind      string
+	ID        string
+}
+
+// Only an item that still has none: what an editor chose meanwhile stays.
+func (q *Queries) LinkItemSources(ctx context.Context, arg LinkItemSourcesParams) (int64, error) {
+	result, err := q.db.Exec(ctx, linkItemSources,
+		arg.SourceIds,
+		arg.UpdatedAt,
+		arg.Kind,
+		arg.ID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const listItemIDs = `-- name: ListItemIDs :many

@@ -66,7 +66,9 @@ func TestRulesPerKind(t *testing.T) {
 		}
 		x = tc.facts
 		x.Sources = 0
-		if r := cms.Check(k, tc.fields, x); (len(r.MissingRequired) == 0) != (k == domain.KindPage || k == domain.KindSource) {
+		// No source: nothing is blocked, but the editors are told (27.12).
+		r = cms.Check(k, tc.fields, x)
+		if asked := slices.Contains(r.MissingRecommended, "sources"); len(r.MissingRequired) != 0 || asked == (k == domain.KindPage || k == domain.KindSource) {
 			t.Errorf("%s without sources: %+v", k, r)
 		}
 		if r := cms.Check(k, m{}, cms.Facts{}); r.Filled != 0 {

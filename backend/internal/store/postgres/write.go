@@ -516,7 +516,7 @@ func (l Lookup) StoredJSON(ctx context.Context, kind domain.Kind, ids []string) 
 	out := map[string]json.RawMessage{}
 	k, ok := kinds[kind]
 	if !ok {
-		return out, nil // not editable in the CMS (images)
+		return out, nil
 	}
 	s := New(l.Pool)
 	for _, id := range ids {
@@ -531,6 +531,63 @@ func (l Lookup) StoredJSON(ctx context.Context, kind domain.Kind, ids []string) 
 		out[id] = raw
 	}
 	return out, nil
+}
+
+// AllSources implements research.SourceLookup.
+func (l Lookup) AllSources(ctx context.Context) ([]domain.Source, error) {
+	p, err := New(l.Pool).Sources().List(ctx, store.Query{Visibility: store.AllStates})
+	return p.Items, err
+}
+
+// ItemSources implements research.SourceLookup.
+func (l Lookup) ItemSources(ctx context.Context, kinds []domain.Kind) ([]research.StoredItem, error) {
+	rows, err := db.New(l.Pool).ItemSources(ctx, kindStrings(kinds))
+	if err != nil {
+		return nil, err
+	}
+	out := make([]research.StoredItem, len(rows))
+	for i, r := range rows {
+		out[i] = research.StoredItem{Ref: domain.Ref{Kind: domain.Kind(r.Kind), ID: r.ID}, Sources: r.SourceIds, Removed: r.Removed, OwnPage: r.OwnPage}
+	}
+	return out, nil
+}
+
+// LinkSources adds the missing source records and gives the items theirs,
+// in one transaction. Every change is audited; an item that got a source
+// meanwhile keeps it. It returns how many items were changed.
+func LinkSources(ctx context.Context, pool *pgxpool.Pool, add []domain.Source, links []research.Link, at time.Time) (int, error) {
+	n := 0
+	err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
+		q := db.New(tx)
+		d := store.Dataset{Sources: add}
+		for _, r := range derive.All(d) {
+			if _, err := writeIndex(ctx, q, r); err != nil {
+				return fmt.Errorf("source %s: %w", r.ID, err)
+			}
+		}
+		if err := writeTyped(ctx, q, d); err != nil {
+			return err
+		}
+		for _, l := range links {
+			got, err := q.LinkItemSources(ctx, db.LinkItemSourcesParams{Kind: string(l.Ref.Kind), ID: l.Ref.ID, SourceIds: l.Sources, UpdatedAt: at})
+			if err != nil {
+				return fmt.Errorf("%s %s: %w", l.Ref.Kind, l.Ref.ID, err)
+			}
+			if got == 0 {
+				continue
+			}
+			n++
+			diff, err := json.Marshal(map[string]any{"sourceIds": []any{[]string{}, l.Sources}})
+			if err != nil {
+				return err
+			}
+			if err := q.InsertAudit(ctx, db.InsertAuditParams{Action: "sources_linked", EntityKind: strPtr(string(l.Ref.Kind)), EntityID: strPtr(l.Ref.ID), Diff: diff}); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	return n, err
 }
 
 // SampleReport counts what PurgeSamples removed.

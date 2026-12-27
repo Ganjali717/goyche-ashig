@@ -365,6 +365,14 @@ func mediaResearch(ctx context.Context, cfg config.Config, ms *mediaStack, logge
 			ID:        id, Slug: c.Slug, Title: c.Title, Type: c.Type, Kind: domain.MediaKind(c.Kind),
 			License: opt(c.License), LicenseURL: opt(c.LicenseURL), Author: opt(c.Author), SourceURL: opt(c.Page),
 		}}}
+		if src, ok := research.MediaSource(d.Media[0]); ok {
+			d.Media[0].SourceIDs, d.Sources = []string{src.ID}, []domain.Source{src}
+		}
+		stored, err := look.AllSources(ctx)
+		if err != nil {
+			return err
+		}
+		research.AdoptSources(&d, stored)
 		// An editor's edit or deletion wins (EM 22.12).
 		if _, err := research.KeepEditorChanges(ctx, &d, look); err != nil {
 			logger.Error("Commons recording failed", "slug", c.Slug, "err", err)
@@ -380,6 +388,11 @@ func mediaResearch(ctx context.Context, cfg config.Config, ms *mediaStack, logge
 			logger.Error("Commons recording not downloaded", "slug", c.Slug, "err", err)
 			failed++
 			continue
+		}
+		if len(d.Sources) > 0 {
+			if _, err := postgres.Import(ctx, ms.content.Pool(), store.Dataset{Sources: d.Sources}); err != nil {
+				return err
+			}
 		}
 		if err := ingest(ctx, ms, d.Media[0], path, nil); err != nil {
 			logger.Error("Commons recording failed", "slug", c.Slug, "err", err)

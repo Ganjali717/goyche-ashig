@@ -222,6 +222,12 @@ func (c *Catalog) sources(ctx context.Context, ids []string) ([]domain.Source, e
 	return c.s.Sources().ByIDs(ctx, ids, pub)
 }
 
+// sourced are the sources of a record for its page.
+func (c *Catalog) sourced(ctx context.Context, ids []string) (Sourced, error) {
+	list, err := c.sources(ctx, ids)
+	return Sourced{Sources: list, NoSource: len(ids) == 0}, err
+}
+
 func idsOf(rels []domain.Relation, useFrom bool) []string {
 	out := make([]string, len(rels))
 	for i, r := range rels {
@@ -329,6 +335,7 @@ func (c *Catalog) Ashiq(ctx context.Context, slug string) (AshiqDetail, error) {
 	if err != nil {
 		return AshiqDetail{}, err
 	}
+	d.NoSource = len(a.SourceIDs) == 0
 	d.Counts = AshiqCounts{
 		Poems: len(poems), Havas: len(havas), Media: len(media), Publications: len(pubs),
 		Sources: len(srcs), Links: len(d.Teachers) + len(d.Students) + len(d.Family),
@@ -677,7 +684,8 @@ func (c *Catalog) Hava(ctx context.Context, slug string) (HavaDetail, error) {
 	if err != nil {
 		return HavaDetail{}, err
 	}
-	d.Counts = HavaCounts{Recordings: len(rec), Notations: len(nots), Poems: len(poems), Publications: len(pubs), Sources: len(srcs)}
+	d.Counts = HavaCounts{Recordings: len(rec), Notations: len(nots), Poems: len(poems), Publications: len(pubs), Sources: len(srcs.Sources)}
+	d.NoSource = srcs.NoSource
 	return d, nil
 }
 
@@ -742,10 +750,10 @@ func (c *Catalog) HavaPublications(ctx context.Context, slug string) ([]domain.P
 }
 
 // havaSources: what the record itself and its ties to ashiqs rest on.
-func (c *Catalog) havaSources(ctx context.Context, h domain.Hava, me *domain.Ref) ([]domain.Source, error) {
+func (c *Catalog) havaSources(ctx context.Context, h domain.Hava, me *domain.Ref) (Sourced, error) {
 	ties, err := c.tuneTies(ctx, nil, me)
 	if err != nil {
-		return nil, err
+		return Sourced{}, err
 	}
 	ids := slices.Clone(h.SourceIDs)
 	for _, r := range ties {
@@ -753,7 +761,7 @@ func (c *Catalog) havaSources(ctx context.Context, h domain.Hava, me *domain.Ref
 			ids = append(ids, *r.SourceID)
 		}
 	}
-	return c.sources(ctx, ids)
+	return c.sourced(ctx, ids)
 }
 
 // HavaSources lists the sources of the hava.
@@ -762,7 +770,8 @@ func (c *Catalog) HavaSources(ctx context.Context, slug string) ([]domain.Source
 	if err != nil {
 		return nil, err
 	}
-	return c.havaSources(ctx, h, me)
+	src, err := c.havaSources(ctx, h, me)
+	return src.Sources, err
 }
 
 // --- poems -----------------------------------------------------------------------
@@ -815,16 +824,17 @@ func (c *Catalog) poemCards(ctx context.Context, items []domain.Poem) ([]PoemCar
 }
 
 // Poem returns one poem with its text layers.
-func (c *Catalog) Poem(ctx context.Context, slug string) (PoemCard, error) {
+func (c *Catalog) Poem(ctx context.Context, slug string) (PoemDetail, error) {
 	p, err := c.s.Poems().BySlug(ctx, slug, pub)
 	if err != nil {
-		return PoemCard{}, mapErr(err)
+		return PoemDetail{}, mapErr(err)
 	}
 	cs, err := c.poemCards(ctx, []domain.Poem{p})
 	if err != nil {
-		return PoemCard{}, err
+		return PoemDetail{}, err
 	}
-	return cs[0], nil
+	src, err := c.sourced(ctx, p.SourceIDs)
+	return PoemDetail{PoemCard: cs[0], Sourced: src}, err
 }
 
 // --- library -----------------------------------------------------------------------
@@ -877,12 +887,12 @@ func (c *Catalog) Publication(ctx context.Context, slug string) (PublicationDeta
 	for i, a := range authors {
 		written[i] = ashiqRef(a)
 	}
-	srcs, err := c.sources(ctx, p.SourceIDs)
+	srcs, err := c.sourced(ctx, p.SourceIDs)
 	if err != nil {
 		return PublicationDetail{}, err
 	}
 	rich, err := c.richView(ctx, p.Rich)
-	return PublicationDetail{Publication: p, About: about, Ashiqs: ashiqs, AuthorAshiqs: written, Sources: srcs, RichView: rich}, err
+	return PublicationDetail{Publication: p, About: about, Ashiqs: ashiqs, AuthorAshiqs: written, Sourced: srcs, RichView: rich}, err
 }
 
 // --- media and notations -----------------------------------------------------
@@ -945,16 +955,19 @@ func (c *Catalog) mediaCards(ctx context.Context, items []domain.MediaAsset) ([]
 }
 
 // MediaItem returns one media record.
-func (c *Catalog) MediaItem(ctx context.Context, slug string) (MediaCard, error) {
+func (c *Catalog) MediaItem(ctx context.Context, slug string) (MediaDetail, error) {
 	m, err := c.s.Media().BySlug(ctx, slug, pub)
 	if err != nil {
-		return MediaCard{}, mapErr(err)
+		return MediaDetail{}, mapErr(err)
 	}
 	cs, err := c.mediaCards(ctx, []domain.MediaAsset{m})
 	if err != nil {
-		return MediaCard{}, err
+		return MediaDetail{}, err
 	}
-	return cs[0], nil
+	src, err := c.sourced(ctx, m.SourceIDs)
+	// The page shows the address the file was taken from: that is a source.
+	src.NoSource = src.NoSource && (m.SourceURL == nil || *m.SourceURL == "")
+	return MediaDetail{MediaCard: cs[0], Sourced: src}, err
 }
 
 // Notations lists scores.
@@ -1029,7 +1042,7 @@ func (c *Catalog) Place(ctx context.Context, slug string) (PlaceDetail, error) {
 		return PlaceDetail{}, err
 	}
 	d.Ashiqs = cards(ashiqs, places)
-	d.Sources, err = c.sources(ctx, p.SourceIDs)
+	d.Sourced, err = c.sourced(ctx, p.SourceIDs)
 	return d, err
 }
 
@@ -1054,8 +1067,12 @@ func (c *Catalog) ArchiveItem(ctx context.Context, slug string) (ArchiveDetail, 
 	if err != nil {
 		return ArchiveDetail{}, mapErr(err)
 	}
+	src, err := c.sourced(ctx, a.SourceIDs)
+	if err != nil {
+		return ArchiveDetail{}, err
+	}
 	rich, err := c.richView(ctx, a.Rich)
-	return ArchiveDetail{ArchiveItem: a, Prev: named(prev.Slug, prev.Title), Next: named(next.Slug, next.Title), RichView: rich}, err
+	return ArchiveDetail{ArchiveItem: a, Sourced: src, Prev: named(prev.Slug, prev.Title), Next: named(next.Slug, next.Title), RichView: rich}, err
 }
 
 // Lessons lists lessons.
@@ -1189,6 +1206,6 @@ func (c *Catalog) Instrument(ctx context.Context, slug string) (InstrumentDetail
 	if d.Media, err = c.mediaCards(ctx, media); err != nil {
 		return d, err
 	}
-	d.Sources, err = c.sources(ctx, i.SourceIDs)
+	d.Sourced, err = c.sourced(ctx, i.SourceIDs)
 	return d, err
 }

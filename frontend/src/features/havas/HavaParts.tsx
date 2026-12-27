@@ -9,6 +9,7 @@ import { toneAt } from '../../components/ui/tone';
 import type { MessageKey } from '../../i18n/az';
 import { useI18n } from '../../i18n/context';
 import { useLabels } from '../../lib/labels';
+import { NoSource } from '../../components/ui/SourcesPart';
 import { SourcesList } from '../ashiqs/AshiqParts';
 import { Part } from '../../components/ui/Part';
 import { commas } from '../../components/ui/commas';
@@ -156,6 +157,7 @@ export function HavaParts({ hava }: { hava: HavaDetail }) {
       {c.poems > 0 && <Part id="seirler" title={t('hava.poems')}><Poems slug={slug} /></Part>}
       {c.publications > 0 && <Part id="nesrler" title={t('profile.tab.publications')}><Publications slug={slug} /></Part>}
       {c.sources > 0 && <Part id="menbeler" title={t('profile.tab.sources')}><SourcesList path={`/havas/${slug}/sources`} /></Part>}
+      {hava.noSource && <NoSource />}
     </>
   );
 }

@@ -11,7 +11,7 @@ import { PageHead } from '../components/ui/PageHead';
 import { PeopleRefs } from '../components/ui/PeopleRefs';
 import { FactsCard } from '../components/ui/Facts';
 import { Part } from '../components/ui/Part';
-import { SourcesInline } from '../components/ui/SourcesInline';
+import { SourcesPart } from '../components/ui/SourcesPart';
 import { useI18n } from '../i18n/context';
 import { BookCover } from '../features/library/PublicationRow';
 import { DownloadLink, ReadLink } from '../features/library/ReadLinks';
@@ -60,11 +60,7 @@ export function PublicationPage() {
                   <PeopleRefs items={p.ashiqs} />
                 </Part>
               )}
-              {p.sources.length > 0 && (
-                <Part id="menbeler" title={t('profile.tab.sources')}>
-                  <SourcesInline items={p.sources} />
-                </Part>
-              )}
+              <SourcesPart of={p} />
             </div>
             <aside className="prof-side" aria-label={t('profile.facts')}>
               <BookCover pub={p} tone="teal" />

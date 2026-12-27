@@ -430,6 +430,9 @@ func (s *Service) Transition(ctx context.Context, p Principal, kind domain.Kind,
 	if err := Require(p, ActRead); err != nil {
 		return ItemDoc{}, err
 	}
+	if !slices.Contains(EditableKinds, kind) {
+		return ItemDoc{}, ErrNotFound
+	}
 	doc, err := s.content.Get(ctx, kind, id)
 	if err != nil {
 		return ItemDoc{}, err
@@ -446,20 +449,7 @@ func (s *Service) Transition(ctx context.Context, p Principal, kind domain.Kind,
 			return ItemDoc{}, err
 		}
 	}
-	if err := s.content.SetWorkflow(ctx, kind, id, to, s.now()); err != nil {
-		return ItemDoc{}, err
-	}
-	if err := s.acc.Audit(ctx, AuditEntry{ActorID: p.UserID, ActorEmail: p.Email, IPKey: p.IPKey, Action: "workflow",
-		EntityKind: string(kind), EntityID: id, Diff: map[string]any{"workflow": []any{doc.Workflow, to}}}); err != nil {
-		return ItemDoc{}, err
-	}
-	// A plan is for the stage it was made in: published or sent back, it ends.
-	if s.team != nil {
-		if err := s.team.DropPlan(ctx, domain.Ref{Kind: kind, ID: id}); err != nil {
-			return ItemDoc{}, err
-		}
-	}
-	if err := s.snapshot(ctx, p, &doc, kind, id, "workflow:"+string(to)); err != nil {
+	if err := s.setWorkflow(ctx, p, doc, to); err != nil {
 		return ItemDoc{}, err
 	}
 	return s.Get(ctx, p, kind, id)

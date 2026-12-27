@@ -12,11 +12,16 @@ func TestReadyToPublish(t *testing.T) {
 	if err := cms.ReadyToPublish(ok); err != nil {
 		t.Fatal(err)
 	}
+	// A record without a source is published (the owner, 27.12); its page
+	// says «Mənbə göstərilməyib».
 	noSrc := ok
 	noSrc.Editorial.SourceIDs = nil
+	if err := cms.ReadyToPublish(noSrc); err != nil {
+		t.Errorf("no source: %v", err)
+	}
 	unknown := ok
 	unknown.Editorial.Rights = domain.RightsUnknown
-	for name, d := range map[string]cms.ItemDoc{"no source": noSrc, "rights unknown": unknown} {
+	for name, d := range map[string]cms.ItemDoc{"rights unknown": unknown} {
 		if cms.ReadyToPublish(d) == nil {
 			t.Errorf("%s: published", name)
 		}

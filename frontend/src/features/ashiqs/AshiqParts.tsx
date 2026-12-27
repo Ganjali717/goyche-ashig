@@ -3,6 +3,8 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { AshiqDetail, HavaRelation, LinkedHava, LinkedPublication, MediaCard as MediaCardData, Poem, Publication, Source } from '../../api/types';
 import { paths } from '../../app/paths';
+import { SourcesInline } from '../../components/ui/SourcesInline';
+import { NoSource } from '../../components/ui/SourcesPart';
 import { TieSourceLine } from '../../components/ui/TieSourceLine';
 import { StatusBadge } from '../../components/ui/Badges';
 import { SubState } from '../../components/ui/SubState';
@@ -164,30 +166,7 @@ export function SourcesList({ path }: { path: string }) {
   const items = q.data?.items ?? [];
   if (!q.isSuccess || items.length === 0)
     return <SubState loading={q.isPending} error={q.isError} empty={q.isSuccess} retry={() => void q.refetch()} />;
-  return <Sources items={items} />;
-}
-
-export function Sources({ items }: { items: Source[] }) {
-  const { t } = useI18n();
-  return (
-    <ol className="sources">
-      {items.map((s) => (
-        <li key={s.id}>
-          <b>{s.title}</b>
-          {s.citation && <span className="muted"> — {s.citation}</span>}
-          {s.url && (
-            <>
-              {' '}
-              <a href={s.url} target="_blank" rel="noopener noreferrer">
-                {t('profile.sourceLink')}
-              </a>
-            </>
-          )}{' '}
-          <StatusBadge status={s.sourceStatus} />
-        </li>
-      ))}
-    </ol>
-  );
+  return <SourcesInline items={items} />;
 }
 
 /** Everything the archive has of an ashiq, part after part. A part without
@@ -226,6 +205,7 @@ export function AshiqParts({ ashiq }: { ashiq: AshiqDetail }) {
           <SourcesList path={`/ashiqs/${slug}/sources`} />
         </Part>
       )}
+      {ashiq.noSource && <NoSource />}
     </>
   );
 }

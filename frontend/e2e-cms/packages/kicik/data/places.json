@@ -1,0 +1,8 @@
+[
+  {"id": "place-e2e-menbeli", "slug": "e2e-menbeli", "name": "Mənbəli sınaq kəndi", "level": "kend", "rights": "open", "sourceStatus": "checking",
+   "_research": {"wikipedia": "https://az.wikipedia.org/wiki/Sınaq_kəndi", "revid": 12345, "coord": {"lat": 40.2, "lon": 45.6}}},
+  {"id": "place-e2e-menbesiz", "slug": "e2e-menbesiz", "name": "Mənbəsiz sınaq kəndi", "level": "kend", "rights": "open", "sourceStatus": "checking",
+   "_research": {"basis": "mənbə məlum deyil", "coord": {"lat": 40.3, "lon": 45.7}}},
+  {"id": "place-e2e-yarimciq", "slug": "e2e-yarimciq", "name": "Koordinatsız sınaq kəndi", "level": "kend", "rights": "open", "sourceStatus": "checking",
+   "_research": {"wikipedia": "https://az.wikipedia.org/wiki/Sınaq_kəndi", "revid": 12345}}
+]

@@ -112,6 +112,25 @@ flowchart LR
 
 Первый запуск prod и перенос данных: `infra/runbook-prod-launch.md` (PR #280). Подробности: `infra/runbook-deploy.md`, сервер с нуля — `infra/runbook-server.md`, бакеты — `infra/runbook-r2-setup.md`.
 
+**Что готово к публикации** (только отчёт, работает на обеих средах):
+
+```bash
+ssh goyce-prod 'cd / && sudo -u deploy /usr/local/sbin/goyce-deploy staging api content ready --dry-run'
+```
+
+**Источники импортированных записей** (только staging). Данные `research/` есть лишь в контейнере `import`, поэтому команда длиннее. Сначала с `--dry-run`, потом та же без него:
+
+```bash
+ssh goyce-prod 'cd / && sudo -u deploy bash -s -- --dry-run' <<'SH'
+set -eu
+cd /opt/goyce/deploy/staging
+sha=$(sed -n 's/^sha=//p' current); rel=/opt/goyce/deploy/releases/$sha
+docker compose -p goyce-staging -f "$rel/infra/compose/compose.yml" \
+  --env-file "$rel/infra/compose/env/staging.env" --env-file /etc/goyce/staging/db.env \
+  --env-file "images.$sha.env" run --rm import research sources "$@" </dev/null
+SH
+```
+
 **Раз в месяц:** обновления безопасности (Dependabot в GitHub), состояние бэкапов, счета, свободное место на сервере.
 
 **Главный администратор** создаётся только на сервере, пароль вводится скрыто:
@@ -208,7 +227,7 @@ ssh -t goyce-prod 'cd / && sudo docker compose -p goyce-prod exec api /usr/local
 
 ## 11. Известные ограничения
 
-- **Публикация.** Собранные материалы — черновики. Prod показывает только опубликованное: `OPEN-CONTENT.md`.
+- **Публикация.** Собранные материалы — черновики. Prod показывает только опубликованное. Опубликовать всё готовое сразу: админка → Materiallar → «Dərcə hazır olanlar». Сколько готово и чего не хватает: `api content ready`. Работа редакции: `OPEN-CONTENT.md`.
 - **Tarixi fotoşəkillər.** Подписи и состав этой страницы в админке не меняются, только в данных.
 - **Карта.** На телефоне сначала картинка, живая карта открывается касанием. На настоящих телефонах и в Safari не проверено, как и 3D-модели.
 - **Письма** только трёх видов и на азербайджанском, как сама админка. Приглашения и новые обращения писем не присылают.

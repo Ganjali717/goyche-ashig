@@ -77,14 +77,27 @@ Kartı sürükləyib növbəti mərhələyə atın. Səhv etdinizsə, **Geri al*
 - Tarix bilinmirsə, **Naməlum** işarəsini qoyun. Uydurma tarix yazmayın.
 - Materialı sonra dərc etmək üçün onu təsdiqləyin və **Vaxta görə dərc et** seçin.
 - **Çoxunu birdən:** **Materiallar** siyahısında sətirləri seçin və statusu dəyişin (bir dəfəyə 200-ə qədər). Nəsə çatmayan material dərc olunmur, panel səbəbini yazır.
+- **Bir növün hazır olanlarını birdən:** aşağıda, [Hamısını birdən dərc etmək](#hamısını-birdən-dərc-etmək).
 
 ![Dərc vaxtı](screens/guide/derc-vaxti.webp)
+
+### Hamısını birdən dərc etmək
+
+![Dərcə hazır olanlar](screens/guide/hazir.webp)
+
+Bunu baş administrator və elmi redaktor edə bilər.
+
+1. **Materiallar** → **Dərcə hazır olanlar**. Cədvəldə hər növdə neçə materialın hazır olduğu və qalanlarda nəyin çatmadığı yazılıb.
+2. Növün yanında **Siyahı** düyməsini basın və siyahıya baxın. Dərc etmək istəmədiyinizin qarşısındakı işarəni götürün.
+3. **Hamısını dərc et** düyməsini basın. Materialların mənbələri də birlikdə dərc olunur.
+
+Hər material jurnala yazılır. Birdən geri qaytarmaq olmur: səhv dərc olunanı açıb arxivləşdirin. «Tarixi fotoşəkillər» yalnız buradan dərc olunur, onları saytdan tərtibatçı çıxarır.
 
 ### Material tapmaq
 
 ![Materiallar siyahısı](screens/guide/materiallar.webp)
 
-**Materiallar** bölməsində növü seçin, ad, mətn və ya ünvanla axtarın, statusa, məsula və mənbəyə görə süzün.
+**Materiallar** bölməsində növü seçin, ad, mətn və ya ünvanla axtarın, statusa, məsula və mənbəyə görə süzün. **Mənbəsiz** düyməsi mənbəsi göstərilməyən materialları göstərir.
 
 ### İxrac: siyahını fayl kimi yükləmək
 
@@ -94,7 +107,7 @@ Hər siyahının yuxarısında **İxrac** düyməsi var: CSV, Excel və ya PDF s
 
 ## 4. Hər növ üçün nə lazımdır
 
-Dərc üçün hamısına **Hüquq** seçilməlidir. Mənbə və Səhifədən başqa hamısına ən azı bir **Mənbə** də lazımdır.
+Dərc üçün hamısına **Hüquq** seçilməlidir. **Mənbə** məsləhətdir: onsuz da dərc etmək olar, amma saytda «Mənbə göstərilməyib» yazılacaq. Mənbəni əlavə edəndə yazı özü itir. Mənbənin özü də dərc olunmalıdır, yoxsa saytda görünmür.
 
 | Növ | Dərc üçün mütləq | Məsləhət |
 |---|---|---|
@@ -348,7 +361,7 @@ Tərcümə yoxdursa, ziyarətçi azərbaycanca mətni görür. Şeirlərin mətn
 | «Şifrəni unutmusunuz?» məktubu gəlmir | Ünvan Cloudflare-də təsdiqlənməyib | [Komanda](#9-komanda), 2-ci addım. Təcili lazımdırsa: **⋯** → **Parolu sıfırla** |
 | 6 rəqəmli kod qəbul olunmur | Telefonun saatı düz deyil | Saatı avtomatik qurun, yeni kodu yazın |
 | Hesab bir müddət bağlandı | Parol və ya kod dəfələrlə səhv yazılıb | Bir az gözləyin, sonra yenidən yoxlayın |
-| **Dərc et** işləmir | Nəsə çatmır | **Dərc üçün siyahı**ya baxın: ən çox mənbə və hüquq çatmır |
+| **Dərc et** işləmir | Nəsə çatmır | **Dərc üçün siyahı**ya baxın: ən çox hüquq, müəllif və ya koordinat çatmır |
 | Dəyişiklik saytda görünmür | Sayt cavabı 30 saniyə yadda saxlayır, ya da material dərc olunmayıb | Bir dəqiqə gözləyin, səhifəni yeniləyin, statusa baxın |
 | Şəkil və ya PDF «Yoxlanılır» yazır | Antivirus yoxlayır | 5–10 dəqiqə gözləyin. Bir saatdan çox çəkirsə, tərtibatçıya yazın |
 | «xəta — faylı yenidən yükləyin» | Fayl korlanıb və ya növü uyğun deyil | Faylı bir daha yükləyin |

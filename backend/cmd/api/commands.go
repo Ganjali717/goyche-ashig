@@ -41,6 +41,13 @@ const usage = `usage:
   api import DIR...   import research packages as drafts (DATABASE_URL; development and staging only),
                       e.g. api import research/wiki-goyce-ashiqs/data research/goyce-elmi-irs/data;
                       research/media/*.json next to them (YouTube cards) are imported too
+  api research sources [--dry-run] [DIR...]
+                      give the imported items that have no source the one the packages name (default: the
+                      packages under /research); --dry-run only prints the table; a second run changes
+                      nothing (DATABASE_URL; development and staging only)
+  api content ready [--dry-run]
+                      print how many items of each kind may be published and what the others miss; it
+                      never publishes, with or without the flag (DATABASE_URL)
   api sample purge    remove the synthetic «Nümunə» items (is_sample), their relations, history and media
                       objects; never in production (DATABASE_URL; S3_* when media exist)
   api sample check    exit 1 when «Nümunə» items exist outside development (deploy smoke test)
@@ -151,6 +158,11 @@ func importCmd(ctx context.Context, cfg config.Config, logger *slog.Logger, dirs
 		return err
 	}
 	defer pool.Close()
+	stored, err := postgres.Lookup{Pool: pool}.AllSources(ctx)
+	if err != nil {
+		return fmt.Errorf("import: %w", err)
+	}
+	research.AdoptSources(&d, stored)
 	if err := research.Reconcile(ctx, &d, &rep, postgres.Lookup{Pool: pool}); err != nil {
 		return fmt.Errorf("import: %w", err)
 	}
@@ -203,6 +215,10 @@ func importCmd(ctx context.Context, cfg config.Config, logger *slog.Logger, dirs
 	if err != nil {
 		return fmt.Errorf("import: media: %w", err)
 	}
+	if stored, err = (postgres.Lookup{Pool: pool}).AllSources(ctx); err != nil {
+		return fmt.Errorf("import: media: %w", err)
+	}
+	research.AdoptSources(&md, stored)
 	// A card an editor deleted (trash) is not created again.
 	if _, err := research.KeepEditorChanges(ctx, &md, postgres.Lookup{Pool: pool}); err != nil {
 		return fmt.Errorf("import: media: %w", err)

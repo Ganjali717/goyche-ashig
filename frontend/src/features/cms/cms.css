@@ -1644,6 +1644,35 @@ table.diff th[scope='row'] {
   justify-content: flex-end;
   margin-top: var(--sp-18);
 }
+.cms-go-out small {
+  color: var(--muted);
+}
+.cms-go-list {
+  max-height: 44vh;
+  overflow: auto;
+  margin: var(--sp-12) 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  list-style: none;
+}
+.cms-go-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-8);
+  align-items: center;
+  padding: var(--sp-8) var(--sp-12);
+}
+.cms-go-list li + li {
+  border-top: 1px solid var(--line);
+}
+.cms-go-list label {
+  display: flex;
+  flex: 1 1 240px;
+  gap: var(--sp-10);
+  align-items: center;
+  min-height: 32px;
+}
 .cms-status.csv-create {
   background: var(--cms-teal-bg);
   color: var(--teal);

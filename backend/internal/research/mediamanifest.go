@@ -369,6 +369,10 @@ func YouTubeCards(ctx context.Context, now time.Time, ms []MediaManifest, look M
 		notes = append(notes, "Mənbə: "+origin[i])
 		note := strings.Join(notes, "\n")
 		m.EditorNote = &note
+		if src, ok := MediaSource(m); ok {
+			m.SourceIDs = []string{src.ID}
+			d.Sources = append(d.Sources, src)
+		}
 		d.Media = append(d.Media, m)
 		rep.Created++
 	}

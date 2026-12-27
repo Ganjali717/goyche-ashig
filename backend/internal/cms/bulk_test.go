@@ -82,10 +82,10 @@ func TestBulkReportsEveryItem(t *testing.T) {
 	p := cms.Principal{UserID: "u", Email: "u@test.az", Role: cms.RoleSuperAdmin}
 	ok := putItem(repo, domain.KindPage, "ok", domain.WfApproved, domain.RightsOpen)
 	same := putItem(repo, domain.KindPage, "same", domain.WfPublished, domain.RightsOpen)
-	noSource := putItem(repo, domain.KindPoem, "no-source", domain.WfApproved, domain.RightsOpen)
+	noText := putItem(repo, domain.KindPoem, "no-text", domain.WfApproved, domain.RightsOpen)
 	draft := putItem(repo, domain.KindPage, "draft", domain.WfDraft, domain.RightsOpen)
 	gone := domain.Ref{Kind: domain.KindPoem, ID: "gone"}
-	res, err := svc.Bulk(ctx, p, cms.BulkRequest{Action: cms.BulkWorkflow, To: domain.WfPublished, Refs: []domain.Ref{ok, same, noSource, draft, gone}})
+	res, err := svc.Bulk(ctx, p, cms.BulkRequest{Action: cms.BulkWorkflow, To: domain.WfPublished, Refs: []domain.Ref{ok, same, noText, draft, gone}})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -96,7 +96,7 @@ func TestBulkReportsEveryItem(t *testing.T) {
 	for _, f := range res.Failed {
 		why[f.Title] = f.Code + " " + f.Message
 	}
-	if len(why) != 3 || !strings.Contains(why["Ad no-source"], "source") || !strings.Contains(why["Ad draft"], "cannot move") || why["gone"] != "not_found " {
+	if len(why) != 3 || !strings.Contains(why["Ad no-text"], "text") || !strings.Contains(why["Ad draft"], "cannot move") || why["gone"] != "not_found " {
 		t.Errorf("failed %v", why)
 	}
 	if res.Undo {

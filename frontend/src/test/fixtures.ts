@@ -1,4 +1,4 @@
-import type { AshiqCard, AshiqDetail, HavaCard, HavaDetail, Home, ListPage, LinkedHava, Poem } from '../api/types';
+import type { AshiqCard, AshiqDetail, HavaCard, HavaDetail, Home, ListPage, LinkedHava, PoemDetail } from '../api/types';
 
 export const editorial = { sourceStatus: 'checking', rights: 'open', isSample: true, updatedAt: '2026-12-21T00:00:00Z' } as const;
 
@@ -40,6 +40,7 @@ export function ashiqDetail(slug: string, displayName: string, extra: Partial<As
     family: [],
     instruments: [],
     counts: { poems: 0, havas: 0, media: 0, publications: 0, sources: 0, links: 0 },
+    noSource: false,
     ...extra,
   };
 }
@@ -71,14 +72,17 @@ export function havaDetail(slug: string, name: string, extra: Partial<HavaDetail
     description: null,
     instruments: [],
     counts: { recordings: 0, notations: 0, poems: 0, publications: 0, sources: 0 },
+    noSource: false,
     prev: null,
     next: null,
     ...extra,
   };
 }
 
-export function poem(slug: string, title: string, extra: Partial<Poem> = {}): Poem {
+export function poem(slug: string, title: string, extra: Partial<PoemDetail> = {}): PoemDetail {
   return {
+    sources: [],
+    noSource: false,
     ...editorial,
     id: `poem-${slug}`,
     slug,

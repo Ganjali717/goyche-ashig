@@ -194,11 +194,10 @@ export interface Instrument extends Editorial {
   images: string[];
 }
 
-export interface InstrumentDetail extends Instrument, RichView {
+export interface InstrumentDetail extends Instrument, RichView, Sourced {
   ashiqs: AshiqCard[];
   havas: HavaCard[];
   media: MediaCard[];
-  sources: Source[];
 }
 
 export interface FacetValue {
@@ -233,6 +232,8 @@ export interface AshiqDetail extends AshiqCard, RichView {
   family: LinkedAshiq[];
   instruments: NamedRef[];
   counts: { poems: number; havas: number; media: number; publications: number; sources: number; links: number };
+  /** The record names no source, and the page says so. */
+  noSource: boolean;
 }
 
 export type HavaRelation = 'created' | 'performed' | 'attributed';
@@ -270,6 +271,17 @@ export interface Source extends Editorial {
   citation: string | null;
   url: string | null;
 }
+
+/** What a record rests on. Both are empty when it names a source that is not
+ * published yet. */
+export interface Sourced {
+  sources: Source[];
+  /** The record names no source, and the page says so. */
+  noSource: boolean;
+}
+
+/** A poem on its page. */
+export interface PoemDetail extends Poem, Sourced {}
 
 export interface Lineage {
   nodes: AshiqCard[];
@@ -312,6 +324,8 @@ export interface HavaDetail extends HavaCard, RichView {
   counts: { recordings: number; notations: number; poems: number; publications: number; sources: number };
   prev: HavaRef | null;
   next: HavaRef | null;
+  /** The record names no source, and the page says so. */
+  noSource: boolean;
 }
 
 export interface Notation extends Editorial {
@@ -328,17 +342,16 @@ export interface RefKind {
   id: string;
 }
 
-export interface PublicationDetail extends Publication, RichView {
+export interface PublicationDetail extends Publication, RichView, Sourced {
   abstract: string | null;
   meta: Record<string, unknown>;
   about: RefKind[];
   ashiqs?: AshiqRef[];
   /** The ashiqs who wrote it. */
   authorAshiqs?: AshiqRef[];
-  sources: Source[];
 }
 
-export interface MediaDetail extends MediaCard {
+export interface MediaDetail extends MediaCard, Sourced {
   recordedAt: string | null;
   transcript: string | null;
 }
@@ -353,7 +366,7 @@ export interface ArchiveItem extends Editorial {
   date: string | null;
 }
 
-export interface ArchiveDetail extends ArchiveItem, RichView {
+export interface ArchiveDetail extends ArchiveItem, RichView, Sourced {
   prev: NamedRef | null;
   next: NamedRef | null;
 }
@@ -374,10 +387,9 @@ export interface NewsDetail extends News, RichView {
   other: News[];
 }
 
-export interface PlaceDetail extends Place {
+export interface PlaceDetail extends Place, Sourced {
   children: PlaceRef[];
   ashiqs: AshiqCard[];
-  sources: Source[];
 }
 
 export interface Page extends Editorial, RichView {

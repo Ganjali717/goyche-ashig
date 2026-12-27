@@ -170,7 +170,7 @@ LEFT JOIN item_work w ON w.kind = i.kind AND w.id = i.id
 LEFT JOIN users u ON u.id = w.assignee_id
 WHERE (@workflow::text = '' OR i.workflow = @workflow)
   AND (@assignee::text = '' OR (@assignee = 'none' AND w.assignee_id IS NULL) OR w.assignee_id::text = @assignee)
-  AND (@source::text = '' OR (@source = 'none' AND i.source_ids = '{}') OR (@source = 'any' AND i.source_ids <> '{}') OR i.source_status = @source)
+  AND (@source::text = '' OR (@source = 'none' AND i.source_ids = '{}' AND i.kind NOT IN ('source', 'page')) OR (@source = 'any' AND i.source_ids <> '{}') OR i.source_status = @source)
   AND (@tag::text = '' OR @tag = ANY (w.tags))
   AND (i.no_text OR NOT @no_text::boolean)
   AND (sqlc.narg(stage_before)::timestamptz IS NULL OR i.stage_at < sqlc.narg(stage_before))
@@ -204,7 +204,7 @@ FROM items i
 LEFT JOIN item_work w ON w.kind = i.kind AND w.id = i.id
 WHERE (@workflow::text = '' OR i.workflow = @workflow)
   AND (@assignee::text = '' OR (@assignee = 'none' AND w.assignee_id IS NULL) OR w.assignee_id::text = @assignee)
-  AND (@source::text = '' OR (@source = 'none' AND i.source_ids = '{}') OR (@source = 'any' AND i.source_ids <> '{}') OR i.source_status = @source)
+  AND (@source::text = '' OR (@source = 'none' AND i.source_ids = '{}' AND i.kind NOT IN ('source', 'page')) OR (@source = 'any' AND i.source_ids <> '{}') OR i.source_status = @source)
   AND (@tag::text = '' OR @tag = ANY (w.tags))
   AND (i.no_text OR NOT @no_text::boolean)
   AND (sqlc.narg(stage_before)::timestamptz IS NULL OR i.stage_at < sqlc.narg(stage_before))

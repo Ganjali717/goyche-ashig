@@ -17,7 +17,7 @@ import type {
   Page,
   Place,
   PlaceDetail,
-  Poem,
+  PoemDetail,
   PublicationDetail,
   SearchResult,
   WikiImage,
@@ -46,7 +46,7 @@ export const queries = {
   poem: (slug: string) =>
     queryOptions({
       queryKey: ['poem', slug],
-      queryFn: ({ signal }) => apiGet<Poem>(`/poems/${encodeURIComponent(slug)}`, signal),
+      queryFn: ({ signal }) => apiGet<PoemDetail>(`/poems/${encodeURIComponent(slug)}`, signal),
     }),
   // Name lookups for facet labels (author, performer, hava slugs), however
   // many there are (#38).

@@ -23,9 +23,9 @@ import { NewsListPage } from './NewsListPage';
 import { PlacePage } from './PlacePage';
 import { PublicationPage } from './PublicationPage';
 
-const pub: PublicationDetail = { ...editorial, id: 'p1', slug: 'p1', title: 'Monoqrafiya A', type: 'monoqrafiya', authors: ['Müəllif A.'], year: null, field: 'Folklorşünaslıq', abstract: null, meta: {}, about: [], sources: [] };
-const media: MediaDetail = { ...editorial, id: 'm1', slug: 'm1', title: 'Konsert A', type: 'konsert', kind: 'video', durationSec: 95, recordedAt: null, transcript: null, ashiqs: [{ slug: 'numune-asiq-1', displayName: 'Nümunə aşıq 1', glyph: 'Ə', sourceStatus: 'checking', isSample: true }], havas: [] };
-const arch: ArchiveDetail = { ...editorial, id: 'a1', slug: 'a1', title: 'Əlyazma A', type: 'elyazmalar', glyph: '✎', description: null, date: null, prev: null, next: { slug: 'a2', title: 'Əlyazma B' } };
+const pub: PublicationDetail = { ...editorial, noSource: false, id: 'p1', slug: 'p1', title: 'Monoqrafiya A', type: 'monoqrafiya', authors: ['Müəllif A.'], year: null, field: 'Folklorşünaslıq', abstract: null, meta: {}, about: [], sources: [] };
+const media: MediaDetail = { ...editorial, sources: [], noSource: false, id: 'm1', slug: 'm1', title: 'Konsert A', type: 'konsert', kind: 'video', durationSec: 95, recordedAt: null, transcript: null, ashiqs: [{ slug: 'numune-asiq-1', displayName: 'Nümunə aşıq 1', glyph: 'Ə', sourceStatus: 'checking', isSample: true }], havas: [] };
+const arch: ArchiveDetail = { ...editorial, sources: [], noSource: false, id: 'a1', slug: 'a1', title: 'Əlyazma A', type: 'elyazmalar', glyph: '✎', description: null, date: null, prev: null, next: { slug: 'a2', title: 'Əlyazma B' } };
 const lesson: Lesson = { ...editorial, id: 'l1', slug: 'l1', title: 'Dərs A', category: 'sazin-esaslari', level: null, steps: ['Birinci', 'İkinci'] };
 const news: NewsDetail = { ...editorial, id: 'n1', slug: 'n1', title: 'Xəbər A', category: 'konsertler', date: '2026-12-01', lead: 'Qısa məzmun.', body: null, prev: null, next: null, other: [] };
 
@@ -234,12 +234,39 @@ describe('GoycePage', () => {
   });
 });
 
+describe('the sources of a record (27.12)', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+  const src = { ...editorial, id: 's1', title: 'Mənbə kitabı', type: null, citation: null, url: 'https://example.org/k' };
+  const open = async (over: Partial<PublicationDetail>) => {
+    mockApi({ '/publications/p1': { ...pub, ...over } });
+    renderWithApp(<Routes><Route path="/kitabxana/:slug" element={<PublicationPage />} /></Routes>, { route: '/kitabxana/p1' });
+    await screen.findByRole('heading', { level: 1 });
+  };
+  it('says that a record names none', async () => {
+    await open({ noSource: true });
+    expect(screen.getByText('Mənbə göstərilməyib').closest('section')?.querySelector('h2')?.textContent).toBe('Mənbələr');
+  });
+  it('shows the source, and then no note', async () => {
+    await open({ sources: [src] });
+    expect(screen.getByText('Mənbə kitabı')).toBeTruthy();
+    expect(screen.queryByText('Mənbə göstərilməyib')).toBeNull();
+  });
+  it('claims neither while the source is not published', async () => {
+    await open({});
+    expect(screen.queryByRole('heading', { name: 'Mənbələr' })).toBeNull();
+    expect(screen.queryByText('Mənbə göstərilməyib')).toBeNull();
+  });
+});
+
 describe('PlacePage', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
   });
   it('lists the ashiqs of a village with its chain', async () => {
     const detail: PlaceDetail = {
+      noSource: false,
       ...place('kend-a', 'Kənd A', 'kend', 'place-goyce'),
       historicalName: 'Kənd A',
       modernName: 'Ayrk',

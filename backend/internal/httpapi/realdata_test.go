@@ -16,6 +16,14 @@ import (
 // the real data has. Every record of the research packages is asked for, with
 // all that hangs on it.
 func TestRealDataAnswers(t *testing.T) {
+	t.Run("all published", func(t *testing.T) { realDataAnswers(t, false) })
+	// What «Dərcə hazır olanlar» publishes (27.12): places without
+	// coordinates (all the districts) and works without an author wait.
+	t.Run("only the ready ones", func(t *testing.T) { realDataAnswers(t, true) })
+}
+
+func realDataAnswers(t *testing.T, onlyReady bool) {
+	t.Helper()
 	d, _, err := research.Read(time.Date(2026, 12, 27, 0, 0, 0, 0, time.UTC), "../../../research/wiki-goyce-ashiqs/data", "../../../research/goyce-elmi-irs/data")
 	if err != nil {
 		t.Fatal(err)
@@ -28,10 +36,17 @@ func TestRealDataAnswers(t *testing.T) {
 		d.Havas[i].Workflow = domain.WfPublished
 	}
 	for i := range d.Places {
-		d.Places[i].Workflow = domain.WfPublished
+		if !onlyReady || d.Places[i].Lat != nil {
+			d.Places[i].Workflow = domain.WfPublished
+		}
 	}
 	for i := range d.Publications {
-		d.Publications[i].Workflow = domain.WfPublished
+		if !onlyReady || len(d.Publications[i].Authors) > 0 {
+			d.Publications[i].Workflow = domain.WfPublished
+		}
+	}
+	for i := range d.Sources {
+		d.Sources[i].Workflow = domain.WfPublished
 	}
 	h := newTestAPIWith(t, d, nil)
 	get := func(path string) []byte {

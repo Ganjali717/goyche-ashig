@@ -12,7 +12,7 @@ import { toneAt } from '../components/ui/tone';
 import { AshiqCard } from '../features/ashiqs/AshiqCard';
 import { PageHead } from '../components/ui/PageHead';
 import { Part } from '../components/ui/Part';
-import { SourcesInline } from '../components/ui/SourcesInline';
+import { SourcesPart } from '../components/ui/SourcesPart';
 import { GoyceMap } from '../features/goyce/GoyceMap';
 import { isPlaced } from '../features/goyce/onMap';
 import { useI18n } from '../i18n/context';
@@ -84,11 +84,7 @@ export function PlacePage() {
                   </ul>
                 </Part>
               )}
-              {p.sources.length > 0 && (
-                <Part id="menbeler" title={t('profile.tab.sources')}>
-                  <SourcesInline items={p.sources} />
-                </Part>
-              )}
+              <SourcesPart of={p} />
             </div>
             <aside className="prof-side" aria-label={t('profile.facts')}>
               <FactsCard

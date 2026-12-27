@@ -189,3 +189,21 @@ FROM (SELECT a.id, b.slug
 WHERE EXISTS (SELECT 1 FROM items i WHERE i.kind = @kind AND (i.id = k.id OR lower(i.slug) = lower(k.slug)))
    OR EXISTS (SELECT 1 FROM trash t WHERE t.kind = @kind AND t.id = k.id)
    OR EXISTS (SELECT 1 FROM audit_log l WHERE l.entity_kind = @kind AND l.entity_id = k.id AND l.action = 'item_purged');
+
+-- name: ItemSources :many
+-- For `api research sources`: the sources of every item of the kinds, and
+-- whether an item without one had one once (an editor took it off).
+SELECT i.kind, i.id, i.source_ids,
+       (i.source_ids = '{}' AND EXISTS (
+           SELECT 1 FROM item_versions v
+           WHERE v.kind = i.kind AND v.id = i.id AND jsonb_typeof(v.doc #> '{editorial,sourceIds}') = 'array'
+             AND v.doc #> '{editorial,sourceIds}' <> '[]'::jsonb))::boolean AS removed,
+       EXISTS (SELECT 1 FROM images m WHERE i.kind = 'image' AND m.id = i.id AND coalesce(m.page_url, '') <> '') AS own_page
+FROM items i
+WHERE i.kind = ANY (@kinds::text[])
+ORDER BY i.kind, i.id;
+
+-- name: LinkItemSources :execrows
+-- Only an item that still has none: what an editor chose meanwhile stays.
+UPDATE items SET source_ids = @source_ids, updated_at = @updated_at, rev = rev + 1
+WHERE kind = @kind AND id = @id AND source_ids = '{}';

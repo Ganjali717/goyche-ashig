@@ -11,6 +11,7 @@ import { InstrumentsPage } from './InstrumentsPage';
 
 const saz: InstrumentDetail = {
   ...editorial,
+  noSource: false,
   id: 'instrument-saz',
   slug: 'saz',
   name: 'Saz',
