@@ -1,0 +1,73 @@
+#!/bin/bash
+# Removes old portal images and release dirs (EM 27.12: the disk filled with 124
+# old images). Called by goyce-deploy after a deploy or a rollback, and daily by
+# goyce-disk-check. Also by hand:
+#   sudo -u deploy /usr/local/sbin/goyce-image-gc [--dry-run]
+# Kept, per environment (prod, staging): the newest $KEEP releases
+# (/opt/goyce/deploy/<env>/images.<sha>.env) and always the live one (current),
+# so a rollback to one of them needs no download. Removed:
+#   - older images.<sha>.env files, and release dirs listed by no kept file;
+#   - images of our repositories (goyche-ashig-*, the old aze-saz-*) that are in
+#     no kept release and used by no container (running or stopped);
+#   - dangling images (no repository at all), whoever built them.
+# Other images (postgres, caddy, clamav, rclone, restic…) are never touched.
+# Managed by infra/server/modules/80-deploy.sh.
+set -euo pipefail
+DRY=0; [[ "${1:-}" == --dry-run ]] && DRY=1
+BASE=${GOYCE_DEPLOY_BASE:-/opt/goyce/deploy}   # override: tests only
+KEEP=${KEEP:-3}
+OURS='^ghcr\.io/ganjali717/(goyche-ashig|aze-saz)-[a-z0-9-]+$'
+log() { printf '[goyce-image-gc] %s\n' "$*"; }
+run() { if (( DRY )); then log "would: $*"; else "$@"; fi; }
+rmi() { if (( DRY )); then log "would remove image $1"; else docker image rm "$1" >/dev/null 2>&1; fi; }
+
+# --- Releases -------------------------------------------------------------------
+keep_shas=() keep_digests=()
+for env in prod staging; do
+  st=$BASE/$env
+  [[ -d "$st" ]] || continue
+  live=$(sed -n 's/^sha=//p' "$st/current" 2>/dev/null || true)
+  mapfile -t files < <(find "$st" -maxdepth 1 -name 'images.*.env' -printf '%T@ %p\n' | sort -rn | cut -d' ' -f2-)
+  n=0
+  for f in "${files[@]}"; do
+    s=${f##*/images.}; s=${s%.env}
+    if (( n < KEEP )) || [[ "$s" == "$live" ]]; then
+      keep_shas+=("$s")
+      while IFS= read -r d; do keep_digests+=("$d"); done < <(grep -oE 'sha256:[0-9a-f]{64}' "$f")
+      n=$((n + 1))
+    else
+      run rm -f "$f"
+    fi
+  done
+  [[ -n "$live" ]] && keep_shas+=("$live")
+done
+if [[ -d "$BASE/releases" ]]; then
+  for d in "$BASE"/releases/*; do
+    [[ -d "$d" ]] || continue
+    s=${d##*/}
+    [[ "$s" =~ ^[0-9a-f]{40}(\.tmp)?$ ]] || continue
+    [[ " ${keep_shas[*]} " == *" ${s%.tmp} "* && "$s" != *.tmp ]] && continue
+    run rm -rf "${d:?}"
+  done
+fi
+
+# --- Images ------------------------------------------------------------------------
+# Image IDs used by any container, running or stopped.
+used=" "
+mapfile -t cids < <(docker ps -aq)
+if (( ${#cids[@]} )); then used+="$(docker inspect --format '{{.Image}}' "${cids[@]}" | tr '\n' ' ')"; fi
+removed=0 kept=0
+while IFS='|' read -r repo tag digest id; do
+  if [[ "$repo" == "<none>" ]]; then          # dangling: nobody can name it
+    [[ "$used" == *" $id "* ]] && continue
+    if rmi "$id"; then removed=$((removed + 1)); fi
+    continue
+  fi
+  [[ "$repo" =~ $OURS ]] || continue           # not ours: never touched
+  if [[ "$used" == *" $id "* ]] || [[ "$digest" != "<none>" && " ${keep_digests[*]} " == *" $digest "* ]]; then
+    kept=$((kept + 1)); continue
+  fi
+  if [[ "$digest" != "<none>" ]]; then ref="$repo@$digest"; elif [[ "$tag" != "<none>" ]]; then ref="$repo:$tag"; else ref=$id; fi
+  if rmi "$ref"; then removed=$((removed + 1)); else log "could not remove $ref (in use?)"; fi
+done < <(docker image ls --digests --no-trunc --format '{{.Repository}}|{{.Tag}}|{{.Digest}}|{{.ID}}')
+log "images: kept $kept of ours, removed $removed; releases kept: $(printf '%s\n' "${keep_shas[@]}" | sort -u | grep -c . || true)"

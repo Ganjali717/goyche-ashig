@@ -1,0 +1,4 @@
+#!/bin/bash
+# Fake df for the module test: $FAKE_DF_AVAIL_KB free, $FAKE_DF_PCT % used, for any path.
+printf 'Filesystem 1024-blocks Used Available Capacity Mounted on\n'
+printf '/dev/fake 40000000 1 %s %s%% /\n' "${FAKE_DF_AVAIL_KB:-20000000}" "${FAKE_DF_PCT:-20}"

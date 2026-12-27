@@ -1,0 +1,20 @@
+#!/bin/bash
+# Fake docker for the module test (goyce-image-gc): state in $FAKE_DOCKER
+#   images      repo|tag|digest|id   (one image per line, like `docker image ls`)
+#   containers  <container-id> <image-id>
+set -euo pipefail
+S=${FAKE_DOCKER:?}
+case "$1 ${2:-}" in
+  "ps -aq") cut -d' ' -f1 "$S/containers" ;;
+  "inspect --format") shift 3; for c in "$@"; do awk -v c="$c" '$1==c {print $2}' "$S/containers"; done ;;
+  "image ls") cat "$S/images" ;;
+  "image rm")
+    ref=$3
+    line=$(awk -F'|' -v r="$ref" '($1"@"$3)==r || ($1":"$2)==r || $4==r' "$S/images" | head -1)
+    [[ -n "$line" ]] || { echo "no such image: $ref" >&2; exit 1; }
+    id=${line##*|}
+    if awk -v i="$id" '$2==i {f=1} END {exit !f}' "$S/containers"; then echo "image is in use" >&2; exit 1; fi
+    grep -vxF "$line" "$S/images" > "$S/images.new" || true; mv "$S/images.new" "$S/images"
+    echo "Deleted: $id" ;;
+  *) echo "fake docker: unsupported: $*" >&2; exit 1 ;;
+esac

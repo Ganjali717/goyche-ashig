@@ -13,6 +13,8 @@
 Копии для посетителей (public/protected) не бэкапятся: media-worker делает их из оригиналов.
 Результаты: `sudo /usr/local/sbin/goyce-backup status` (строки prod, staging, offsite, masters, verify).
 
+Строка `disk` в статусе — проверка места (`goyce-disk-check`, раз в сутки). `DISK WARNING` означает, что занято больше 80 %: что делать — в `runbook-i2.md` §11 «Диск заполнен». Локальные дампы лежат на том же диске, хранятся 14 последних.
+
 ## Настройка off-site (один раз, Ganjali)
 Off-site — у другого провайдера, не Cloudflare (если пропадёт аккаунт Cloudflare, бэкап должен остаться).
 Вариант по решению EM — Backblaze B2 (бесплатно до 10 GB). Регистрацию и любые платёжные данные Ganjali

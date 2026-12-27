@@ -1,0 +1,11 @@
+# Managed by infra/server/modules/95-disk.sh
+[Unit]
+Description=goyce: remove old images, check free disk space
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/goyce-disk-check
+TimeoutStartSec=30min
+Nice=10
