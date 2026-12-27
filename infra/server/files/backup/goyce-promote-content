@@ -177,7 +177,7 @@ if (( MEDIA )); then
         "$N" "$N" "$N" "$(envf "$e" S3_ENDPOINT)" "$N" "$(envf "$e" S3_ACCESS_KEY_ID)" "$N" "$(envf "$e" S3_SECRET_ACCESS_KEY)" "$N"
     done
   } > "$WORK/rclone.env"; chmod 600 "$WORK/rclone.env"
-  rc() { docker run --rm --env-file "$WORK/rclone.env" -v "$WORK:/w:ro" "$RCLONE_IMAGE" "$@"; }
+  rc() { docker run --rm --env-file "$WORK/rclone.env" -v "$WORK:/w:ro,z" "$RCLONE_IMAGE" "$@"; }
   for b in masters public protected; do
     [[ -s "$WORK/$b.list" ]] || continue
     if ! o=$(rc copy "src:goyce-$b-staging" "dst:goyce-$b" --files-from-raw "/w/$b.list" --no-traverse \
