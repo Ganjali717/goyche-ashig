@@ -95,6 +95,15 @@ ok "scan dirs for the worker (65532, 770)" test "$(stat -c '%u %a' /srv/goyce-sc
 ok "helper and units installed"         test -x /usr/local/sbin/goyce-clamscan -a -f /etc/systemd/system/goyce-clamscan@.path -a -f /etc/systemd/system/goyce-freshclam.timer
 ok "pinned ClamAV image"                grep -q '^CLAMAV_IMAGE=clamav/clamav-debian:.*@sha256:' /etc/goyce/clamav.env
 
+echo "== backups (90-backup)"
+ok "backup tools installed"             test -x /usr/local/sbin/goyce-db-backup -a -x /usr/local/sbin/goyce-backup -a -x /usr/local/sbin/goyce-promote-content
+ok "backup dirs root-only"              test "$(stat -c '%u %a' /var/backups/goyce)" = "0 700"
+ok "backup.env 600 root"                test "$(stat -c '%u %a' /etc/goyce/backup.env)" = "0 600"
+ok "backup timers installed"            test -f /etc/systemd/system/goyce-backup.timer -a -f /etc/systemd/system/goyce-backup-verify.timer
+ok "promote refuses without prod"       bash -c '/usr/local/sbin/goyce-promote-content --dry-run 2>&1 | grep -q "is not running"'
+out=$(printf 'x\n' | /usr/local/sbin/goyce-set-secret backup OFFSITE_BUCKET)
+ok "set-secret knows the backup file"   grep -q '^OFFSITE_BUCKET=x$' /etc/goyce/backup.env
+
 echo "== versions"
 # shellcheck source=/dev/null
 . /etc/os-release; echo "  $PRETTY_NAME"

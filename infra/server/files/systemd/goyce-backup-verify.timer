@@ -1,0 +1,11 @@
+# Managed by infra/server/modules/90-backup.sh
+[Unit]
+Description=Weekly goyce backup check
+
+[Timer]
+OnCalendar=Sun *-*-* 05:10:00
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
