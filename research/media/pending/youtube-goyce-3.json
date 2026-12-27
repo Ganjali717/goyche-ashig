@@ -1,0 +1,1717 @@
+{
+  "schema": "goyce-media-manifest/v1",
+  "collected": "2026-12-27",
+  "collector": "Content agent",
+  "rules": [
+    "Yalnız YouTube-un öz pleyeri; heç nə endirilmir.",
+    "Aşıq və hava yalnız videonun başlığı və ya təsviri onları adla göstərəndə bağlanır; əlaqənin mənbəyi videonun özüdür."
+  ],
+  "items": [
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "gx1ptYYpmLc",
+      "sourceUrl": "https://www.youtube.com/watch?v=gx1ptYYpmLc",
+      "title": "Sənətkar ömrü. Aşıq Ələsgər",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "1Xe9j87Orjc",
+      "sourceUrl": "https://www.youtube.com/watch?v=1Xe9j87Orjc",
+      "title": "Aşıq Ələsgərin yaradıcılığına həsr olunmuş ədəbi-musiqili veriliş (1965)",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Veriliş, 1965"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "KE4AJ2xRvGw",
+      "sourceUrl": "https://www.youtube.com/watch?v=KE4AJ2xRvGw",
+      "title": "Aşıq Ələsgərin 150 illiyi (1972)",
+      "type": "tarixi-sesyazma",
+      "performerName": null,
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Yubiley, 1972"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "pGwwr_1-rUw",
+      "sourceUrl": "https://www.youtube.com/watch?v=pGwwr_1-rUw",
+      "title": "Dədə Ələsgərin 200 illiyinə həsr olunmuş veriliş",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "KF8qHJlfBUs",
+      "sourceUrl": "https://www.youtube.com/watch?v=KF8qHJlfBUs",
+      "title": "Aşıq Ələsgər haqqında \"Səhər çağı\" verilişi (Mədəniyyət TV, 02.06.2021)",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Mədəniyyət TV, 02.06.2021"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "J7yFFPNWTF8",
+      "sourceUrl": "https://www.youtube.com/watch?v=J7yFFPNWTF8",
+      "title": "Aşıq Ələsgərin şeirləri ( \"Bulaq\" verilişi )",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "SbtD-ELdwfc",
+      "sourceUrl": "https://www.youtube.com/watch?v=SbtD-ELdwfc",
+      "title": "Məhərrəm Qasımlının və Aşıq Fətullanın Aşıq Ələsgərin yaşı haqqında fikirləri (AzTV - 17.09.2017)",
+      "type": "radio-ve-tv",
+      "performerName": "Aşıq Fətulla",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-fetulla",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "AzTV, 17.09.2017"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "mMLtbev3nDM",
+      "sourceUrl": "https://www.youtube.com/watch?v=mMLtbev3nDM",
+      "title": "Ozan məclisi - Aşıq Alı (2017)",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-ali",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "«Ozan məclisi», 2017"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "GLX4VrOzCDY",
+      "sourceUrl": "https://www.youtube.com/watch?v=GLX4VrOzCDY",
+      "title": "Dili “Göyçəm” sözlü unudulmaz sənətkar - Aşiq Alı",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "Qərbi Azərbaycan TV",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-ali",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Qərbi Azərbaycan TV"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "RW9lt6uX3ws",
+      "sourceUrl": "https://www.youtube.com/watch?v=RW9lt6uX3ws",
+      "title": "Aşıq Alı dastanı - I hissə (Söyləyir Aşıq Hacı və şəyirdi Aşıq Nuriddin)",
+      "type": "diger",
+      "performerName": "Aşıq Hacı, Aşıq Nuriddin",
+      "author": "Seymur Ismayılov",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-ali",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "performed"
+        },
+        {
+          "id": "ashiq-nuriddin",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan, I hissə"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "W0hli_fKRZQ",
+      "sourceUrl": "https://www.youtube.com/watch?v=W0hli_fKRZQ",
+      "title": "Aşıq Alı dastanı - II hissə (Söyləyir Aşıq Hacı və şəyirdi Aşıq Nuriddin)",
+      "type": "diger",
+      "performerName": "Aşıq Hacı, Aşıq Nuriddin",
+      "author": "Seymur Ismayılov",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-ali",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "performed"
+        },
+        {
+          "id": "ashiq-nuriddin",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan, II hissə"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "qy8aMXdtbDM",
+      "sourceUrl": "https://www.youtube.com/watch?v=qy8aMXdtbDM",
+      "title": "Aşıq Alı dastanı - IV hissə (Söyləyir Aşıq Hacı və şəyirdi Aşıq Nuriddin)",
+      "type": "diger",
+      "performerName": "Aşıq Hacı, Aşıq Nuriddin",
+      "author": "Seymur Ismayılov",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-ali",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "performed"
+        },
+        {
+          "id": "ashiq-nuriddin",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan, IV hissə"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "t7Rrk-SbXNw",
+      "sourceUrl": "https://www.youtube.com/watch?v=t7Rrk-SbXNw",
+      "title": "Aşıq Hacı Göyçəli və Aşıq Nuriddin- Aşıq Alının Türkiyə səfəri",
+      "type": "diger",
+      "performerName": "Aşıq Hacı Göyçəli, Aşıq Nuriddin",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-ali",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "performed"
+        },
+        {
+          "id": "ashiq-nuriddin",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "zwyxtDKKemw",
+      "sourceUrl": "https://www.youtube.com/watch?v=zwyxtDKKemw",
+      "title": "“Ağ Aşıq və Süsənbər” dastanı",
+      "type": "diger",
+      "performerName": "Aşıq Elməddin Məmmədli",
+      "author": "AMEA Folklor İnstitutu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-allahverdi",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "AMEA Folklor İnstitutu, dastan"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "vSyc_ty1Q4A",
+      "sourceUrl": "https://www.youtube.com/watch?v=vSyc_ty1Q4A",
+      "title": "Ağ Aşıq Allahverdi - Ustadnamə",
+      "type": "diger",
+      "performerName": "Fizuli Rəhimoğlu",
+      "author": "Fizuli Rəhimoğlu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-allahverdi",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Qiraət"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "YluGASAVgiI",
+      "sourceUrl": "https://www.youtube.com/watch?v=YluGASAVgiI",
+      "title": "Əsədi aşıq havası - Miskin Abdal və Sənubər dastanından \"Dərələyəz gözəlləri\" - Qəlbinur Ibrahimli",
+      "type": "diger",
+      "performerName": "Qəlbinur İbrahimli",
+      "author": "Ashiq Seneti Kafedrasi",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-miskin-abdal",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "«Əsədi» havası; söz «Miskin Abdal və Sənubər» dastanından"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "uz2U9qscHww",
+      "sourceUrl": "https://www.youtube.com/watch?v=uz2U9qscHww",
+      "title": "Məmməd Aslan Misgin Abdalın və Ağdabanlı qurbanın \"Dağlar\" şeirlərini izah eləyir.",
+      "type": "musahibe",
+      "performerName": "Məmməd Aslan",
+      "author": "Aşıq Elbrus AAB Göyçə-Gəncəbasar",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-miskin-abdal",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "«Dağlar» şeirinin izahı"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "3OeoNucz-gM",
+      "sourceUrl": "https://www.youtube.com/watch?v=3OeoNucz-gM",
+      "title": "Aşıq Nəcəf Daşkəndli (Ozan məclisi - 08.10.2017)",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-necef-daskendli",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "«Ozan məclisi», 08.10.2017"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "t_nZ6Xpnfj8",
+      "sourceUrl": "https://www.youtube.com/watch?v=t_nZ6Xpnfj8",
+      "title": "Aşıq Nəcəf Daşkəndlinin şeiri",
+      "type": "diger",
+      "performerName": "Aşıq Şöhrət",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-necef-daskendli",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Söz: Aşıq Nəcəf Daşkəndli"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "koWy-5mmnwE",
+      "sourceUrl": "https://www.youtube.com/watch?v=koWy-5mmnwE",
+      "title": "“Daşkəndli Aşıq Nəcəfin başına gələn faciəli əhvalat” - Ustad Aşıq Fətulla Göyçəli & Səlim Göyçəli",
+      "type": "diger",
+      "performerName": "Aşıq Fətulla Göyçəli, Səlim Göyçəli",
+      "author": "Шакир Самедоглу",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-necef-daskendli",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-fetulla",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "QoHIIRULIt8",
+      "sourceUrl": "https://www.youtube.com/watch?v=QoHIIRULIt8",
+      "title": "07.05.2021 Dastan axşamı | “Çoban Məhəmmədin dastanı” – söyləyir Fətulla Göyçəli və Saleh Tağıyev",
+      "type": "diger",
+      "performerName": "Fətulla Göyçəli, Saleh Tağıyev",
+      "author": "AZƏRBAYCAN AŞIQLAR BİRLİYİ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-coban-mehemmed",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-fetulla",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan axşamı, 07.05.2021"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "aJ8ToROVyHY",
+      "sourceUrl": "https://www.youtube.com/watch?v=aJ8ToROVyHY",
+      "title": "Saz söz axşamı – Növrəs İmana həsr olunur Qonaq Fətulla Göyçəli – 26 01 2019",
+      "type": "radio-ve-tv",
+      "performerName": "Fətulla Göyçəli",
+      "author": "AZƏRBAYCAN AŞIQLAR BİRLİYİ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-novres-iman",
+          "role": "about"
+        },
+        {
+          "id": "ashiq-fetulla",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Saz-söz axşamı, 26.01.2019"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "lRMSGqvnMc8",
+      "sourceUrl": "https://www.youtube.com/watch?v=lRMSGqvnMc8",
+      "title": "Aşıq Növrəs İmanın 120 illik yubiley tədbiri keçirilib",
+      "type": "diger",
+      "performerName": null,
+      "author": "Dədə Ələsgər Ocağı İctimai Birliyi",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-novres-iman",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "120 illik yubiley"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "tKwYToqlM5k",
+      "sourceUrl": "https://www.youtube.com/watch?v=tKwYToqlM5k",
+      "title": "Asiq Esed Rzayev. \"Ovsari Asiq Havasi.",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Əsəd Rzayev",
+      "author": "Arzu Qurbanov",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-esed",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "K05Yjy4pSm4",
+      "sourceUrl": "https://www.youtube.com/watch?v=K05Yjy4pSm4",
+      "title": "Unudulmaz saz söz ustadı - Əsəd Rzayev - 150",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "AZƏRBAYCAN AŞIQLAR BİRLİYİ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-esed",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "150 illik"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "S8ECWtMzhts",
+      "sourceUrl": "https://www.youtube.com/watch?v=S8ECWtMzhts",
+      "title": "Saz söz axşamı – Aşıq Əsəd Rzayevə həsr olunur Qonaq: Mahmud Məmmədov – 24 11 2018",
+      "type": "radio-ve-tv",
+      "performerName": "Mahmud Məmmədov",
+      "author": "AZƏRBAYCAN AŞIQLAR BİRLİYİ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-esed",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Saz-söz axşamı, 24.11.2018"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "IjJgsG0EtDM",
+      "sourceUrl": "https://www.youtube.com/watch?v=IjJgsG0EtDM",
+      "title": "Aşıq İslam Yusifov - Köhnə Ruhani",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq İslam Yusifov",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-islam-yusifov",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "oROlXejZWjU",
+      "sourceUrl": "https://www.youtube.com/watch?v=oROlXejZWjU",
+      "title": "Aşıq Talıbın 102 yaşında oxuduğu -\"Ağır şərili\"",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Talıb",
+      "author": "Aşıq Elbrus AAB Göyçə-Gəncəbasar",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-talib",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "agir-serili",
+      "havaName": "Ağır Şərili",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "V0xr6u5LKyw",
+      "sourceUrl": "https://www.youtube.com/watch?v=V0xr6u5LKyw",
+      "title": "Asiq Oruc Ehmedov. \"Koroglu Dastanindan Eyvazin Terifi\" 27. 12 1957",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Oruc Əhmədov",
+      "author": "Arzu Qurbanov",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-oruc",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "27.12.1957"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "RHjVQRM0HUA",
+      "sourceUrl": "https://www.youtube.com/watch?v=RHjVQRM0HUA",
+      "title": "Cilli Aşıq Müseyib - Göyçəgülü",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Müseyib",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-museyib",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "goycegulu",
+      "havaName": "Göyçəgülü",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "-a4egBh22w0",
+      "sourceUrl": "https://www.youtube.com/watch?v=-a4egBh22w0",
+      "title": "Cilli Aşıq Müseyibin müsahibəsi",
+      "type": "musahibe",
+      "performerName": "Aşıq Müseyib",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-museyib",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "F9LwlnQ8SpY",
+      "sourceUrl": "https://www.youtube.com/watch?v=F9LwlnQ8SpY",
+      "title": "Ustad Aşıq Niftalı Süleymanov - “Təcnis”",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Niftalı Süleymanov",
+      "author": "Шакир Самедоглу",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-niftali",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "_AG9R8MgLxs",
+      "sourceUrl": "https://www.youtube.com/watch?v=_AG9R8MgLxs",
+      "title": "Ustad Aşıq Niftalı Süleymanov - “Cəlili”",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Niftalı Süleymanov",
+      "author": "Шакир Самедоглу",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-niftali",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "ub9tq1AiRwc",
+      "sourceUrl": "https://www.youtube.com/watch?v=ub9tq1AiRwc",
+      "title": "Ustad Aşıq Niftalı Süleymanov - “Aşıq Ələsgərlə Dəli Alıdan” /Göyçəgülü, Keşişoğlu, İrəvan çuxuru/",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Niftalı Süleymanov",
+      "author": "Шакир Самедоглу",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-niftali",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "XTQ8KlasKGk",
+      "sourceUrl": "https://www.youtube.com/watch?v=XTQ8KlasKGk",
+      "title": "Aşıq İmran Həsənov- Göyçəgülü",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq İmran Həsənov",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-imran",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "goycegulu",
+      "havaName": "Göyçəgülü",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "d5XHKTcvCxM",
+      "sourceUrl": "https://www.youtube.com/watch?v=d5XHKTcvCxM",
+      "title": "Ustat Aşıq İmran Həsənov - “İmran divanisi” /Bəstəsi və sözləri Aşıq İmranındır/",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq İmran Həsənov",
+      "author": "Шакир Самедоглу",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-imran",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "imranin-divanisi",
+      "havaName": "İmranın divanisi",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Söz və bəstə: Aşıq İmran (başlıq)"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "mFBNuG1hock",
+      "sourceUrl": "https://www.youtube.com/watch?v=mFBNuG1hock",
+      "title": "Aşıq İmran Həsənov -\"Orta divani\"(İmran divanisi)",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq İmran Həsənov",
+      "author": "Qorqud Məhərrəmov",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-imran",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "imranin-divanisi",
+      "havaName": "İmranın divanisi",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "Mm-LyInG_d8",
+      "sourceUrl": "https://www.youtube.com/watch?v=Mm-LyInG_d8",
+      "title": "Aşıq İmran Həsənov - Qurbani dastanı",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq İmran Həsənov",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-imran",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "KEfXiaxE0p0",
+      "sourceUrl": "https://www.youtube.com/watch?v=KEfXiaxE0p0",
+      "title": "Böyük ifaçı Aşıq İmranın sənət xatirələri- həyatının son məqamları",
+      "type": "musahibe",
+      "performerName": "Aşıq İmran",
+      "author": "Aşıq Elbrus AAB Göyçə-Gəncəbasar",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-imran",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Xatirələr"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "GATO4M8JVMM",
+      "sourceUrl": "https://www.youtube.com/watch?v=GATO4M8JVMM",
+      "title": "Aşıq İmranın 80 illik yubileyi",
+      "type": "konsert",
+      "performerName": null,
+      "author": "Aşıq Elbrus AAB Göyçə-Gəncəbasar",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-imran",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "80 illik yubiley"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "MrZsgtIX04Q",
+      "sourceUrl": "https://www.youtube.com/watch?v=MrZsgtIX04Q",
+      "title": "Aşıq Hacı Göyçəli ( \"Yurd Yeri\" proqramı )",
+      "type": "radio-ve-tv",
+      "performerName": "Aşıq Hacı Göyçəli",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "«Yurd yeri» proqramı"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "Y4l_mzO8Vc8",
+      "sourceUrl": "https://www.youtube.com/watch?v=Y4l_mzO8Vc8",
+      "title": "Aşıq Hacı Göyçəli - Qaytarma",
+      "type": "diger",
+      "performerName": "Aşıq Hacı Göyçəli",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "«Qaytarma»: «Göyçə qaytarması» ilə eyni olduğu təsdiqlənməyib, hava bağlanmayıb"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "AVV2YjRq1vY",
+      "sourceUrl": "https://www.youtube.com/watch?v=AVV2YjRq1vY",
+      "title": "Aşıq Hacı Göyçəli və Aşıq Nuriddin - Əmrah dastanı",
+      "type": "diger",
+      "performerName": "Aşıq Hacı Göyçəli, Aşıq Nuriddin",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "performed"
+        },
+        {
+          "id": "ashiq-nuriddin",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastan"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "DlIR20DqJj4",
+      "sourceUrl": "https://www.youtube.com/watch?v=DlIR20DqJj4",
+      "title": "Aşıq Nuriddin - Ozan məclisi (İTV - 02.12.2018)",
+      "type": "radio-ve-tv",
+      "performerName": "Aşıq Nuriddin",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-nuriddin",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "İTV, «Ozan məclisi», 02.12.2018"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "xcmnoMcj_rY",
+      "sourceUrl": "https://www.youtube.com/watch?v=xcmnoMcj_rY",
+      "title": "Aşıq Nuriddin Daşkəndli (1996)",
+      "type": "diger",
+      "performerName": "Aşıq Nuriddin Daşkəndli",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-nuriddin",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "1996"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "Xausf1_49kk",
+      "sourceUrl": "https://www.youtube.com/watch?v=Xausf1_49kk",
+      "title": "Aşıq Fətulla. Yüngül Şərili (1973)",
+      "type": "tarixi-sesyazma",
+      "performerName": "Aşıq Fətulla",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-fetulla",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "yungul-serili",
+      "havaName": "Yüngül Şərili",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "1973"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "S51QLby4_HE",
+      "sourceUrl": "https://www.youtube.com/watch?v=S51QLby4_HE",
+      "title": "Aşıq Fətulla Göyçəli - Göyçəgülü. 2012.10.19",
+      "type": "diger",
+      "performerName": "Aşıq Fətulla Göyçəli",
+      "author": "Шакир Самедоглу",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-fetulla",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "goycegulu",
+      "havaName": "Göyçəgülü",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "19.10.2012"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "r_UXIW7FcbI",
+      "sourceUrl": "https://www.youtube.com/watch?v=r_UXIW7FcbI",
+      "title": "Musiqi xəzinəsi. Aşıq Fətulla Göyçəli (1-ci veriliş)",
+      "type": "radio-ve-tv",
+      "performerName": "Aşıq Fətulla Göyçəli",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-fetulla",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "«Musiqi xəzinəsi», 1-ci veriliş"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "ZT4CwSErPmk",
+      "sourceUrl": "https://www.youtube.com/watch?v=ZT4CwSErPmk",
+      "title": "Musiqi Xəzinəsi. Aşıq Fətulla Göyçəli (2-ci veriliş)",
+      "type": "radio-ve-tv",
+      "performerName": "Aşıq Fətulla Göyçəli",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-fetulla",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "«Musiqi xəzinəsi», 2-ci veriliş"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "M5cRSVw-rt0",
+      "sourceUrl": "https://www.youtube.com/watch?v=M5cRSVw-rt0",
+      "title": "AŞIQ FƏTULLAH GÖYÇƏLİ - 85. YUBİLEY FİLMİ",
+      "type": "senedli-film",
+      "performerName": null,
+      "author": "SAGLAM TV",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-fetulla",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "85 illik yubiley filmi, 2026"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "ToGScDmeCxs",
+      "sourceUrl": "https://www.youtube.com/watch?v=ToGScDmeCxs",
+      "title": "Aşıq Murad Niyazlı - Göyçəgülü",
+      "type": "diger",
+      "performerName": "Aşıq Murad Niyazlı",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-murad-niyazli",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": "goycegulu",
+      "havaName": "Göyçəgülü",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "5A-R9z-Z3d4",
+      "sourceUrl": "https://www.youtube.com/watch?v=5A-R9z-Z3d4",
+      "title": "Aşıq Murad Niyazlı - \"Koroğlu\" dastanından parça",
+      "type": "diger",
+      "performerName": "Aşıq Murad Niyazlı",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-murad-niyazli",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Dastandan parça"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "-YmtiqhEA5g",
+      "sourceUrl": "https://www.youtube.com/watch?v=-YmtiqhEA5g",
+      "title": "Aşıq Murad Niyazlı ilə söhbət",
+      "type": "musahibe",
+      "performerName": "Aşıq Murad Niyazlı",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-murad-niyazli",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "gSXvoN42JLA",
+      "sourceUrl": "https://www.youtube.com/watch?v=gSXvoN42JLA",
+      "title": "Aşıq Murad Niyazlının 85 illiyinə həsr olunmuş yubiley gecəsi 2018",
+      "type": "konsert",
+      "performerName": null,
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-murad-niyazli",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "85 illik yubiley, 2018"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "USNJENFepjg",
+      "sourceUrl": "https://www.youtube.com/watch?v=USNJENFepjg",
+      "title": "Aşıq Bəhmən Ardanışlı. Minaya mənəm (Zodlu Usta Abdulla və Aşıq Əsədin əhvalatı)",
+      "type": "diger",
+      "performerName": "Aşıq Bəhmən Ardanışlı",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-behmen-ardanisli",
+          "role": "performed"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "foAMU8s6Z6A",
+      "sourceUrl": "https://www.youtube.com/watch?v=foAMU8s6Z6A",
+      "title": "Şair Bəhmən Göyçəli (El havası, Azərbaycan radiosu - 105 FM)",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-behmen-goyceli",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Azərbaycan radiosu, 20.10.2016; təsvirdə: Bəhmən Qarayev, 1901–1976"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "FpVsxdzXxsE",
+      "sourceUrl": "https://www.youtube.com/watch?v=FpVsxdzXxsE",
+      "title": "Alqayıt Xəlilov (Toyda maraqlı əhvalat və şeir)",
+      "type": "diger",
+      "performerName": "Alqayıt Xəlilov",
+      "author": "Qərbi Azərbaycan",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-alqayit",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Təsvirdə: Alqayıt Bayram oğlu Xəlilov, 1939, Daşkənd"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "-TEZlsRBgyA",
+      "sourceUrl": "https://www.youtube.com/watch?v=-TEZlsRBgyA",
+      "title": "Alqayıt Burc FM-də",
+      "type": "radio-ve-tv",
+      "performerName": "Alqayıt",
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-alqayit",
+          "role": "featured"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Burc FM"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "JaD513NnL-g",
+      "sourceUrl": "https://www.youtube.com/watch?v=JaD513NnL-g",
+      "title": "Ayaq Cəlili -( Nəcəfi)-(Aşıq Firudin Göyçəli)",
+      "type": "diger",
+      "performerName": "Aşıq Firudin Göyçəli",
+      "author": "Asiq Firudin Goyceli",
+      "ashiqLinks": [],
+      "havaSlug": "ayaq-celili",
+      "havaName": "Ayaq Cəlili",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "U-n9CUOGAmY",
+      "sourceUrl": "https://www.youtube.com/watch?v=U-n9CUOGAmY",
+      "title": "Aşıq Rəfiqə Göyçəli - “Ayaq cəlili” /Sözlər Abbas Mazanovundur/",
+      "type": "diger",
+      "performerName": "Aşıq Rəfiqə Göyçəli",
+      "author": "Шакир Самедоглу",
+      "ashiqLinks": [],
+      "havaSlug": "ayaq-celili",
+      "havaName": "Ayaq Cəlili",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "awraZIhLyI4",
+      "sourceUrl": "https://www.youtube.com/watch?v=awraZIhLyI4",
+      "title": "Aşıq Samirə — Qəmərcan | AzTV | Canlı ifa",
+      "type": "radio-ve-tv",
+      "performerName": "Aşıq Samirə",
+      "author": "Aşıq Samirə",
+      "ashiqLinks": [],
+      "havaSlug": "qemercan",
+      "havaName": "Qəmərcan",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "regional",
+      "editorFlag": "Yoxlanılır",
+      "note": "AzTV"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "osxFqdtd3AM",
+      "sourceUrl": "https://www.youtube.com/watch?v=osxFqdtd3AM",
+      "title": "Ustad Aşıq Solmaz Kosayeva - “Süsənbəri”",
+      "type": "diger",
+      "performerName": "Aşıq Solmaz Kosayeva",
+      "author": "Шакир Самедоглу",
+      "ashiqLinks": [],
+      "havaSlug": "susenberi",
+      "havaName": "Süsənbəri",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "regional",
+      "editorFlag": "Yoxlanılır",
+      "note": null
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "4eqS5ArbKe0",
+      "sourceUrl": "https://www.youtube.com/watch?v=4eqS5ArbKe0",
+      "title": "Aşıq Yaşar -\"Göyçə qaragözü\"",
+      "type": "diger",
+      "performerName": "Aşıq Yaşar",
+      "author": "Aşıq Elbrus AAB Göyçə-Gəncəbasar",
+      "ashiqLinks": [],
+      "havaSlug": "qaragoz",
+      "havaName": "Qaragöz",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Başlıqda: «Göyçə qaragözü»"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "dDLFH-E2IDs",
+      "sourceUrl": "https://www.youtube.com/watch?v=dDLFH-E2IDs",
+      "title": "Göyçə gözəlləməsi - Aşıq Ələsgər - Nemət Qasımov",
+      "type": "diger",
+      "performerName": "Nemət Qasımov",
+      "author": "Ashiq Seneti Kafedrasi",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": "goyce-gozellemesi",
+      "havaName": "Göyçə gözəlləməsi",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Söz: Aşıq Ələsgər (başlıq)"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "F152Mg9bNDg",
+      "sourceUrl": "https://www.youtube.com/watch?v=F152Mg9bNDg",
+      "title": "Aşıq Elbrus,balabançı Elxan -\"Yüngül şərili\"(Göyçə gözəlləməsi)",
+      "type": "diger",
+      "performerName": "Aşıq Elbrus, balabançı Elxan",
+      "author": "Aşıq Elbrus AAB Göyçə-Gəncəbasar",
+      "ashiqLinks": [],
+      "havaSlug": "yungul-serili",
+      "havaName": "Yüngül Şərili",
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Başlıqda «Göyçə gözəlləməsi» ilə eyniləşdirilir: redaktor baxsın"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "hX5OvRSWy1A",
+      "sourceUrl": "https://www.youtube.com/watch?v=hX5OvRSWy1A",
+      "title": "Musiqi xəzinəsi. Göyçə aşıq məktəbi",
+      "type": "radio-ve-tv",
+      "performerName": "Aşıq Bəhmən Göyçəli (müasir ifaçı)",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Siyahıdakı Bəhmən Göyçəli (1901–1976) deyil"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "S14DnCD_2x8",
+      "sourceUrl": "https://www.youtube.com/watch?v=S14DnCD_2x8",
+      "title": "Göyçə aşıqları və şairləri (El havası, Azərbaycan radiosu - 105 FM)",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "Araz Yaquboglu",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-haci-goyceli",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Azərbaycan radiosu, 18.06.2016 (təsvir)"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "asGIP8dhVHY",
+      "sourceUrl": "https://www.youtube.com/watch?v=asGIP8dhVHY",
+      "title": "35 il sonra Göyçə kəndlərində saz sədaları: tarixi yurd yerimizdən həsrət dolu GÖRÜNTÜLƏR",
+      "type": "radio-ve-tv",
+      "performerName": null,
+      "author": "AZTV 1",
+      "ashiqLinks": [],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "AzTV"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "HLPn_UTueWY",
+      "sourceUrl": "https://www.youtube.com/watch?v=HLPn_UTueWY",
+      "title": "AŞIQ ƏLƏSGƏRİN 175 İLLİYİ MÜNASİBƏTİLƏ GƏDƏBƏY AŞIQLARININ KONSERTİ | 1998-Cİ İL",
+      "type": "konsert",
+      "performerName": "Gədəbəy aşıqları",
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [
+        {
+          "id": "ashiq-elesger",
+          "role": "about"
+        }
+      ],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Ələsgərin 175 illiyi, 1998"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "7YJa43JgO2g",
+      "sourceUrl": "https://www.youtube.com/watch?v=7YJa43JgO2g",
+      "title": "Göyçə mahalı Zod kəndində toy (1975-ci il)",
+      "type": "tarixi-sesyazma",
+      "performerName": null,
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "Zod kəndi, 1975"
+    },
+    {
+      "kind": "video",
+      "source": "youtube",
+      "youtubeId": "9yRkBAcAWLA",
+      "sourceUrl": "https://www.youtube.com/watch?v=9yRkBAcAWLA",
+      "title": "Göyçə toyu 1987-ci il",
+      "type": "tarixi-sesyazma",
+      "performerName": null,
+      "author": "ULU GÖYÇƏ",
+      "ashiqLinks": [],
+      "havaSlug": null,
+      "havaName": null,
+      "rights": "public",
+      "license": "youtube-embed",
+      "licenseNote": "Yalnız YouTube pleyeri ilə göstərilir, fayl köçürülmür.",
+      "relevance": "goyce",
+      "editorFlag": "Yoxlanılır",
+      "note": "1987"
+    }
+  ]
+}
