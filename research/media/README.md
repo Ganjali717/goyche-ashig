@@ -17,11 +17,9 @@ rights, license, licenseNote, relevance (goyce|regional|general), editorFlag, no
 |---|---|---|
 | `youtube-goyce.json` | 11 | импортируется |
 | `youtube-goyce-2.json` | 13 | импортируется |
-| `pending/youtube-goyce-3.json` | 71 | импорт эту папку не читает |
+| `youtube-goyce-3.json` | 71 | импортируется |
 
-Хотя бы одно видео есть у 18 ашыгов и 5 хав, вместе с `pending/` — у 24 и 9.
-
-**Почему `pending/`.** `frontend/e2e-import/youtube.pw.ts` ищет все карточки на первой странице `/media`, а там 24 места. Когда тест научится нажимать «Daha çox göstər», файл переносится сюда: `git mv pending/youtube-goyce-3.json .`
+Хотя бы одно видео есть у 24 ашыгов и 9 хав.
 
 **Как отбирали** (`scripts/youtube_goyce_2.py`):
 
