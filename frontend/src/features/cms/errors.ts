@@ -122,6 +122,7 @@ const RULES: readonly Rule[] = [
   [/^too many sources/, 'cms.err.sources'],
   [/^from 1 to (\d+) items at once$/, 'cms.err.upTo', count],
   [/^a sample is never published$/, 'cms.err.sample'],
+  [/^satire is published one by one$/, 'cms.err.satire'],
   [/^too many relations/, 'cms.err.relations'],
   [/^slug: /, 'cms.err.slug'],
   [/^(invalid e-mail|contacts\.email: )/, 'cms.err.email'],

@@ -3,7 +3,7 @@ import { useI18n } from '../../i18n/context';
 import { StatusBadge } from './Badges';
 
 // Sources that come embedded in a detail response.
-export function SourcesInline({ items }: { items: Source[] }) {
+export function SourcesInline({ items, pages = {} }: { items: Source[]; pages?: Record<string, string> }) {
   const { t } = useI18n();
   if (items.length === 0) return <p className="muted">{t('profile.noData')}</p>;
   return (
@@ -11,7 +11,7 @@ export function SourcesInline({ items }: { items: Source[] }) {
       {items.map((s) => (
         <li key={s.id}>
           <b>{s.title}</b>
-          {s.citation && <span className="muted"> — {s.citation}</span>}
+          {(s.citation ?? pages[s.id]) && <span className="muted"> — {[s.citation, pages[s.id]].filter(Boolean).join(', ')}</span>}
           {s.url && (
             <>
               {' '}

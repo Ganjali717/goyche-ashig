@@ -205,5 +205,7 @@ type Dataset struct {
 	Instruments  []domain.Instrument
 	Images       []domain.Image
 	Relations    []domain.Relation
-	Featured     domain.Featured
+	// Tags are labels for the editors that an import gives to items.
+	Tags     map[domain.Ref][]string
+	Featured domain.Featured
 }

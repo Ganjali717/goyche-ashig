@@ -22,5 +22,6 @@ WORKDIR /app/backend
 COPY --from=build /out/api /usr/local/bin/api
 COPY research/wiki-goyce-ashiqs/data /app/research/wiki-goyce-ashiqs/data
 COPY research/goyce-elmi-irs/data /app/research/goyce-elmi-irs/data
+COPY research/goyce-seirler/data/poems.json /app/research/goyce-seirler/data/poems.json
 COPY scripts/api-run.sh /usr/local/bin/api-run.sh
 CMD ["sh", "/usr/local/bin/api-run.sh"]

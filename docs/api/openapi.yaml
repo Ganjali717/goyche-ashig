@@ -6026,6 +6026,11 @@ components:
       type: object
       description: What a record rests on. Both are empty when the record names a source that is not published yet.
       properties:
+        sourcePages:
+          type: object
+          description: Where in a source the record stands («s. 104–105»), by the id of the source.
+          additionalProperties:
+            type: string
         sources:
           type: array
           items:

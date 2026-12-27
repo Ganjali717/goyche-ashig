@@ -1647,6 +1647,22 @@ table.diff th[scope='row'] {
 .cms-go-out small {
   color: var(--muted);
 }
+.cms-ready-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-10);
+  align-items: center;
+  margin-bottom: var(--sp-14);
+}
+.cms-ready-tag select {
+  min-height: 44px;
+  padding: 0 var(--sp-14);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
 .cms-go-list {
   max-height: 44vh;
   overflow: auto;

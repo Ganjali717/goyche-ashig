@@ -347,10 +347,9 @@ func MediaSource(m domain.MediaAsset) (domain.Source, bool) {
 	}, true
 }
 
-// AdoptSources makes d use the source records the database already has: a
-// source an editor entered by hand is not entered again. stored are all the
-// sources of the database.
-func AdoptSources(d *store.Dataset, stored []domain.Source) {
+// SameSources returns, for the sources of xs that stored has under another
+// id, that id.
+func SameSources(xs, stored []domain.Source) map[string]string {
 	byID, byKey := map[string]bool{}, map[string]string{}
 	for _, s := range stored {
 		byID[s.ID] = true
@@ -359,13 +358,20 @@ func AdoptSources(d *store.Dataset, stored []domain.Source) {
 		}
 	}
 	to := map[string]string{}
-	d.Sources = slices.DeleteFunc(d.Sources, func(s domain.Source) bool {
+	for _, s := range xs {
 		if have := byKey[keyOf(s)]; have != "" && !byID[s.ID] {
 			to[s.ID] = have
-			return true
 		}
-		return false
-	})
+	}
+	return to
+}
+
+// AdoptSources makes d use the source records the database already has: a
+// source an editor entered by hand is not entered again. stored are all the
+// sources of the database.
+func AdoptSources(d *store.Dataset, stored []domain.Source) {
+	to := SameSources(d.Sources, stored)
+	d.Sources = slices.DeleteFunc(d.Sources, func(s domain.Source) bool { return to[s.ID] != "" })
 	if len(to) > 0 {
 		renameSources(d, func(id string) string { return cmp.Or(to[id], id) })
 	}

@@ -22,6 +22,7 @@ import (
 
 // LoadStats reports what Load wrote; only counts, safe to log.
 type LoadStats struct {
+	Tagged                               int // items that got labels
 	Items, Fields, Relations, Taxonomies int
 }
 
@@ -149,6 +150,13 @@ func loadTx(ctx context.Context, pool *pgxpool.Pool, d store.Dataset, featured, 
 				return fmt.Errorf("relation %s: %w", r.ID, err)
 			}
 			stats.Relations++
+		}
+		for ref, tags := range d.Tags {
+			n, err := q.AddImportTags(ctx, db.AddImportTagsParams{Kind: string(ref.Kind), ID: ref.ID, Tags: tags})
+			if err != nil {
+				return fmt.Errorf("labels of %s %s: %w", ref.Kind, ref.ID, err)
+			}
+			stats.Tagged += int(n)
 		}
 		if dry {
 			return errDry

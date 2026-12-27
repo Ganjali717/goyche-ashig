@@ -48,6 +48,11 @@ const usage = `usage:
   api research coordinates [--dry-run] [DIR...]
                       give the imported places that have no coordinates the ones of the packages, with
                       their source; the same rules as «research sources»
+  api content pack    write every record (no samples, no archive, nothing about people) to the output
+  api content add [--dry-run] [--poem-texts] [--as-drafts]
+                      read a pack and add the records this database does not have, with their sources, ties and
+                      labels, in one transaction; what is here stays as it is. --poem-texts also gives a text to
+                      poems that have none and that no editor has touched; --as-drafts publishes nothing
   api content ready [--dry-run]
                       print how many items of each kind may be published and what the others miss; it
                       never publishes, with or without the flag (DATABASE_URL)
@@ -152,6 +157,7 @@ func importCmd(ctx context.Context, cfg config.Config, logger *slog.Logger, dirs
 	}
 	// Always said, so a missing manifest is visible in the deploy log.
 	logger.Info("media manifests found", "dirs", len(mediaDirs), "files", len(manifests), "entries", items)
+	dirs = research.SiblingPackages(dirs)
 	d, rep, err := research.Read(time.Now(), dirs...)
 	if err != nil {
 		return fmt.Errorf("import: %w", err)
@@ -190,14 +196,14 @@ func importCmd(ctx context.Context, cfg config.Config, logger *slog.Logger, dirs
 	for _, k := range kept {
 		logger.Info("research item kept as the editors left it", "item", k.String())
 	}
-	args := []any{"packages", strings.Join(rep.Packages, ","), "items", stats.Items, "fields", stats.Fields, "relations", stats.Relations}
+	args := []any{"packages", strings.Join(rep.Packages, ","), "items", stats.Items, "fields", stats.Fields, "relations", stats.Relations, "poem_texts", rep.PoemTexts, "labelled", stats.Tagged}
 	for _, k := range slices.Sorted(maps.Keys(rep.Imported)) {
 		args = append(args, string(k), rep.Imported[k])
 	}
 	args = append(args, "kept_editor_changes", len(kept))
 	logger.Info("research imported (new items as drafts)", args...)
 	logger.Info("research left out",
-		"candidates", rep.SkippedCandidates, "duplicate_publications", rep.SkippedDuplicates,
+		"candidates", rep.SkippedCandidates, "poems", rep.SkippedPoems, "duplicate_publications", rep.SkippedDuplicates,
 		"same_as_duplicates", rep.SameAsDuplicates, "untitled_publications", rep.SkippedUntitled,
 		"unusable_images", rep.SkippedImages, "invalid_relations", rep.SkippedRelations,
 		"relations_to_candidates", rep.CandidateRelations, "relations_missing_ends", rep.MissingRelationEnds,

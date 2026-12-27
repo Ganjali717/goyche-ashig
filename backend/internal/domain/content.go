@@ -158,6 +158,10 @@ type PoemVariant struct {
 	Text     string `json:"text"`
 }
 
+// TagSatire is the label of satirical poems, some of them coarse: they are
+// published one by one, never with «Dərcə hazır olanlar» (EM 27.12).
+const TagSatire = "həcv"
+
 // Poem is a poem or an epic (dastan).
 type Poem struct {
 	Editorial

@@ -17,10 +17,11 @@ interface ReadyKind {
   ready: number;
   notReady: number;
   noSource: number;
+  held: number;
   missing: Record<string, number>;
 }
 interface ReadyList {
-  items: { id: string; title: string; workflow: Workflow; noSource: boolean; noAuthor: boolean }[];
+  items: { id: string; title: string; workflow: Workflow; noSource: boolean; noAuthor: boolean; tags: string[] }[];
   sources: number;
 }
 interface Result {
@@ -40,6 +41,7 @@ export function ReadyDialog({ kind: first, onClose }: { kind: string; onClose: (
   const qc = useQueryClient();
   const box = useRef<HTMLDialogElement>(null);
   const [kind, setKind] = useState(first);
+  const [tag, setTag] = useState('');
   const [off, setOff] = useState<ReadonlySet<string>>(new Set());
   const [step, setStep] = useState<'choose' | 'sending' | 'done'>('choose');
   const [sent, setSent] = useState(0);
@@ -51,11 +53,13 @@ export function ReadyDialog({ kind: first, onClose }: { kind: string; onClose: (
   }, []);
   const kinds = useQuery({ queryKey: ['cms', 'ready'], queryFn: () => cms<{ kinds: ReadyKind[] }>('GET', '/cms/ready'), enabled: kind === '' });
   const list = useQuery({ queryKey: ['cms', 'ready', kind], queryFn: () => cms<ReadyList>('GET', `/cms/ready/${kind}`), enabled: kind !== '' && step === 'choose' });
-  const items = list.data?.items ?? [];
+  const tags = [...new Set((list.data?.items ?? []).flatMap((x) => x.tags))].sort((a, b) => a.localeCompare(b, 'az'));
+  const items = (list.data?.items ?? []).filter((x) => !tag || x.tags.includes(tag));
   const chosen = items.filter((x) => !off.has(x.id));
   const open = (k: string) => {
     setKind(k);
     setOff(new Set());
+    setTag('');
     setError('');
     setStep('choose');
   };
@@ -107,7 +111,10 @@ export function ReadyDialog({ kind: first, onClose }: { kind: string; onClose: (
                     <tr key={k.kind}>
                       <td><b>{lbl(`cms.kinds.${k.kind}`, k.kind)}</b></td>
                       <td>{num(k.published)}</td>
-                      <td>{num(k.ready)}</td>
+                      <td>
+                        {num(k.ready)}
+                        {k.held > 0 && <small> {t('cms.ready.held').replace('{n}', num(k.held))}</small>}
+                      </td>
                       <td>
                         {num(k.notReady)}
                         {k.notReady > 0 && <small> {Object.entries(k.missing).map(([f, n]) => `${field(f)}: ${num(n)}`).join(' · ')}</small>}
@@ -131,11 +138,21 @@ export function ReadyDialog({ kind: first, onClose }: { kind: string; onClose: (
         <>
           {list.isPending && <p role="status">{t('page.loading')}</p>}
           {list.isSuccess && items.length === 0 && <p role="status">{t('cms.ready.none')}</p>}
+          {tags.length > 0 && (
+            <label className="cms-ready-tag">
+              {t('cms.filter.tag')}
+              <select value={tag} onChange={(e) => { setTag(e.target.value); }}>
+                <option value="">{t('cms.ready.anyTag')}</option>
+                {tags.map((x) => <option key={x} value={x}>{x}</option>)}
+              </select>
+            </label>
+          )}
           {items.length > 0 && (
             <>
               <p role="status">
                 <b>{t('cms.ready.count').replace('{n}', num(chosen.length))}</b>
-                {(list.data?.sources ?? 0) > 0 && ` ${t('cms.ready.sources').replace('{n}', num(list.data?.sources ?? 0))}`}
+                {/* Counted for the whole kind, not for a label. */}
+                {!tag && (list.data?.sources ?? 0) > 0 && ` ${t('cms.ready.sources').replace('{n}', num(list.data?.sources ?? 0))}`}
               </p>
               <ul className="cms-go-list" tabIndex={0} aria-label={name}>
                 {items.map((x) => (
@@ -154,7 +171,7 @@ export function ReadyDialog({ kind: first, onClose }: { kind: string; onClose: (
                       <span>{x.title}</span>
                     </label>
                     {x.workflow !== 'draft' && <span className={`cms-status ${x.workflow}`}>{t(`cms.wf.${x.workflow}`)}</span>}
-                    {(x.noAuthor || x.noSource) && <small>{[x.noAuthor && t('cms.side.noAuthor'), x.noSource && t('cms.side.noSource')].filter(Boolean).join(' · ')}</small>}
+                    {(x.noAuthor || x.noSource || x.tags.length > 0) && <small>{[...x.tags, x.noAuthor && t('cms.side.noAuthor'), x.noSource && t('cms.side.noSource')].filter(Boolean).join(' · ')}</small>}
                   </li>
                 ))}
               </ul>
