@@ -3523,7 +3523,7 @@
     "place": "Bakı",
     "year": 2004,
     "url": "https://archive.org/details/AsiqElesgerEserleri",
-    "pages": "209",
+    "pages": "78–79",
     "linesFound": 1.0
    },
    "citedByWikisource": "Aşıq sənəti / Aşıq poeziyası: Qoşma",
@@ -10678,7 +10678,7 @@
     "place": "Bakı",
     "year": 2004,
     "url": "https://archive.org/details/AsiqElesgerEserleri",
-    "pages": "265–266",
+    "pages": "44–45",
     "linesFound": 0.92
    },
    "citedByWikisource": "Aşıq sənəti / Aşıq poeziyası: Qoşma",
@@ -12776,6 +12776,46 @@
    "flags": []
   },
   {
+   "id": "poem-miskin-abdal-ya-eli-bey-bismillah-ezberimdi-hey-xudadan-ya-eli",
+   "slug": "miskin-abdal-ya-eli-bey-bismillah-ezberimdi-hey-xudadan-ya-eli",
+   "exists": false,
+   "title": "Ya Əli (Bey bismillah əzbərimdi, hey xudadan, ya Əli)",
+   "ashiqId": "ashiq-miskin-abdal",
+   "genre": "divani",
+   "form": "divani",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Bey bismillah əzbərimdi, hey xudadan, ya Əli\nƏn ibtida gəldi səda ərş-əladan, ya Əli.\nBabi sər-sər, lohu qələm oldu dünya olmamış,\nBir Cəbrayıl qalxdı göyə tək dəryadan, ya Əli.\n\nSəlli-aləm, mahi-aşkar, zülsətdən var pərdəsi,\nSey-Sirrdən səda gəldi, Cəbrayıl çəkdi bəhsi,\nHəqiqəti düz bilmədi, tərsə döndü kəlməsi,\nAlışıb yandı şahpəri, oldun fərman, ya Əli.\n\nYandı sahpər, endi suya, nəhər gəldi yadma,\nXaki-kəlam verdi salam, yetişdi muradma,\nHaqq-taala özü dedi irəhmət ustadma,\nHər tərəfdən səda gəldi “Əhsən! Əhsən!”, ya Əli.\n\nHər kəlmədə tərif edir, Quranda ayət səni,\nCəmi aləm övliyadır, yazır əsli zat səni,\nHəbib özü tərif edir külli vilayət səni,\nZahirdə təvəllüdsən, Sirri-Sübhan, ya Əli.\n\nGöyçəlidi Miskin Abdal, yoxdu heç bir günahım,\nHər kəlmədə, hər ayədə sən ol mənim pənahım,\nPuli-sirat, haqq divandı, ol xudadan köməyim,\nVəli sənsən, vəkil sənsən, şiri yəzdan, ya Əli.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-miskin-abdal-ismayilov-2001",
+    "title": "Miskin Abdal",
+    "author": "Hüseyn İsmayılov",
+    "publisher": "Səda",
+    "place": "Bakı",
+    "year": 2001,
+    "url": "https://archive.org/details/huseyn-ismayilov-miskin-abdal-2001",
+    "pages": "47",
+    "linesFound": 0.55
+   },
+   "citedByWikisource": "Azərbaycan aşıq şeirindən seçmələr, İki cilddə, I cild. Bakı, \"Şərq-Qərb\", 2005. ISBN 9952-418-41-5",
+   "wikisource": {
+    "title": "Ya Əli (divani, Miskin Abdal)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=86543",
+    "revid": 86543,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "İctimai varidat: müəllif 1535-ci ildə vəfat edib (115-IQ saylı Qanun, m. 25.1, 26.3, 27)",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
    "id": "poem-musa-yatmisdim-gusuma-geldi-bir-seda",
    "slug": "musa-yatmisdim-gusuma-geldi-bir-seda",
    "exists": false,
@@ -12878,7 +12918,7 @@
     "place": "Bakı",
     "year": 2001,
     "url": "https://archive.org/details/huseyn-ismayilov-miskin-abdal-2001",
-    "pages": "260",
+    "pages": "45",
     "linesFound": 0.5
    },
    "citedByWikisource": "Azərbaycan aşıq şeirindən seçmələr, İki cilddə, I cild. Bakı, \"Şərq-Qərb\", 2005. ISBN 9952-418-41-5",
@@ -12970,46 +13010,6 @@
    },
    "rights": "open",
    "rightsBasis": "İctimai varidat: müəllif 1926-ci ildə vəfat edib (115-IQ saylı Qanun, m. 25.1, 26.3, 27)",
-   "workflow": "draft",
-   "sourceStatus": "checking",
-   "isSample": false,
-   "flags": []
-  },
-  {
-   "id": "poem-miskin-abdal-ya-eli-bey-bismillah-ezberimdi-hey-xudadan-ya-eli",
-   "slug": "miskin-abdal-ya-eli-bey-bismillah-ezberimdi-hey-xudadan-ya-eli",
-   "exists": false,
-   "title": "Ya Əli (Bey bismillah əzbərimdi, hey xudadan, ya Əli)",
-   "ashiqId": "ashiq-miskin-abdal",
-   "genre": "divani",
-   "form": "divani",
-   "text": {
-    "original": null,
-    "transcription": null,
-    "normalized": null,
-    "published": "Bey bismillah əzbərimdi, hey xudadan, ya Əli\nƏn ibtida gəldi səda ərş-əladan, ya Əli.\nBabi sər-sər, lohu qələm oldu dünya olmamış,\nBir Cəbrayıl qalxdı göyə tək dəryadan, ya Əli.\n\nSəlli-aləm, mahi-aşkar, zülsətdən var pərdəsi,\nSey-Sirrdən səda gəldi, Cəbrayıl çəkdi bəhsi,\nHəqiqəti düz bilmədi, tərsə döndü kəlməsi,\nAlışıb yandı şahpəri, oldun fərman, ya Əli.\n\nYandı sahpər, endi suya, nəhər gəldi yadma,\nXaki-kəlam verdi salam, yetişdi muradma,\nHaqq-taala özü dedi irəhmət ustadma,\nHər tərəfdən səda gəldi “Əhsən! Əhsən!”, ya Əli.\n\nHər kəlmədə tərif edir, Quranda ayət səni,\nCəmi aləm övliyadır, yazır əsli zat səni,\nHəbib özü tərif edir külli vilayət səni,\nZahirdə təvəllüdsən, Sirri-Sübhan, ya Əli.\n\nGöyçəlidi Miskin Abdal, yoxdu heç bir günahım,\nHər kəlmədə, hər ayədə sən ol mənim pənahım,\nPuli-sirat, haqq divandı, ol xudadan köməyim,\nVəli sənsən, vəkil sənsən, şiri yəzdan, ya Əli.",
-    "variants": []
-   },
-   "book": {
-    "sourceId": "src-miskin-abdal-ismayilov-2001",
-    "title": "Miskin Abdal",
-    "author": "Hüseyn İsmayılov",
-    "publisher": "Səda",
-    "place": "Bakı",
-    "year": 2001,
-    "url": "https://archive.org/details/huseyn-ismayilov-miskin-abdal-2001",
-    "pages": "230",
-    "linesFound": 0.5
-   },
-   "citedByWikisource": "Azərbaycan aşıq şeirindən seçmələr, İki cilddə, I cild. Bakı, \"Şərq-Qərb\", 2005. ISBN 9952-418-41-5",
-   "wikisource": {
-    "title": "Ya Əli (divani, Miskin Abdal)",
-    "url": "https://az.wikisource.org/w/index.php?oldid=86543",
-    "revid": 86543,
-    "accessed": "2026-12-27"
-   },
-   "rights": "open",
-   "rightsBasis": "İctimai varidat: müəllif 1535-ci ildə vəfat edib (115-IQ saylı Qanun, m. 25.1, 26.3, 27)",
    "workflow": "draft",
    "sourceStatus": "checking",
    "isSample": false,
@@ -21557,6 +21557,2752 @@
    "isSample": false,
    "flags": [
     "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-agrin-alim",
+   "slug": "esed-agrin-alim",
+   "exists": false,
+   "title": "Ağrın alım",
+   "ashiqId": "ashiq-esed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ay qaraqaş, ay yaşılbaş,\nQarşıda süz, ağrın alım;\nCilvələnib eşqə bələn,\nTelini düz, ağrın alım;\nDildə kəlam, əldə qələm\nDərdimi yaz, ağrın alım;\nFirqətindən, həsrətindən\nOldum nasaz, ağrın alım;\nAl hava, gətir dəva,\nEyləmə naz, ağrın alım.\n\nBoyu bəstə, oldum xəstə,\nMən yazığa sən rəhm elə.\nÜz qəmər, müşkü ənbər\nXub yaraşır siyah telə;\nAltından al, bir qumaş şal\nDolayıbsan nazik belə;\nAlma yanaq, qaymaq dodaq,\nGöz önündən getmə hələ;\nGətirim saz, ol xoşavaz,\nAy Sərvinaz, ağrın alım.\n\nBir şəhla göz, bir belə qız\nGörməmişəm bu dünyada.\nEtmir hesab, bu nainsaf\nAşiqini salmır yada.\nSalma çölə, insaf elə,\nMən xəstəyə versin bada.\nƏldə gülü, şirin dili\nMən görmüşəm Minayada.\nKeç başa, qıl tamaşa,\nMən çalım saz, ağrın alım.\n\nAy mələk, qurma kələk,\nGözlərini süz, bəri bax!\nGəl mərdana, bu gərdana\nSaçlarını düz, bəri bax!\nBu gün yazım, şeir düzüm,\nOlaq üzbəüz bəri bax!\nBu səhər, qoynun bahar,\nAçılıbdır yaz, bəri bax!\nDaranıb, xub yaranıb\nBelə şahbaz, ağrın alım.\n\nAy gülüm, şən bülbülüm,\nCəh-cəh vurub etmə haşa;\nAlma yanaq, büllur buxaq,\nBal bələnib dilə, dişə.\nSayıl olub, mayıl olub\nHər kəs görsə mayıl qaşa.\nBu bazardan, bədnəzərdən\nİllər boyu uzaq yaşa.\nƏsəd deyir, vəsfin yazır\nBir belə qız, ağrın alım.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "147–148",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Ağrın alım (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85796",
+    "revid": 85796,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-durust-olmamis",
+   "slug": "esed-durust-olmamis",
+   "exists": false,
+   "title": "Dürüst olmamış",
+   "ashiqId": "ashiq-esed",
+   "genre": "tecnis",
+   "form": "təcnis",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Kamil ovçu durub ov bərəsində,\nAtmaz xədəngini dürüst olmamış.\nSərraf olan seçər ləli, gövhəri,\nArayıb dəstində dürr üst olmamış.\n\nƏgər qəvvas isən, axtar adamı,\nGöydən yerə neysan yağar, a damı.\nDürüst adam gəzər dürüst adamı.\nNadürüst axtarar dürüst olmamış.\n\nƏsəd bəhri-mühit çaylar toxuna,\nQayıq üzə, ləpə gələ toxuna.\nCürbə istər gölə, şirə toxuna,\nElmi cəm eyləyib dürüst olmamış.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "143–144",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Dürüst olmamış",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80288",
+    "revid": 80288,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-eylemez",
+   "slug": "esed-eylemez",
+   "exists": false,
+   "title": "Eyləməz",
+   "ashiqId": "ashiq-esed",
+   "genre": "divani",
+   "form": "divani",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ağlı olan namərd ilə\nƏhdi-ilqar eyləməz;\nNəfəsinə tabe olub,\nSeyri-güzar eyləməz;\nMərifətlə səfa sürsə,\nBeş gün ömrü xoş olar;\nRuzi haqdan bərqərardı,\nBaxtın şikar eyləməz.\n\nBəxt əyilib, xəyal dönsə,\nBaxtın, olmaz ilhamın;\nRuhun ölər, gözün görməz,\nArtar dərdü ələmin;\nŞükür zikrin qəbul etməz\nXaliqi-rəbbül-aləmin;\nEtiqadın düz olmasa,\nSirrin aşkar eyləməz.\n\nAşıq Əsəd, xəyal ilə\nGəşt elə, dünyanı gəz;\nMüxənnətə sirrin vermə,\nƏsli düz olanı gəz;\nZər qədrini zərgər bilər,\nMətahın alanı gəz;\nHər nadana sözün satma,\nQalsa, zərər eyləməz.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "144–145",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Eyləməz (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80291",
+    "revid": 80291,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-gelince",
+   "slug": "esed-gelince",
+   "exists": false,
+   "title": "Gəlincə",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Dostum, mənə vədə verdin, gəlmədin,\nÇox çəkərəm ahü zarı gəlincə.\nXəstə kimi sızıldaram sübhədək,\nYata bilməm gecə yarı gəlincə.\n\nGözəl gərək sirr saxlaya dərində,\nAğlı, huşu, etibarı sərində.\nMəcnun kimi durram vədə yerində,\nGözləyərəm düz ilqarı gəlincə.\n\nBir namə vermişəm sübhün badına,\nYoxsa mən düşmərəm onun yadına?\nYanar cismim, atəşinə, oduna,\nÇəkər könlüm intizarı gəlincə.\n\nRuhum bağlı qalıb siyah telində,\nZənbur bal bağlayıb şirin dilində.\nƏsəd deyir, gözüm qalıb yolunda,\nÇıxır canım bizə sarı gələncə.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "140",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Gəlincə",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80275",
+    "revid": 80275,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-kimden-oyrendin",
+   "slug": "esed-kimden-oyrendin",
+   "exists": false,
+   "title": "Kimdən öyrəndin",
+   "ashiqId": "ashiq-esed",
+   "genre": "gerayli",
+   "form": "gəraylı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Oğrun-oğrun daldalardan\nBaxmağı kimdən öyrəndin?\nQafildən könlüm evini\nYıxmağı kimdən öyrəndin?\n\nGül xəcildi yanağına,\nBal bələnib dodağına.\nQızıl üzük barmağına\nTaxmağı kimdən öyrəndin?\n\nMail oldum qələm qaşa,\nSədəf kimi incə dişə.\nƏsədin canın atəşə\nYaxmağı kimdən öyrəndin?",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "142",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Kimdən öyrəndin (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80286",
+    "revid": 80286,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-ne-qara-seni",
+   "slug": "esed-ne-qara-seni",
+   "exists": false,
+   "title": "Nə qara səni",
+   "ashiqId": "ashiq-esed",
+   "genre": "tecnis",
+   "form": "təcnis",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Dedim, könül, durma dağ zirvəsində,\nBir gün düçar edər nə qara səni.\nDilin çatmaz nə bir elə, obaya,\nBürüyər nə ağ gün, nə qara səni.\n\nYetişməz dostların heç vaxt haraya,\nDeyən olmaz, görüm getdi haraya?\nGözün dikmə hər həftəyə, hər aya,\nNə Əli axtarar, nə Qara səni.\n\nTəbib gərək, sinəsini o yara,\nAçıb ürəyini, eylər o yara.\nUzaqdadı, əli çatmaz o yara,\nƏsəd heyran etdi nə qara səni?",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "144",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Nə qara səni",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80289",
+    "revid": 80289,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-olmasa",
+   "slug": "esed-olmasa",
+   "exists": false,
+   "title": "Olmasa",
+   "ashiqId": "ashiq-esed",
+   "genre": "divani",
+   "form": "divani",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ağlı olan çox danışmaz,\nDərdi hazar olmasa;\nHeç kimsənə xəstə yatmaz,\nCanda azar olmasa.\nAxtarıram, yoxdur təbib\nDərdə dərman eyləyə:\nÇox çalışmaq əfsanədi,\nHaqdan nəzər olmasa.\n\nDərdi olan tüccar kimi\nYuklə hər yana gedər;\nSöylər dərdin dərd bilməzə.\nÖzü əfsanə gedər;\nAxırında Məcnun olub,\nBər-biyabana gedər;\nQan ağlamaz, sızıldamaz,\nCanda azar olmasa.\n\nDərdi olan yad olmasın\nOl mövlanın dərdindən;\nDaima əlin çəkməsin\nMərd igidlər sirrindən.\nQəlb əyilsə, bulmaz şəfa,\nDuman getməz sərindən;\nŞahi-Mərdan-Şiri-Yəzdan\nDilində car olmasa.\n\nVaqifin ol gözəllərə\nTərif büsatı deyim;\nƏləsgər, Xəstə Qasımda\nVar etiqadı deyim;\nŞirin deyib qaya çapdı\nYazıq Fərhadı deyim;\nKərəm oda yanmaz idi,\nÇeşmi-xumar olmasa.\n\nAşıq Əsəd xırd eləsin\nDaim öz mətahını.\nHəqiqətin, mərifətin\nGözlə bəndərgahını.\nDoğru, düzgün, qeyrət ilə\nSaxla dost irahını;\nDost dostundan kənar olmaz\nMərdiməzar olmasa.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "145–146",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Olmasa (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80292",
+    "revid": 80292,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-on-il-qulluq-etdim-men-elesgere",
+   "slug": "esed-on-il-qulluq-etdim-men-elesgere",
+   "exists": false,
+   "title": "On il qulluq etdim mən Ələsgərə",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "On il qulluq etdim mən Ələsgərə,\nSidqimi bağladım etiqadına.\nHər nə desə, qəbul etdim sözünü,\nMəni də yetirdi haqq baratına.\n\nOn il qulluğunda dayandım, dözdüm,\nDilindən nə çıxdı, sinəmə yazdım.\nQırx beş il dünyanı dolandım, gəzdim,\nBələd oldum yerin yeddi qatına.\n\nYaxşını götürdüm, yamandan qaçdım,\nOxudum, sinəmin dəftərin açdım.\nİyirmi beş yaşında qaynadım, coşdum,\nOtuz yaşda mindim eşqin atına.\n\nEşqin səməndini hər yana çapdım,\nMərd ilə namərdi axtarıb tapdım.\nHeç könül yıxmadım, çox könül yapdım,\nGöz qoydum dünyanın hər büsatına.\n\nƏsəd deyir, ustada son qoyanın,\nPünhanda laf edib, özün öyənin,\nUstad sözün öz adına deyənin\nLənət gəlsin onun əsli-zatına!",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "139",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "On il qulluq etdim mən Ələsgərə",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80274",
+    "revid": 80274,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-sen-meni",
+   "slug": "esed-sen-meni",
+   "exists": false,
+   "title": "Sən məni",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Sənə neyləmişdim mən bəxti qara,\nNiyə saldın bu azara sən məni!?\nHər nə desən, əmirindən qaçmıram,\nQul adına çək bazara sən məni.\n\nYusif də qul oldu o Züleyxaya,\nKərəm Əsli deyə girdi kilsaya.\nOnlar kimi məni saldın sevdaya,\nTüccar etdin ahü zara sən məni.\n\nBağban oldum, bağda barı gözlədim,\nVaxt addatdı, gecə yarı gözlədim,\nDoğru sözü, etibarı gözlədim,\nBənd eylədin düz ilqara sən məni.\n\nGözüm qaldı gözlərinin məstində,\nCəllad qaşın durub canım qəsdində.\nXəstənin dərmanı sinən üstündə,\nHəsrət qoydun bir cüt nara sən məni.\n\nNiyə qoydun yana-yana Əsədi?\nYetirmədin bir dərmana Əsədi.\nEyləyibsən bir pərvana Əsədi,\nYandırırsan, ay Sitara, sən məni.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "140–141",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Sən məni (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80276",
+    "revid": 80276,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-xirdaca-qiz",
+   "slug": "esed-xirdaca-qiz",
+   "exists": false,
+   "title": "Xırdaca qız",
+   "ashiqId": "ashiq-esed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Naz ilə gəldin otağa\nLeylinişan Xırdaca qız!\nTovuz kimi cilvələnib,\nArtırır şan Xırdaca qız.\nBiri huri, biri pəri,\nBiri də sən, Xırdaca qız!\nGözləri cəllada dönüb,\nQəmzəsi qan Xırdaca qız.\n\nMəclisə o əmr eləyib,\nAşiqini saz eləsin;\nDavud kimi nəfəs çəkib,\nBir də xoş avaz eləsin:\nBülbül kimi cəh-cəh vurub,\nZimistanı yaz eləsin;\nİşvə, qəmzə canım alır,\nDaha bizə az eləsin;\nMən ki sənin aşiqinəm,\nEylə güman, Xırdaca qız!\n\nGəzmişəm hər ölkəni,\nBelə canan görməmişəm;\nBoylananda durna sayaq,\nQaşı kaman görməmişəm;\nEl-obada, ay hazarat,\nAllah, aman görməmişəm;\nMənim kimi eşq əlindən\nOda yanan görməmişəm;\nYaraların məlhəmisən,\nÖldür, aman, Xırdaca qız!\n\nCahıl, ahıl, qarasaqqal\nGörüb, sənə mail olub.\nDidarından ayrı düşən\nAğlı gedib, zayıl olub.\nSən Leylisən, mən bir Məcnun,\nÇölə düşüb, zayıl olub;\nHər nə fərmayiş buyursan,\nHamı ona qail olub;\nƏmrinə baş əyiblər,\nBuyur fərman, Xırdaca qız!\n\nGəzmişəm mən, görməmişəm\nSənintək qaşı qəməri;\nBelin nazik, gərdən nazik,\nBağlayıb qızıl kəməri;\nTər-təzə ağ qoftanın\nÜstündən geyib məxməri.\nƏsəd sənə qurban deyib\nBu əziz can ilə səri.\nBir gün ola, güzar düşə,\nOla mehman, Xırdaca qız.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "148–150",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Xırdaca qız (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80296",
+    "revid": 80296,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-yadima-dusdu",
+   "slug": "esed-yadima-dusdu",
+   "exists": false,
+   "title": "Yadıma düşdü",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Şanlı məktubunu oxuyanda mən,\nÇalmalı dağları yadıma düşdü.\nTəndir torpağının alma çiçəyi,\nLilpar bulaqları yadıma düşdü.\n\nDalı Gödək güney, qabağı Çatar,\nFermanın dövləti dağları tutar.\nÖmürlər uzadar, mətləbə yetər,\nBu gözəl çağları yadıma düşdü.\n\nBaşı Çalmalıdı, ayağı düzlər,\nToyda oynayırmı gəlinlər, qızlar?\nOxuyub çalırdım sədəfli sazlar,\nGözəl yığnaqları yadıma düşdü.\n\n“Göyçənin qonağa çoxdu hörməti”,\nTəzə cavanların var məhəbbəti.\nQayğanaq, qəysəfə, əmliyin əti,\nEyvan-otaqları yadıma düşdü.\n\nƏsəd bu fanidən köşüb üqbaya,\nDəli könül yenə qalxıb havaya.\nQoçdaşın düzləri, Buxarlı qaya,\nTərlan ovlaqları yadıma düşdü.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "141–142",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Yadıma düşdü (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80277",
+    "revid": 80277,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-esed-yol-ustunde-duran-gozel",
+   "slug": "esed-yol-ustunde-duran-gozel",
+   "exists": false,
+   "title": "Yol üstündə duran gözəl",
+   "ashiqId": "ashiq-esed",
+   "genre": "gerayli",
+   "form": "gəraylı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Yol üstündə duran gözəl,\nSöylə görüm, haralısan?\nYaranıbsan bir qətrədən,\nHansı yerin maralısan?\n\nYaradıb Cabbarü Cəlil,\nBədnəzəri olsun zəlil!\nNə baxırsan məlul-məlul,\nYoxsa yardan yaralısan?\n\nƏsəd deyir, intizaram,\nAçılmış güllərin dərəm.\nHər gün sənlə seyrə varam,\nHeyif, bizdən aralısan.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "143",
+    "linesFound": 1.0
+   },
+   "citedByWikisource": "Sazlı-sözlü Göyçə (II kitab). Bakı, “Elm və təhsil”, 2018.",
+   "wikisource": {
+    "title": "Yol üstündə duran gözəl",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80287",
+    "revid": 80287,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-islam-yarpizli-baglidi",
+   "slug": "islam-yarpizli-baglidi",
+   "exists": false,
+   "title": "Bağlıdı",
+   "ashiqId": "ashiq-islam-yarpizli",
+   "genre": "divani",
+   "form": "divani",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Səng içində cüt şirin quş,\nOnlar döş-döşə bağlıdı.\nBir şəhərə iki dərya bağlanıb,\nQuşnan baş-başa bağlıdı.\nQırx nədi bu dünyada,\nAltısı qələm çalır;\nBeş nə deməkdi,\nBeş də beşə bağlıdı.\n\nHansı dəryada səng var,\nSəngin içində nə?\nNə yeyər, nə deyər,\nNə rəngin içində nə?\nNə ayağında, ay arif,\nNə təngin içində nə?\nHansı dəryada çarx hərlənir,\nHarda daş-daşa bağlıdı?\n\nAy arifəm — deyənlər,\nİslamın azarı nədəndi;\nBir məqama səbər eylədi,\nDüşdü güzarı nədəndi.\nQapısız, aynasız xanə gördüm,\nOnun açarı nədəndi;\nSirdaş oldum bir işə,\nİş də işə bağlıdı.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "247",
+    "linesFound": 0.96
+   },
+   "citedByWikisource": "\"Ozan dünyası\" jurnalı, №1(4), 2011.",
+   "wikisource": {
+    "title": "Bağlıdı (Aşıq İslam)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=63315",
+    "revid": 63315,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-islam-yarpizli-yox",
+   "slug": "islam-yarpizli-yox",
+   "exists": false,
+   "title": "Yox",
+   "ashiqId": "ashiq-islam-yarpizli",
+   "genre": "divani",
+   "form": "divani",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Bir ağacda beş budaq var,\nİksinin meyvəsi yox.\nÜç budaqda altı nar var,\nO narın dənəsi yox.\nÜç budaqda yetmiş iki,\nHaçasın aydın gördüm.\nDoxsan altı bülbüldü,\nHeç birinin nəfəsi yox.\n\nHər bülbüldə bir almaz var,\nƏl vurma dəsdin kəsər,\nHər budaqda bir yarpaq var,\nGecə-gündüz hey əsər;\nOtuz cansız zərif gördüm,\nBudaqları hey bəzər.\nHər budaqda şah əyləşib,\nO şahın libası yox.\n\nO şahları görmək üçün,\nİki yüz on altı yolu var.\nHər yolun da bir haramı,\nHaramın qannan xalı var;\nVəsf eyliyir Cavan İslam,\nBudaqların qeyl-qalı var.\nPəhlivannar alt olubdu,\nHeç birinin səsi yox.",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-sazli-sozlu-goyce-2-2018",
+    "title": "Sazlı-sözlü Göyçə (II kitab)",
+    "author": null,
+    "publisher": "Elm və təhsil",
+    "place": "Bakı",
+    "year": 2018,
+    "url": "https://archive.org/details/SazliSozluGoyce2018",
+    "pages": "246",
+    "linesFound": 0.92
+   },
+   "citedByWikisource": "\"Ozan dünyası\" jurnalı, №1(4), 2011.",
+   "wikisource": {
+    "title": "Yox (Aşıq İslam)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=91120",
+    "revid": 91120,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": []
+  },
+  {
+   "id": "poem-coban-mehemmed-yahyoglu",
+   "slug": "coban-mehemmed-yahyoglu",
+   "exists": false,
+   "title": "Yahyoğlu",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Eşitmişəm, hədyan yazıb\nBizim mahala Yahyoğlu.\nAltmışında zurna tapıb,\nİstəyir çala Yahyoğlu.\nGözünü tikib harama,\nBaxmır halala Yahyaoğlu.\nQızların odun şəlsin\nGötürür dala Yahyaoğlu!\n\nŞair Nağı, bəyənmədin\nBizim bu kürsü-təndiri;\nOdun şələsi çəkməkdən\nÇiynini kəsib kəndiri.\nDədən Yahya çox yeyibdi,\nMurdarlamaynan pendiri;\n......................\nAltını qala, Yahyaoğlu!\n\nSəhər vaxtı xörəyindi\nPencər-kəngər, kortur, çaşır,\nQıjı, çiriş, cincilim,\nSündürük həddindən aşır.\nİçirsən darı hörrəsi,\nSaqqalın, bığın bulaşır;\nGörən deyir: «Ağzını sil,\nBatıbdı yala, Yahyaoğlu!».\n\nMən deyirəm bu sözləri\nÇünki sən düşəsən başa:\nYeyirsən darı cadını,\nQursağında dönür daşa.\n.....................\n.....................\n.....................\n..........., Yahyoğlu!\n\n...................\nBu oldu bədələ-bədəl.\nGöyçəliylə bəhsə girdin,\nÇox çəkərsən çəngü cədəl.\nGizlənmə tülkü kimi,\nÇənbərək meydanına gəl!\nŞairliyin isbat olsun,\nDüşsün mahala, Yahyoğlu.\n\nSözümdə rəkik tutma,\nHəm çobanam, həm naşıyam;\nMüxənnətə xvan olmaram,\nMərd yolunun peşkaşıyam.\nÖz adım Məhəmməddi,\nƏləsgərin qardaşıyam,\nNə sözün var, əsirgəmə,\nGöndər dal-dala, Yahyoğlu!",
+    "variants": []
+   },
+   "book": {
+    "sourceId": "src-elesger-eserleri-2004",
+    "title": "Əsərləri",
+    "author": "Aşıq Ələsgər",
+    "publisher": "Şərq-Qərb",
+    "place": "Bakı",
+    "year": 2004,
+    "url": "https://archive.org/details/AsiqElesgerEserleri",
+    "pages": "291–292",
+    "linesFound": 0.64
+   },
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 63-65",
+   "wikisource": {
+    "title": "Yahyoğlu",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79226",
+    "revid": 79226,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "həcv"
+   ]
+  },
+  {
+   "id": "poem-esed-o-gozeldi-bu-gozel",
+   "slug": "esed-o-gozeldi-bu-gozel",
+   "exists": false,
+   "title": "O gözəldi, bu gözəl",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Nagah yerdən üç gözələ tuş oldum，\nBiləmmədim， o gözəldi， bu gözəl.\nCamalları bənzər bayram ayına，\nSeçən yoxdu， o gözəldi， bu gözəl.\n\nBirisi sultandı， əyləşib taxtda，\nBiri kəşt eyləyir kefdə，damaqda.\nBirinin gözləri canlar almaqda，\nSeçəmmədim， o gözəldi， bu gözəl.\n\nƏsəd girməz hər məclisə， hər toya，\nZəhməti， zilləti getməsin zaya.\nSərraflar yığışıb qiymətin qoya，\nQoy desinlər， o gözəldi， bu gözəl.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "\"Qərbi Azərbaycan aşıqları\" (poeziya antologiyası). Azərbaycan Aşıqlar Birliyi. Bakı, \"Zərdabi nəşr\" MMC, 2023. səh.379; ISBN 978-9952-571-42-4",
+   "wikisource": {
+    "title": "O gözəldi, bu gözəl",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85783",
+    "revid": 85783,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-beter",
+   "slug": "coban-mehemmed-beter",
+   "exists": false,
+   "title": "Betər",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Bir gözəl gördüm bu gün,\nYusifi-Kənandan betər;\nGül yanaq, ayna qabaq,\nHuriyü qılmandan betər;\nGöz görüb gül camalın,\nBağrım olub qandan betər;\nDərdlərə dərman edər\nHəkimi-loğmandan betər;\nYandırır eşqi məni\nAtəşi-suzandan betər.\n\nAy gözəl, mürvət elə.\nEşq oduna yandı Kərəm;\nSəhrada Məcnun kimi,\nLeyli deyib, ah çəkərəm;\nŞirinin Fərhadı tək\nSahibi-səngi-güsərəm;\nŞeyx Sənan şövqdən\nSöylədi: billah, kafərəm;\nHəsrətindən olmuşam\nMən Şeyx Sənandan betər.\n\nHüsnün ərşin zinəti,\nQaşın hilala vermərəm;\nSüleyman həşəmətin\nŞənü cəlala vermərəm;\nLəblərin şəhdi-şəkər.\nLəzzətdə bala vermərəm;\nTelinin bir muyunu\nKülli mahala vermərəm;\nAy qabağın şöləsi\nMehri-dirəxşandan betər.\n\nGörmədim mən bir belə\nGözəllər şahı, müxtəsər;\nBir görüb, ayrı düşən\nÇox çəkər ahı, müxtəsər;\nCamalı xəcil eylər,\nŞəms ilə mahı, müxtəsər;\nBilmirəm, mən xəstənin\nNədir günahı, müxtəsər;\nBaşımdan aşan dərdim\nEyləyir tüğyandan betər.\n\nMəhəmməd, bir fəhm elə,\nGözəllər sərdarıdı bu;\nHüsndə Züleyxa tək,\nFiriştə kirdarıdı bu;\nYer üzündə varmı tayı,\nGörən, kimin yarıdı bu?\nDahanı gül qönçəsi,\nDişləri mirvarıdı bu;\nLəblərin ləzzəti var\nKövsəri-Rizvandan betər.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 55-56",
+   "wikisource": {
+    "title": "Betər (Şair Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79231",
+    "revid": 79231,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-bire",
+   "slug": "coban-mehemmed-bire",
+   "exists": false,
+   "title": "Birə",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Qanlıda qonaq qalanda,\nCanıma sataşdı birə;\nBədənimi elə yandırdı,\nDeyəsən ataşdı birə;\nGünümü ah-vay elədi,\nGözümü qan-yaşdı birə;\nƏl atdım, birni tutam,\nBacarmadım, qaşdı birə.\n\nAxşamdan dəstə-dəstə\nGəlib, yatağa doldular;\nDaraşdılar göynəyimə,\nBaşdan-ayağa doldular;\nKimi şalvara, sertoya,\nKimi papağa doldular;\nSayın, hesabın bilmədim,\nGördüm, həddən aşdı birə.\n\nBu yan-o yana dönməkdən\nDaha məndə can qalmadı;\nƏynimdə tuman-köynək,\nÜstümdə yorğan qalmadı;\nSordular göy zəli tək,\nBədənimdə qan qalmadı;\nHəmi sağdan, həmi soldan\nZənbur kimi sancdı birə.\n\nDurdum, çırağı yandırdım,\nHərə bir yana qaçdılar;\nAxtardım, tapammadım,\nDalda, pünhana qaçdılar;\nKimi yastığa, döşəyə,\nKimi yorğana qaçdılar;\nBurnu biz, qarnı xaşal,\nO neyvət, pis başdı birə.\n\nQoymadılar bir söykənəm,\nDurdum ayağa qaçmağa;\nDörd tərəf qonşulara,\nSola, ya sağa qaçmağa;\nTüstülüdən pünhan keçib,\nQızılbulağa qaçmağa;\nTökülüb yolu kəsdilər,\nGör, nə tufan açdı birə.\n\nGördüm ki, bacarmıram,\nAçıldım, aşkara dedim;\nHay saldım Qanlıya gecə,\nİstəyən dostlara dedim;\n«Qoymayın, birələr məni\nÇəkəcəkdi dara» dedim;\nGələndə harayçılar,\nYolda qabaqlaşdı birə.\n\nYazıq Məhəmməd deyər,\nBirə məndə qoymadı can;\nSübhədək cəng elədim,\nƏllərindən çəkdim aman;\nEşitdi, gəldi haraya\nQızılbulaqlı Qəhrəman;\nYetişəndə, acıqlandı,\nDedi: nə savaşdı, birə?!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 57-59",
+   "wikisource": {
+    "title": "Birə",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79224",
+    "revid": 79224,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-felek",
+   "slug": "coban-mehemmed-felek",
+   "exists": false,
+   "title": "Fələk",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Dürüst fəhm elə, gör məni,\nSalıbsan nə hala, fələk!\nQarışdırıbsan başımı,\nOlmaz qilü-qala, fələk!\nİki əlim olub, bir başım,\nDüşmüşəm mahala, fələk!\nƏlimə zurna veribsən,\nQaldım çala-çala, fələk!\n\nYaş yaşayıb boy çəkəli,\nDolu görmüşdük anbarı.\nDeyirdik nəyə lazımdı\nArpaynan dareqan, darı.\nO qədər azdı əməlimiz,\nBəyənmədik kərdiyarı.\nİndi ayranınan pencər\nDönüb bizə bəla, fələk!\n\nAğ lavaşı bəyənməyən\nİndi hamı ayran içir.\nAh çəkir, boyun bükür,\nGüzəranı belə keçir.\nAc qalır, əcəl gəlir,\nFaindən üqbaya köçür;\nGora kəfənsiz qoyulur,\nBuyurur risala, fələk!\n\nGicirtganınan unnuca\nYaxşı saxladı adamı.\nƏgər ki, onlar olmasa,\nMəxluqat batardı hamı.\nŞükür, allah, kərəminə!\nGörmədim ata-anamı.\nÇox oğlanlar atasına\nÇöndəribdi dal, a fələk!\n\nAc qarınlar doyurdu.\nLaladibi, nəzikbədən\nOnlar böyük ad elədi.\nÇox könüllər şad elədi.\nDeyim, əvəlik, dübərxdən\nMahala imdad elədi.\nŞahpencəri yaddan çıxıb,\nHeç gəlmir xəyala, fələk!\n\nGözümüz yollarda qalıb,\nKarvan ha vaxt yük gətirir.\nKimin baxtı dolu,\nKimininki pük gətirir.\nBənadəm cəngəl yeməkdən\nHeyvan kimi tük gətirir:\nHamısı löyündən çıxıb,\nDönüb arıq mala, fələk!\n\nİngilisdən gələn şalon\nGöyçəni qoydu virana.\nÖləni öldü, qaçanı\nDağlarda düşdü borana.\nAc qaldı uşaq, ağlaşdı.\nHamı yön tutduq arana:\nÇiynimizə xurcun verdin,\nDöndərdin hammala, fələk!\n\nÜzü qara olmuş bahalıq\nNeçə nahaq qan elədi,\nMollalar dəftərə yazdı,\nAşıqlar dastan elədi.\nGöyərdi gözəl qırxbuğum,\nMahal güzəran elədi.\nGörənlərə qəhqəhə çəkdi,\nGüldü bu əhvala, fələk!\n\nGetdi əldən var, güzəran,\nMəhəmmədəm, qaldım naçar.\nİyidin varı olmasa,\nEnişə, yoxuşa qaçar.\nÇağırram şahi-mərdanı,\nƏlbət, bir xeyir qapı açar,\nSidqinən sığınmışam\nMüşgüli-həlalla, fələk!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Ziyəddin Məhərrəmov. \"İrəvanda məktəbdarlıq və maarifçilik\", Bakı, \"Nurlan\", 2010.",
+   "wikisource": {
+    "title": "Fələk (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79219",
+    "revid": 79219,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-artiqdi",
+   "slug": "coban-mehemmed-artiqdi",
+   "exists": false,
+   "title": "Artıqdı",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Bir gözəl gördüm bu gün,\nCanlarda candan artıqdı;\nQaməti sərv ağacı.\nZülfü reyhandan artıqdı;\nQabağı ayna kimi,\nQaşı kamandan artıqdı;\nDodağı qaymaq təhər,\nDahanı şandan artıqdı;\nGözləri dan ulduzu,\nŞöləsi şamdan artıqdı.\n\nQoşulub üç gözələ,\nBağları seyran eləyir;\nBirisi sağında gedir,\nSöhbəti hər yan eləyir;\nBirisi solunda durub,\nCanını qurban eləyir;\nDalınca bir özgəsi\nƏmrinə fərman eləyir;\nÖzü rəiyyət balası.\nHökmü sultandan artıqdı.\n\nŞah kimi divan qurdurub,\nGözəllərə cərmə kəsər;\nYanaqlar lalə kimi,\nÇöhrəsində tellər əsər;\nDurna tək sığallanıb,\nÜrəyimi dardan asar;\nAğlımı başdan alıb.\nCiyərimədağlar basar;\nBuxaqda fifil kimi\nZalı mərcandan artıqdı.\n\nÇevrilib, dörd yanına,\nDeyərsən ki. Tərlan baxır;\nÇalmasını əyri çalıb,\nTelləri altından çıxır;\nZülfünü şanə çəkib,\nGözlərinə sürmə yaxır;\nQoynu cənnət bacıdı,\nMüşk ilə ənbər qoxur;\nBuyu xoş bənövşədən,\nƏtri süsəndən artıqdı.\n\nYeridikcə ikram edir\nZərli corab gül başmağa;\nHər tərəf yaxapulu,\nAdət edib oynaşmağa;\nLəbləri məzələnib,\nDaldalanıb zər yaşmağa;\nMələklər həya elər\nÜzbəsurət danışmağa;\nGörmədim bərabərin,\nDeyəm ki, bundan artıqdı.\n\nTovuz kimi sığallanıb,\nər-ziba əlbət geyinib;\nHər zaman bəzəkli gəzir,\nEyləyib adət, geyinib;\nGümüş kəmər incə belə\nQurşanıb, rahət geyinib;\nQənövüzdən dizliyi var,\nİpəkdən xələt geyinib;\nTərifi düşüb ellərə,\nŞuru cahandan artıqdı.\n\nGül üzə ayna tutub,\nQələm qaşı əymələdi;\nTellərinə şanə çəkib,\nGözlərini sürmələdi;\nAçmışdı ağ sinəsini,\nMəni görüb düymələdi;\nİstədim, irəli gedim.\nYoldaşları hərbələdi;\nDedilər: «Yaraşmazsan,\nBu xanım səndən artıqdı».\n\nÇəkəndə dəstəsini,\nYeriyəndə xanasına,\nZülf dəyir topuğuna\nOxşar göllər göllər sonasına;\nQızıl üzük xub yaraşır\nAğ əllərin xınasına:\nMəhəmməd «afərin!» söyləyər\nBu gözəlin anasına;\nDoğubdu insan deyin,\nHuri-qılmandan artıqdı.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 51-54",
+   "wikisource": {
+    "title": "Artıqdı",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79228",
+    "revid": 79228,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-ata-at",
+   "slug": "esed-ata-at",
+   "exists": false,
+   "title": "Ata-at",
+   "ashiqId": "ashiq-esed",
+   "genre": "tecnis",
+   "form": "təcnis",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Yenə baş qaldırıb düşmən yuvadan,\nDağlarda başlayıb, yenə at-a-at.\nBir anda kəsdirir, düşmən üstünü\nQırattək qaçışda çatır ata-at.\n\nDöyüş aparılır nahaq haqqına,\nQüdrət Allahındır, girməz haqq qına,\nBədəndən ayrılır başlar haqına,\nYetiş bu döyüşə, sən də ata at.\n\nBu nər döyüşüdür, minib Qırata,\nTutub yalmanından, yatıbdır ata,\nQovur düşmənləri hey ata-ata,\nDoldur güllələri Əsəd ata, at.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Aşıq Əsəd Rzayev. Sazın-sözün Koroğlusu. Bakı, \"Zərdabi LTD\" MMC, 2010.",
+   "wikisource": {
+    "title": "Ata-at",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80485",
+    "revid": 80485,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-ay-felek",
+   "slug": "eli-sairov-ay-felek",
+   "exists": false,
+   "title": "Ay fələk",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Oyandım qəflətdən çiskin, dumandı,\nGörünmür gözümə ellər, ay fələk.\nÇəkirəm ah-nalə fəqan eylərəm,\nCar olur eynimdən sellər, ay fələk.\n\nNeçə Süleymanlar gəldi cahana,\nQalmadı onlardan bircə nişana.\nRəhm et, didəmdən tökülən qana,\nÇəkilib sinəmə millər, ay fələk.\n\nƏli olub dərdin, qəmin mehmanı,\nDərd əhli eylədin neçə cavanı.\nUnutmaram qəlbdən Şahı-Mərdanı,\nFədadı yolunda qullar, ay fələk.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.65",
+   "wikisource": {
+    "title": "Ay fələk",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35224",
+    "revid": 35224,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-ay-qiz",
+   "slug": "eli-sairov-ay-qiz",
+   "exists": false,
+   "title": "Ay qız",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "gerayli",
+   "form": "gəraylı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Nazınla öldürmə bizi,\nRəhm eylə gəl bizə, ay qız.\nŞəninə tərif deyərəm,\nMüştaq olsan saza, ay qız.\n\nƏndama geyib qırmızı,\nAşığı öldürüb nazı.\nBülbül kimi vur avazı,\nYön çevir sən yaza, ay qız.\n\nMailəm siyah tellərə,\nTərifin düşüb dillərə.\nSona kimi cum göllərə,\nBənzə quba qaza, ay qız.\n\nGuşunda var qızıl tənə,\nRübənd açıq, bəyaz sinə.\nƏli qaldı yana-yana,\nBir dərdimi yaza, ay qız.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.61",
+   "wikisource": {
+    "title": "Ay qız (Aşıq Əli Şairov)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35223",
+    "revid": 35223,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-ay-qiz",
+   "slug": "coban-mehemmed-ay-qiz",
+   "exists": false,
+   "title": "Ay qız",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Pünhan qulluğuna namə göndərdim,\nOxuyub mətləbim qanasan, ay qız!\nMən yazığı saldın eşq ataşına,\nSəni də od tutub yanasan, ay qız!\n\nBahar olcaq bağlar bara yeridi,\nXəstə könlüm intizara yeridi,\nSənan Quran aldı, nara yeridi,\nMən ondan betərəm sanasan, ay qız!\n\nMəhəmmədin canı yolunda qurban,\nDərdini çəkməkdən olub bağrı qan.\nTamaşan tovuzdu, qırımın tərlan,\nGöllərdə çalxanan sonasan, ay qız!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 27",
+   "wikisource": {
+    "title": "Ay qız (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79178",
+    "revid": 79178,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-ayaga-salmaz",
+   "slug": "esed-ayaga-salmaz",
+   "exists": false,
+   "title": "Ayağa salmaz",
+   "ashiqId": "ashiq-esed",
+   "genre": "tecnis",
+   "form": "təcnis",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Gəzdim， kəşt elədim yaxın-uzağı，\nİndi səfbrimdi ayağa salmaz.\nKönül zənbur kimi dolanır şanı，\nPərvanə cismimi ayağa salmaz.\n\nDost gərək ki， yaxşı dostu sinayə，\nAlnımıza yazılıbdı sin ayə.\nMəhəbbət xəncərin qoysa sinaya，\nDost dostu sındırıb ayağa salmaz.\n\nBilirsənmi， danışıram nə sarı，\nBəxt əyilsə， rəngi olar nə sarı.\nAbad könül， sən nə sındır， nə sarı，\nHaqq kəsməz nəzərin， ayağa salmaz.\n\nİstər məni dost yolunda kəs，qala，\nƏyri çıxsam， qur divanı， kəs qala.\nİstəmərəm müxənnətdən kəs qala，\nMərd igidlər məni ayağa salmaz.\n\nƏsədin bəxtini salma qəzaya，\nMənim məzarımı kimlər qazıya.\nİgid ürcah olsa qəhri-qəzaya，\nMərdlərin mövlası ayağa salmaz.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "\"Qərbi Azərbaycan aşıqları\" (poeziya antologiyası). Azərbaycan Aşıqlar Birliyi. Bakı, \"Zərdabi nəşr\" MMC, 2023. səh.384; ISBN 978-9952-571-42-4",
+   "wikisource": {
+    "title": "Ayağa salmaz",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85790",
+    "revid": 85790,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-ayriliqdi",
+   "slug": "muxayil-goyceli-ayriliqdi",
+   "exists": false,
+   "title": "Ayrılıqdı",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Başına döndüyüm, vəfalı yarım,\nDola, sən boynuma qol, ayrılıqdı.\nFələk sitəm etdi, pozuldu qurğu,\nAç, siyah zülfünü yol, ayrılıqdı.\n\nDözülməz dərdlərə necə dözüldü,\nÜrəyimə qara xallar düzüldü.\nMənim də taleyim belə yazıldı,\nGəlin halallaşaq el, ayrılıqdı.\n\nBir dərdə düşmüşəm söyləyir dilim,\nGün-gündən, ay-aydan bəd gəlir ilim.\nBaşına döndüyüm vəfalı elim,\nDüşüb ürəyimə xal, ayrılıqdı.\n\nYaralı bülbüləm qaldım budaqda,\nMuxayılam, sözüm gəzir dodaqda.\nBir ağır səfərim durub qabaqda,\nYar ürək sözümü al, ayrılıqdı.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.82",
+   "wikisource": {
+    "title": "Ayrılıqdı",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35186",
+    "revid": 35186,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-idris-azarim",
+   "slug": "idris-azarim",
+   "exists": false,
+   "title": "Azarım",
+   "ashiqId": "ashiq-idris",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Mənim əziz dostum istəkli qardaş,\nİndi yaman artıb dərdim, azarım.\nAğlaram gözlərim tökər qanlı yaş,\nŞanı boşdu, bal gətirmir az arım!\n\nBaharım gül açdı nə qara düşdü,\nAğ oğlan qəlbimə nə qara düşdü.\nLəl üçün püşkümə nə qara düşdü,\nNiyə olsun az qeyrətim, az arım!\n\nYandırıb sinəmi necə dağlaram,\nDərdi qəm böyüdüb necə dağlaram.\nİdris ah çəkib necə də ağlaram,\nYetişməzmi guşinizə azarım.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": null,
+   "wikisource": {
+    "title": "Azarım",
+    "url": "https://az.wikisource.org/w/index.php?oldid=37853",
+    "revid": 37853,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1945-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "yalnız-vikimənbə"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-baxin",
+   "slug": "coban-mehemmed-baxin",
+   "exists": false,
+   "title": "Baxın",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Başına döndüyüm, ali məhkəmə,\nTədqiqatnan mənim işimə baxın.\nHaqsızlar haqqımı əlimdən alıb,\nÇox çətinlik gəlib başıma baxın.\n\nQıçım invaliddi, bədənim xəstə,\nŞura hökumətinə düşmüşəm bəstə.\nƏcəl yastığında, özüm can üstə;\nSəksəndən üç əysik yaşıma baxın.\n\nYazıq Məhəmmədəm, düşgün, ixtiyar,\nEşitsin yoldaşlar, olsun xəbərdar;\nİnanmaqdan ötrü bir şahidim var,\nQalmayıb ağzımda dişimə baxın.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 30",
+   "wikisource": {
+    "title": "Baxın (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79182",
+    "revid": 79182,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-idris-bele",
+   "slug": "idris-bele",
+   "exists": false,
+   "title": "Belə",
+   "ashiqId": "ashiq-idris",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Saxla əllərini zalım zülümkar,\nÇəkmə sinəm üstə şallağı belə.\nFüqəranın ahı tutar səni bil,\nQuruyubdur dili, dodağı belə!\n\nAlma əlimizdən varı görəndə,\nDərmə bağçamızdan barı görəndə.\nYoxsul sən tək canavarı görəndə,\nTutulur əlləri ayağı belə!\n\nİdrisi salma bəndə, cəliyə,\nLənət olsun mərdi-məzar dəliyə.\nSormaqda bənzəyirsən zəliyə,\nVurursan əjdahı sayağı belə!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": null,
+   "wikisource": {
+    "title": "Belə (Aşıq İdris)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=66703",
+    "revid": 66703,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1945-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "yalnız-vikimənbə"
+   ]
+  },
+  {
+   "id": "poem-esed-bilmezsen",
+   "slug": "esed-bilmezsen",
+   "exists": false,
+   "title": "Bilməzsən",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Kamil bağban bağ becərər, gül əkər,\nSahibi var onun, üzə bilməzsən.\nSınar qol-qanadın, düşərsən yerə,\nTutar səni qəhri-qəza bilməzsən.\n\nLaçın olub səmalarda süzmüşəm,\nŞonqarların savaşına dözmüşəm,\nMən qəvvasam dəryalarda üzmüşəm,\nSən qəvvas deyilsən, üzə bilməzsən.\n\nGözəllər hüsnünə çoxdanam heyran,\nÇıxdım şikarına, alagöz tərlan,\nƏsədin dərdinə elə sən dərman,\nBağrının başını əzə bilməzsən.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Azərbaycan Aşıqlar Birliyi. Ustad nəfəsli saz-söz ərməğanı. “Zərdabi Nəşr” MMC nəşriyyatı. 2020",
+   "wikisource": {
+    "title": "Bilməzsən (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=81777",
+    "revid": 81777,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-idris-bir-gun",
+   "slug": "idris-bir-gun",
+   "exists": false,
+   "title": "Bir gün",
+   "ashiqId": "ashiq-idris",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Kasıbın başına ələmə odu,\nFələyin badına gələrsən bir gün.\nVallah, belə qalmaz dönər zamana,\nEtdiyin-tutduğun bilərsən bir gün.\n\nO yoğun boynuna zəncir salınar,\nYazığın-yuzuğun öcü alınar.\nKəndlərdə adına zurna çalınar,\nXəlvətdə göz yaşın silərsən bir gün.\n\nİdrisin sözləri boşuna deyil,\n“Böyüklük” kimsəyə qalmaz yaxşı bil.\nQəza gəlsə səni edər zir-zibil,\nDüşər vəzifədən ölərsən bir gün.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": null,
+   "wikisource": {
+    "title": "Bir gün (Aşıq İdris)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=64631",
+    "revid": 64631,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1945-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "yalnız-vikimənbə"
+   ]
+  },
+  {
+   "id": "poem-esed-biri-ne",
+   "slug": "esed-biri-ne",
+   "exists": false,
+   "title": "Biri nə",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Səhər-səhər üç gözələ tuş oldum,\nEyhamınan salam verdim birinə.\nHər üçü də bir-birindən sevməli,\nBiri Badam, biri Püstə, biri nə?\n\nBirisi yamşaqlı, birisi şallı,\nBirisi ağ sifət, yanaqlar allı.\nÜçü də möcüzə, dilləri ballı.\nBir gül tək oxşayır biri-birinə.\n\nDedim, belə məxluq görməmişəm mən,\nDedilər, anladıq, vuruldun həmən.\nDedim siz üçlüyə deyirəm əhsən,\nƏsəd də aşiqdir üçdən birinə.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "\"Qərbi Azərbaycan aşıqları\" (poeziya antologiyası). Azərbaycan Aşıqlar Birliyi. Bakı, \"Zərdabi nəşr\" MMC, 2023. səh.383; ISBN 978-9952-571-42-4",
+   "wikisource": {
+    "title": "Biri nə (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85788",
+    "revid": 85788,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-boylana-boylana",
+   "slug": "esed-boylana-boylana",
+   "exists": false,
+   "title": "Boylana-boylana",
+   "ashiqId": "ashiq-esed",
+   "genre": "gerayli",
+   "form": "gəraylı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Cilvələnib kəklik kimi，\nÖtür boylana-boylana.\nMüjganların sinəm üstə，\nAtır boylana-boylana.\n\nEşqinən çalıram sazı，\nSənsən aşığın murazı，\nBu beymürvət qəmzə-nazı，\nSatır boylana-boylana.\n\nNavat deyərlər adına，\nAşiqin salmaz yadına，\nŞirin canım eşq oduna，\nQatar boylana-boylana.\n\nGözüm doymur ala gözdən，\nMeylini döndərmə bizdən，\nAşıq Əsəd，önümüzdən，\nÖtür boylana-boylana.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "\"Qərbi Azərbaycan aşıqları\" (poeziya antologiyası). Azərbaycan Aşıqlar Birliyi. Bakı, \"Zərdabi nəşr\" MMC, 2023. səh.378; ISBN 978-9952-571-42-4",
+   "wikisource": {
+    "title": "Boylana-boylana (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85781",
+    "revid": 85781,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-bu-dada",
+   "slug": "eli-sairov-bu-dada",
+   "exists": false,
+   "title": "Bu dada",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Sıtqınan çağırram yekdi Sübhanım,\nDar günümdü, özün yetiş bu dada.\nMərdlərin mövlası - Ya Şahi Mərdan!\nDar günümdü, özün yetiş bu dada.\n\nQəmbərlə Şəhrizəri alıb gələn,\nHər sirri işləri aşkara bilən.\nAğ divi bənd edib dünyaya gələn,\nDar günümdü, özün yetiş bu dada.\n\nNələr gördüm könlüm etdi qubarı,\nSinəm üstə yandı atəşi, narı.\nƏli, çağır qolsuz o Əlamdarı,\nDar günümdü, özün yetiş bu dada.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.64",
+   "wikisource": {
+    "title": "Bu dada",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35225",
+    "revid": 35225,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-bu-daglar-menim",
+   "slug": "coban-mehemmed-bu-daglar-menim",
+   "exists": false,
+   "title": "Bu dağlar mənim",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Yayda yaylağımdı, qışda ovlağım.\nYazda seyrangahım bu dağlar mənim.\nKöçürüb elləri payız ayları,\nGözüm görüb, kölüm budu ağlar mənim.\n\nBir yaqut yanaqlım, yasəmən xallım,\nDahanı kövsərlim, ləbləri ballım,\nİlə ilqar verib Leyli misallım,\nOnçu məskənimdi bu dağlar mənim.\n\nKamil ovçu itirəndə maralı.\nKəsilər aramı, səbri, qərarı.\nMəhəmmədəm, düşdüm eldən aralı.\nÇəkildi sənəmə bu dağlar mənim.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 31",
+   "wikisource": {
+    "title": "Bu dağlar mənim",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79184",
+    "revid": 79184,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-sirin-daglar",
+   "slug": "sirin-daglar",
+   "exists": false,
+   "title": "Dağlar",
+   "ashiqId": "ashiq-sirin",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Kişilər, ağalar, ər oğlu ərlər,\nQarışdı, əridi dumana, dağlar.\nİnsafın yoxdumu niyə söz verdin,\nYağıya, murdara, yamana, dağlar.\n\nSinəmdə dağ-düyün yaşın bu vaxtı,\nMərdin günü keçdi, çevrildi taxtı.\nFələyin alovu yandırdı, yaxdı,\nGəlmişəm əlindən amana, dağlar.\n\nƏyləşib bir yerdə ala bilmirəm,\nSöz ilə təsəlli ala bilmirəm.\nŞirinəm sazımı çala bilmirəm,\nSən gətir bir məni imana, dağlar.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": null,
+   "wikisource": {
+    "title": "Dağlar (Aşıq Şirin)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35426",
+    "revid": 35426,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1940-cı ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "yalnız-vikimənbə"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-deyer-sana",
+   "slug": "coban-mehemmed-deyer-sana",
+   "exists": false,
+   "title": "Deyər sana",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ay qəddi alişan, qoynu gülüşan,\nGörənlər açılmış yaz deyər sana.\nCəmdi gözəlliyin nişanbanişan,\nŞairlər tərifi az deyər sana.\n\nGəl görüm, gəl görüm kimə talıbsan?\nGözəlliyi aydan, gündən alıbsan,\nCəmi aşiqləri eşqə salıbsan,\nGötürüb əlinə saz, deyər sana.\n\nSöylə görüm, söylə hansı ellisən?\nMina gərdənlisən, incə bellisən.\nTovuz bəzəklisən, durna tellisən,\nMəhəmməd də quba qaz deyər sənə.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 32",
+   "wikisource": {
+    "title": "Deyər sana",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79180",
+    "revid": 79180,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-idris-dolana-bilmezsen",
+   "slug": "idris-dolana-bilmezsen",
+   "exists": false,
+   "title": "Dolana bilməzsən",
+   "ashiqId": "ashiq-idris",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Aşıqsan dədə tək dillən, söhbət aç,\nKönül bulandırıb qatma aranı.\nKükrəmə boş yerə yaydı, ay kişi,\nTökmə başımıza qarı, boranı.\n\nSaza heyfin gəlsin, sözə fikir ver,\nAyağın altından niyə qaçır yer?\nSəninki odur ki, yıx, dağıt, devir,\nCəmləşdir əlində pulu-paranı.\n\nBelə aşıq olmaz eldə-obada,\nİnsafı mürvəti veribsən bada.\nİdrislə öcəşmə, deyilsən xata,\nDolana bilməzsən dağı-aranı.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": null,
+   "wikisource": {
+    "title": "Dolana bilməzsən",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80917",
+    "revid": 80917,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1945-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "yalnız-vikimənbə"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-dolanmasin",
+   "slug": "muxayil-goyceli-dolanmasin",
+   "exists": false,
+   "title": "Dolanmasın",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Qadir Allah, budu səndən diləyim:\nTərlan oylağında sar dolanmasın.\nAyırma vətəndən, tayı-tuşumdan,\nYaralı sinəmdə nar dolanmasın.\n\nƏzəldən arifdim, olmuşam naşı,\nNadan havalanıb yolundan çaşı.\nQoy düşsün başına dağların daşı,\nNamərd qapısında var dolanmasın.\n\nMuxayılam, gözəli gördüm ötəri,\nBilmirəm huridi, yoxsamı pəri.\nBülbüllər ötüşür güldən ötəri,\nGülün yarpağında sar dolanmasın.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.80",
+   "wikisource": {
+    "title": "Dolanmasın",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35187",
+    "revid": 35187,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-dussun",
+   "slug": "coban-mehemmed-dussun",
+   "exists": false,
+   "title": "Düşsün",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Hər kim bu naməni təxirə salsa,\nGörüm onun işi təxirə düşsün!\nQalayçı gəlməsin şenliklərinə,\nUşaqları tamam paxıra düşsün!\n\nSiçanlar yığılsın, pişiyin yıxsın,\nUşağı ağlaşsın, qol-qıçın sıxsın,\nToyuğu sürüşsün, omması çıxsın,\nDanası köndələn axıra düşsün!\n\nMəmmədə gülənin gəlsin başına,\nMığmığalar vursun gözü qaşına.\nMüsəlman dotsları ayran aşına.\nErməni dostları çıxıra düşsün!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 37",
+   "wikisource": {
+    "title": "Düşsün (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79194",
+    "revid": 79194,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-eyledi",
+   "slug": "coban-mehemmed-eyledi",
+   "exists": false,
+   "title": "Eylədi",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Min üç yüz on yeddinci sənədə\nİlahi bir belə əmir eylədi.\nÇüt yerə batmadı, kotan əkmədi.\nQurutdu yer-yurdu, dəmir eylədi.\n\nBoz ay Boz dananın boğazı şişdi,\nKüt ilə, hörrəylə bir az ötüşdü.\nAyağı sürüşdü, köndələn düşdü,\nBu işləri məni kömür eylədi.\n\nGələn-gedən Məhəmmədə toxunu,\nBiz görmüşük bunun azın, çoxunu.\nİtlər sümüyünü, qarğa poxunu\nDağıtdı, gəmihagəmir eylədi.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 36",
+   "wikisource": {
+    "title": "Eylədi (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79846",
+    "revid": 79846,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-eyledin",
+   "slug": "esed-eyledin",
+   "exists": false,
+   "title": "Eylədin",
+   "ashiqId": "ashiq-esed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Can alan， getmə dayan，\nBil, məni candan eylədin.\nTəbiətdə bəzək vurnb，\nŞövkəti şandan eylədin.\nKirpiklərin ox kimidir，\nQaşı kamandan eylədin.\nOxuyurdum qumru kimi，\nMəni lisandan eylədin.\nXoşdur lisanın，\nBöyükdür sanın，\nYoxdur nöqsanın，\nXoşdur dövranın，\nXalındır qoşa，\nSəni yüz yaşa，\nDövran sür başa -\nBelə süzüb sallanışla，\nİnsanı heyran eylədin.\n\nMən sənə mail olmuşam，\nGetmə dayan， ağrın alım.\nHurisən，məleykəsən，\nEylə bəyan， ağrın alım.\nHəsrətindən xəstə düşdüm，\nMən biməkan， ağrın alım.\nHəkim， loğman nəyə lazım?\nDərdə dərman， ağrın alım.\nDərman verənsən，\nZülfün görənsən.\nQəsdə girənsən，\nKönül hörənsən.\nDövran sürənsən，\nQaşların qara，\nVurmusan yara，\nÖldüm səd para，\nGəl eylə çara.\nXallarmm yox qiyməti,\nGövhəri-kandan eylədin.\n\nŞəkkə düşüb xof eylədim,\nMən nə deyim belə cana?!\nYeriyəndə şölə salır,\nYanaqları asimana.\nYazıram mən də vəsfini,\nSəs yayılsın hər bir yana.\nZənəxdanın gözəlliyi,\nZinət verir gülüstana.\nQızıl düyməli,\nCüt nar məməli.\nTuti nəğməli,\nNəğmənə heyran.\nDərdimə dərman,\nSən eylə fbrman.\nFərmana qurban,\nQoynu gülüstan,\nAy gözü məstan.\nMəcnun oldum, düşdüm çölə,\nKönlümü viran eylədin.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "\"Qərbi Azərbaycan aşıqları\" (poeziya antologiyası). Azərbaycan Aşıqlar Birliyi. Bakı, \"Zərdabi nəşr\" MMC, 2023. səh.392; ISBN 978-9952-571-42-4",
+   "wikisource": {
+    "title": "Eylədin (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85805",
+    "revid": 85805,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-gedim-men",
+   "slug": "coban-mehemmed-gedim-men",
+   "exists": false,
+   "title": "Gedim mən",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "İltimasım budur, qohum-qardaşım,\nİzin verin, Çələbyana gedim mən.\nƏgər ki, bu yolda kəsilsə başım,\nQorxu yoxdur, qıyım cana, gedim mən.\n\nO bir quba qazdı, mən şahişonqar,\nÇallam qaynağıma, elərəm şikar.\nÇəkərlər əlimdən aman, əl-hazar,\nO meydana çox mərdana gedim mən.\n\nMəhəmmədi siz qoymayın intizar,\nŞövqi-bəndəm, gərək eyləyəm güzar.\nBilirsiniz, şairlikdə əlim var,\nCavab verim İreyhana, gedim mən.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 33",
+   "wikisource": {
+    "title": "Gedim mən",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79185",
+    "revid": 79185,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-gedirem",
+   "slug": "eli-sairov-gedirem",
+   "exists": false,
+   "title": "Gedirəm",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Çərxi-fələk tərsə çaldı qələmi,\nOlubdu sinəmdə yara gedirəm.\nƏyyub tək olmuşam dərdə giriftar,\nYön çevirib bir diyara gedirəm.\n\nHayana hərləndim düşdüm mən tora,\nÇəkilib sinəmə çal-çarpaz yara.\nBir ərizə yazaram Əli Mərdana,\nEyləsin dərdimə çara gedirəm.\n\nKeçir bu dünyada ah-vaynan anım,\nAçılmaz sərimdən çiskin, dumanım.\nƏliyəm, atəşə qalanır canım,\nİşim dönüb ahu-zara gedirəm.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.65",
+   "wikisource": {
+    "title": "Gedirəm (Aşıq Əli Şairov)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35226",
+    "revid": 35226,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-getdi",
+   "slug": "eli-sairov-getdi",
+   "exists": false,
+   "title": "Getdi",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Həsrət qaldım baharına, yayına,\nDolandı fəsillər, il gəldi getdi.\nYazıq canım düşdü bulunmaz dərdə,\nYükləndi kəcavə, el gəldi getdi.\n\nPərvanə şamlarda oda qalandı,\nLeyli Qeys deyib dağı dolandı.\nSallanma naz ilə öldüm, amandı!\nÇəkilib sinəmə mil gəldi getdi.\n\nGeyinib əndama zərli koftanı,\nSənsən bu yerlərin sultanı, xanı.\nƏlinin söhbəti, dini, imanı,\nTökülmüş gərdana tel, gəldi getdi.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.63",
+   "wikisource": {
+    "title": "Getdi (Aşıq Əli Şairov)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35227",
+    "revid": 35227,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-gordum",
+   "slug": "eli-sairov-gordum",
+   "exists": false,
+   "title": "Gördüm",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Qərib vilayətdə səhər çağında,\nBağçada açılmış təzə gül gördüm.\nLalə, nərgiz düzüb al buxağına,\nQüdrətdən qurşanmış incə bel gördüm.\n\nGuşində göründü qızıl mənası,\nDağlar maralıdı, göllər sonası.\nGüləndə sinəmə düşdü qadası,\nZəbanı söhbətli, şirin dil gördüm.\n\nƏliyə xoş gəldi şirin küfdarı,\nQoynunda göründü bircə cüt narı.\nEyvandan boylanıb qayıtdı geri,\nGərdana tökülmüş siya tel gördüm.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.61",
+   "wikisource": {
+    "title": "Gördüm (Aşıq Əli Şairov)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35228",
+    "revid": 35228,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-gormuyem",
+   "slug": "eli-sairov-gormuyem",
+   "exists": false,
+   "title": "Görmüyəm",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ay ariflər, bu dərd məni alıbdı,\nQorxuram ki, nobaharı görmüyəm.\nBağça-bağa bağban olub bəsləyəm,\nƏziyyətin çəkib barı görmüyəm.\n\nMəcnun oylağıdır dağların başı,\nLeylinin eşqindən tökürdü yaşı.\nKərəmi yandırdı Leyli atəşi,\nFərhad kimi yar bazarı görmüyəm.\n\nƏliyəm, virandı könlüm xanası,\nBu el qürbət eldi, yoxdu vəfası.\nAy şahların şahı, qullar ağası,\nQorxum budur: məndə yarı görmüyəm.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.66",
+   "wikisource": {
+    "title": "Görmüyəm",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35229",
+    "revid": 35229,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-gorende",
+   "slug": "coban-mehemmed-gorende",
+   "exists": false,
+   "title": "Görəndə",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Genə yada düşdü fəsli-nobahar,\nZimistanda boran-qarı görəndə.\nDağlarda açılan güllər, lalalar,\nXəzan oldu bu ruzgarı görəndə.\n\nGözüm görüb, könlüm tutubdu yası,\nAl yerinə geyir qara libası.\nKöçübdü yaylaqdan gözəllər xası,\nƏbrü baran müşərrarı görəndə.\n\nKöçüb gedər ellər, boş qalıb dağlar,\nMəhəmməd görəndə ah çəkib ağlar.\nÇəkər xədəngini kamana bağlar,\nKamil ovçu maralları görəndə.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 35",
+   "wikisource": {
+    "title": "Görəndə (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79190",
+    "revid": 79190,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-gozle-gozle-sen",
+   "slug": "esed-gozle-gozle-sen",
+   "exists": false,
+   "title": "Gözlə, gözlə sən",
+   "ashiqId": "ashiq-esed",
+   "genre": "tecnis",
+   "form": "cığalı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Dedim, könül keçmə söz sərhəddini,\nÖz sözündən öz-özünü gözlə, sən.\nAşıq deysr, gözb, son,\nPirsən， Haqqı gözləsən.\nDünya girsə min dona，\nNə seçərsən gözlə，sən.\nHeç adamın tük axtarma gözündə，\nYaxşı olar， qeyrətini gözləsən.\n\nQopsa tufan， qızsa meydan əylə nər，\nGedən gedir， qalan yerdə əylənər.\nAşıq deyər，əylənər，\nHirsi soyut，əylən，ər.\nAcıqlı baş qan eylər，\nAğıllı baş əylənər.\nDanalar oynaşar kal qabağında，\nQabaq-qarşı gəlsə，gözlə， gözlə sən.\n\nSən ucalt sənəti， sənət də səni，\nEl-oba yaşatsın sənətdə səni.\nMən aşığam，sənətdə，\nUcalasan sənətdə.\nYaşa， yarat， dünyada，\nQoy ucalsın sənət də.\nƏsəd də ad qoyub sazda，sənətdə，\nQoru bu sənəti，gözlə，gözlə，sən.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "\"Qərbi Azərbaycan aşıqları\" (poeziya antologiyası). Azərbaycan Aşıqlar Birliyi. Bakı, \"Zərdabi nəşr\" MMC, 2023. səh.391; ISBN 978-9952-571-42-4",
+   "wikisource": {
+    "title": "Gözlə, gözlə sən (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85802",
+    "revid": 85802,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-geda",
+   "slug": "esed-geda",
+   "exists": false,
+   "title": "Gəda",
+   "ashiqId": "ashiq-esed",
+   "genre": "divani",
+   "form": "divani",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Eşidəndə bəd xəbəri, sanki dondu bədənim,\nNəcəf kimi bir oğulu etdiniz candan, gəda!\nBir cavan, mərd igid idi, sınmaz yağı önündə,\nSizə də nifrəti vardı, qorxmazdı qandan, gəda!\n\nMən deyirəm, Nəcəf hələ almamışdı qiymətin,\nAğsaqqalın, ustadının qazanmışdı hörmətin.\nYusif kimi çox gözəldi, saxlardı düz qamətin,\nYeddi dindən dışarısız, yox sizdə vicdan, gəda!\n\nBizim dində siz kafirsiz, sizin dində bilmirəm nə...\nƏskiklərin əskiyisiz, insanlığa biganə.\nVaxt yetişər, bir gün sizə fələk qurar məhkəmə,\nDaşnaksütun partiyası çıxıb insanlıqdan, gəda!\n\nSizi Allah yaratmayıb, insanlıqdan kənarsınız,\nTutduğunuz hər bir işi il keçməmiş danarsınız.\nİmkan olsa sizdə əgər hər xalqı qırarsınız,\nAllah fürsət verməsin heç, keçəsiz sandan, gəda!\n\nXaliqim, fürsət vermə qəlbi qara insanlara!\nMüsəlmanın canları da qurbandır qananlara.\nYetişginən insan kimi, tay olma nadanlara,\nƏsəd deyər, tayınızı yığın hər yandan, gəda!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Sındırılmış saz, yandırılmış aşıq. (Toplayanı, tərtib edəni və qeydlərin müəllifi: Araz Yaquboğlu). Bakı, “Elm və təhsil”, 2026",
+   "wikisource": {
+    "title": "Gəda (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=97085",
+    "revid": 97085,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-gelin",
+   "slug": "esed-gelin",
+   "exists": false,
+   "title": "Gəlin",
+   "ashiqId": "ashiq-esed",
+   "genre": "diger",
+   "form": "müxəmməs",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Nagah mənə urcah oldun，\nay qaşları qara，gəlin.\nGünəş kimi zərrələndin，\nşövqün düşdü bazara，gəlin.\nBədnəzərdən pünhan dolan，\ngələrsən nəzərə，gəlin.\nÇoxu sənə mail oldu，\nsalarsan azara，gəlin.\nZərrü-ziba geyinmisən，\nüstündən bir xara，gəlin.\n\nÜst-üstündən dörd don geyib，\nhamısının köbəsi ala.\nGör bir necə cilvələnib，\nçinniyib qabağa，dala.\nTər libası， tər əndamı，\nmən istərəm daim qala，\nBəşərliyə şəkk elədim，\nmən düşdüm özgə xəyala.\nZülflərin adam çalır，\ndönübdü şahmara, gəlin.\n\nBirisi növrəstə gəlin，\nbiri yəqin qızdı, bilin.\nYetmiş iki hava çalır,\nteli incə sazdı, bilin.\nGöydən gəlmiş məleykədi,\nyerdə quba qazdı, bilin.\nQoynu cənnətin bağçası,\nhəm bahardı, yazdı bilin.\nAşiqinə zülm elədin,\nsaldın ahu-zara, gəlin.\n\nBu zülmün qabağında,\nmən bilmədim haralıdır.\nGeyinib xublar sayağı,\nhansı yerin maralıdır.\nQıyğac baxıb, canlar alır,\nbildim yardan yaralıdır.\nFilankəsi xəbər aldım,\ndedi, məndən aralıdır.\nYaram üstən yara vurdun,\noldum para-para, gəlin.\n\nAraz üstdən bu ceyranı,\ngətiriblər qova-qova.\nMail olub mina boya,\nərənlər də çıxdı ova.\nMən ki, köhnə kamandaram,\nbaşıma gəlibdi hava.\nBadi-səba, sən xəbər ver,\nTovusda Telli Zeynaba.\nƏsədin də sinəsinə,\nvurubdu min yarə, gəlin.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "\"Qərbi Azərbaycan aşıqları\" (poeziya antologiyası). Azərbaycan Aşıqlar Birliyi. Bakı, \"Zərdabi nəşr\" MMC, 2023. səh.386; ISBN 978-9952-571-42-4",
+   "wikisource": {
+    "title": "Gəlin (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85794",
+    "revid": 85794,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-hasina",
+   "slug": "esed-hasina",
+   "exists": false,
+   "title": "Hasına",
+   "ashiqId": "ashiq-esed",
+   "genre": "tecnis",
+   "form": "təcnis",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Eşq əlindən cavan ömrüm solubdu,\nİndən sonra heyifinim hasına.\nÖmür başa yetib, dil təng olubdu,\nBu dərdimdən dərman olar hasına?\n\nMərd igidlər el içində qaladı,\nEşq atəşin, bu sinəmdə qaladı,\nİgid ölsə bu dünyada qal adı,\nXoşbəxt odu qismət ola hasına.\n\nTale bərk yüklüdü, çatmır aza dam,\nŞükürlər olsun ki, qəmdən azadam.\nDostluğa möhkəmdir Əsəd, az adam,\nTamahkırı ha yoxlaşdır, ha sına.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Aşıq Əsəd Rzayev. Sazın-sözün Koroğlusu. Bakı, \"Zərdabi LTD\" MMC, 2010.",
+   "wikisource": {
+    "title": "Hasına",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80486",
+    "revid": 80486,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-hey-yanar",
+   "slug": "esed-hey-yanar",
+   "exists": false,
+   "title": "Hey yanar",
+   "ashiqId": "ashiq-esed",
+   "genre": "tecnis",
+   "form": "təcnis",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Beş gözəlin aşiqiyəm müttəsil,\nKönül istər, tapmaz, nara hey yanar.\nZərrəcə görməsəm mah camalını,\nSızıldar bədənim, nara hey yanar.\n\nMüsəlman şərtində beşi bilməyən,\nO ərşdə yazılan beşi bilməyən.\nVaxtını addadıb, beşi bilməyən,\nMəhşərdə cəsədi nara hey yanar.\n\nXəstə sızıldayar nara yetməsə,\nTəbib neşdər vurmaz yara yetməsə,\nRzayev Əsəd də yara yetməsə,\nXab etməz sübhətən, nara hey yanar.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Aşıq Əsəd Rzayev. Sazın-sözün Koroğlusu. Bakı, \"Zərdabi LTD\" MMC, 2010.",
+   "wikisource": {
+    "title": "Hey yanar",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80484",
+    "revid": 80484,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-keyti-dagi",
+   "slug": "eli-sairov-keyti-dagi",
+   "exists": false,
+   "title": "Keyti dağı",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Göyçə mahalından səfər eylədim,\nGöründü gözümə mil, Keyti dağı!\nDastanı dilimdə əzbər söylədim,\nAçılıb köksümdə gül, Keyti dağı!\n\nZimistanda qərq olursan dumana,\nBaharda dönürsən sultana, xana.\nNövrəs növcavanlar göz tikir sana,\nÇoxdur pişvazında qul, Keyti dağı!\n\nƏli gəzir qürbət eldə hər yanı,\nAçılmaz sərindən çiskin, dumanı.\nÇağırram sidq ilə Şahı Mərdanı,\nGörünsün gözümə yol, Keyti dağı!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.62",
+   "wikisource": {
+    "title": "Keyti dağı",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35230",
+    "revid": 35230,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-minayesenmi",
+   "slug": "esed-minayesenmi",
+   "exists": false,
+   "title": "Minayəsənmi",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Müddətdir düşmüşəm mən intizara,\nBircə söylə görüm Minayəsənmi?\nZoddu Abdullanı salan azara,\nBircə söylə görüm Minayəsənmi?\n\nDoldurub gətirsən mey piyaləsi,\nCanım alır ala gözün şöləsi.\nAy beimürvət biinsafın balası,\nDoğru söylə görüm Minayəsənmi?\n\nƏsəd geşt eylədi Bakı, Salyanda,\nVəsfin söylənirdi ol Dağıstanda,\nHeç kim olmaz bu şövkətdə, bu şanda,\nDoğru söylə görüm Minayəsənmi?",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Aşıq Əsəd Rzayev. Sazın-sözün Koroğlusu. Bakı, \"Zərdabi LTD\" MMC, 2010.",
+   "wikisource": {
+    "title": "Minayəsənmi",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80466",
+    "revid": 80466,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-meni",
+   "slug": "muxayil-goyceli-meni",
+   "exists": false,
+   "title": "Məni",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Yağı düşmənimsən, yəqin bilirəm,\nTutma şirin-şirin dillərə məni.\nBir vaxtı ixtiyar əlində oldu,\nOnda həsrət qoydun güllərə məni.\n\nHər gözəlin göz tikmərəm yoluna,\nMayıl olmam ağ üzündə xalına.\nGözəl, nə düşübsən div xəyalına?\nRüstəm tək atırsan göllərə məni.\n\nGəl, tərlana tay etməynən ay sarı,\nƏrş üzündə xoş görünür ay sarı,\nMuxayılın viran könlün ay sarı,\nMəcnun kimi salma çöllərə məni.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.80",
+   "wikisource": {
+    "title": "Məni (Muxayıl Göyçəli)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35188",
+    "revid": 35188,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-neyleyim",
+   "slug": "muxayil-goyceli-neyleyim",
+   "exists": false,
+   "title": "Neyləyim",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Bir quş idim bu dağların sərində,\nQarşı gəldim qəfil sara, neyləyim?\nVədə verdik, ilqar qoyduq bu yaza,\nDüz olmadın bu ilqara, neyləyim?\n\nXurşud şöləsi tək dağdan üzülüb,\nQəmdən sədəf sinəm üstə düzülüb.\nMənim də taleyim belə yazılıb,\nSinəmdə alışır nara, neyləyim?\n\nÇox görmüşəm beyvəfanı dünyada,\nQazanmışam din-imanı dünyada.\nMuxayıl bəsdiyib canı dünyada,\nSində də qismətdi mara, neyləyim?\n2 sentyabr 1-cü il",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.82",
+   "wikisource": {
+    "title": "Neyləyim (Muxayıl Göyçəli)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=56550",
+    "revid": 56550,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-ne-bilsin",
+   "slug": "esed-ne-bilsin",
+   "exists": false,
+   "title": "Nə bilsin",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ay üstə, gün üstə söyləyən aşıq,\nTürkünü bilməyən, farsı nə bilsin.\nOxumayıb əlif, beydən qanmayan,\nSən verən öyüdü, dərsi nə bilsin.\n\nÖzgəsin nə bilər özün bilməyən,\nƏyrisin nə bilər düzün bilməyən,\nMəclislərdə doğru sözü bilməyən,\nİşin avandını, tərsi nə bilər.\n\nSınıq könül cəfasına dözməyən,\nElm oxuyub ərəb, farsı bilməyən,\nGəşd eyləyib bu dünyanı gəzməyən,\nŞamı, Ərzurumu, qarsı nə bilsin.\n\nƏsədnən meydanda qoşa düşməyən,\nAşıqlıq elmindən başa düşməyən,\nUstadın əlindən badə içməyən,\nYeri, göyü, ərşi-gürşü nə bilsin.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Azərbaycan Aşıqlar Birliyi. Ustad nəfəsli saz-söz ərməğanı. “Zərdabi Nəşr” MMC nəşriyyatı. 2020",
+   "wikisource": {
+    "title": "Nə bilsin (Əsəd Rzayev)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=81774",
+    "revid": 81774,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-ola",
+   "slug": "coban-mehemmed-ola",
+   "exists": false,
+   "title": "Ola",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Şuranın qanunu bir doğru yoldur,\nİş başında olan gərək düz ola.\nQohumnan qırağa bir fərq qoymaya,\nQohuma iki əlli, yada yüz ola.\n\nSən korpətivçisən, mən kasıb kəndçi,\nSəmədi göndərim sana minnətçi.\nQorxuram ki, gələ çox məzəmmətçi,\nAramızda uzun-gödək söz ola.\n\nBilmirsən, ərz edim, olgınan halı:\nDünyada qalacaq dünyanın malı.\nİstəmə ki, Məhəmmədnən Möhbalı\nBir meşokdan ötrü üzbəüz ola.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 39",
+   "wikisource": {
+    "title": "Ola (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79200",
+    "revid": 79200,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-qabaq",
+   "slug": "eli-sairov-qabaq",
+   "exists": false,
+   "title": "Qabaq",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "divani",
+   "form": "divani",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Rəbbim de, nə xəlq eylədi, əvvəl dünyadan qabaq?\nNeçə bəşər gəldi, keçdi, Adəm Həvvadan qabaq?\nƏrşi zəmin yox ikən, neçə mələk yarandı?\nNeçə min il gərdiş vurdu, turi sənadan qabaq?\n\nİmam Hüseyn qılınc əldə, vahid girdi meydana,\nBiyət edən oldu mömün, Münkür boyandı qana.\nZəfəri Cinni qoşun çəkdi vermədi rüsxət ona,\nNeçə min il qılınc çaldı, kufi davadan qabaq?\n\nBir alimə rast oldum, hey oxuyurdu kitabı,\nSərində qoşun gördüm, nə haqqı var, nə hesabı.\nÖz-özünə aşığam demə, ver sözümə cavabı,\nTifil Əli agah eylə, min sənə Musadan qabaq.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.66",
+   "wikisource": {
+    "title": "Qabaq",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35222",
+    "revid": 35222,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-qanami",
+   "slug": "eli-sairov-qanami",
+   "exists": false,
+   "title": "Qanamı",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Şikayətim budur: sizə yazıram,\nArif olan mətləbimi qanamı?\nDərd əlindən qəm gölündə üzürəm,\nGörən deyər bu ördəkmi, sonamı?\n\nQan ağlar əlimdə kağızla, qələm,\nQoymur fələk gözdən yaşımı siləm.\nQorxuram ki, qürbət ellərdə öləm.\nMən görməmiş Vətənimi, Anamı.\n\nBəlalı sərimdən heç getmir duman,\nSəni çağıran çəkərmi dad, aman?\nƏli deyər, Şahı Xakı Xorasan,\nDost – Musayıf Ya Rəbb, məni anamı?!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.62",
+   "wikisource": {
+    "title": "Qanamı",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35231",
+    "revid": 35231,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-qilisdilar",
+   "slug": "coban-mehemmed-qilisdilar",
+   "exists": false,
+   "title": "Qılışdılar",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Yetişmişəm cana, gəldim amana,\nSizin əlinizdən dad, qılışdılar!\nBu tərpənməyinən, deyim mərdana,\nAlarsınız böyük ad, qılışdılar!\n\nKarvançını incidirlər, soyurlar,\nÜç şahı almaqnan bəyəm doyurlar?!\nBiləsiniz, bizə hörmət qoyurlar\nQohum, dost həmi də yad, qılışdılar!\n\nAxtaraq, bu işin sonunu görək,\nƏlinizdən ərzə haraya verək?!\nGöyçədə yemişik duzunun çörək,\nDərədə də şornan çad, qılışdılar!\n\nUymayın qəflətə, xaba yatmayın\nDünyanın malına dostu satmayın.\nTavaqqam var, sözü çox uzatmayın,\nQaçar aramızdan dad, qılışdılar!\n\nMəhəmmədi incidənlər öyünər,\nMüxənnət börkünü başa geyinər.\nMəni görən iki yolla söyünər,\nQurtaranda olar şad, qılışdılar!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 38",
+   "wikisource": {
+    "title": "Qılışdılar",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79199",
+    "revid": 79199,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-seni",
+   "slug": "esed-seni",
+   "exists": false,
+   "title": "Səni",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Yerin alt qatına çox da əl atma,\nGötürübən yerə vurarlar səni.\nLaf edib deməynən dünyada mənəm,\nİynətək nəzildib sorarlar səni.\n\nAç gözünü tanı mar qabaqdadı,\nYağdırar başına qar qabaqdadı,\nAdı dildə olan car qabaqdadı,\nPələnglə döyüşmə, cırarlar səni.\n\nƏsəd də dünyada qəmə dalarmı?\nNaşı olsa dəryalara dalarmı?\nBeş uşaq atası eşqə dalarmı?\nAxta erkəklərtək burarlar səni.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Aşıq Əsəd Rzayev. Sazın-sözün Koroğlusu. Bakı, \"Zərdabi LTD\" MMC, 2010.",
+   "wikisource": {
+    "title": "Səni (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80524",
+    "revid": 80524,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-teline",
+   "slug": "esed-teline",
+   "exists": false,
+   "title": "Telinə",
+   "ashiqId": "ashiq-esed",
+   "genre": "gerayli",
+   "form": "gəraylı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Səninlə mən görüşəndə,\nQolum doladım belinə.\nAxıdanda göz yaşını,\nDözəmmədim mən selinə.\n\nMəni axtar gül-çəməndə,\nSalıbsan məni kəməndə.\nŞəkər dodağın əməndə,\nQurban ollam mən dilinə.\n\nƏsəd səni arayanda,\nQoymaz səni heç bir yanda,\nİşvə telin darayanda,\nMail oldum mən telinə.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Aşıq Əsəd Rzayev. Sazın-sözün Koroğlusu. Bakı, \"Zərdabi LTD\" MMC, 2010.",
+   "wikisource": {
+    "title": "Telinə (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80493",
+    "revid": 80493,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-tellerin",
+   "slug": "esed-tellerin",
+   "exists": false,
+   "title": "Tellərin",
+   "ashiqId": "ashiq-esed",
+   "genre": "gerayli",
+   "form": "gəraylı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Gözəl səndə nə qaydadır,\nSalıbsan yana tellərin.\nGörəni candan eyləyir,\nBir qoy pünhana tellərin.\n\nGetmə dayan sən bir Allah,\nGörən desin a maşallah.\nQiymət qoyan olmaz vallah,\nGetsə hər yana tellərin.\n\nƏsədəm oda yanıram,\nGörcək candan usanıram,\nSərrafıyam mən tanıram,\nVerməm İranə tellərin.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Aşıq Əsəd Rzayev. Sazın-sözün Koroğlusu. Bakı, \"Zərdabi LTD\" MMC, 2010.",
+   "wikisource": {
+    "title": "Tellərin (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80490",
+    "revid": 80490,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-tersine-geder",
+   "slug": "muxayil-goyceli-tersine-geder",
+   "exists": false,
+   "title": "Tərsinə gedər",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "tecnis",
+   "form": "cığalı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Bəd gəlib taleyim, iqbalım mənim,\nİftida səfərim tərsinə gedər.\nAşıq, tərsinə gedər,\nDönər tərsinə gedər.\nNütvədən kamil olan,\nHaçan tərsinə gedər?\nSinəmdə çəm olub, çarəsiz yara,\nArtıbdı azarım tər sinə gedər.\n\nGörmüşəm şikarı qarın içində,\nSəyyadam, gəzirəm qarın içində.\nAşıq, qarın içində,\nSəyyad qarın içində.\nDüşdüm şikar dalına,\nDağda qarın içində.\nÇatmışam bərəyə qarın içində.\nYol alıb şikarım tərsinə gedər.\n\nAy Muxayıl, açılıbdı lala, bax,\nBad əsəndə nə çalxanır lala bax.\nMən aşiqəm, lala bax,\nDili dönməz, - lala bax,\nBir əlində qızıl gül,\nBir əlində lala, bax!\nMəni görcək necə döndü Lala bax,\nDönüb bey ilqarım tərsinə gedər.\n6 avqust 1-ci il",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.83",
+   "wikisource": {
+    "title": "Tərsinə gedər (Muxayıl Göyçəli)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=67394",
+    "revid": 67394,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-var",
+   "slug": "eli-sairov-var",
+   "exists": false,
+   "title": "Var",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Qış dolandı, budur gəldi bahar, yaz,\nAçılan güllərin gəlhagəli var.\nÇiçəklər çağırır biri-birini,\nÖtüşən bülbülün dilhadili var.\n\nGöyərər örüşlər, olar göy çəmən,\nÜstündə sehr edər qaşları kaman.\nSallanıb gələndə dağlardan duman,\nTökülən leysanın selhaseli var.\n\nƏli deyər, bu sözləri dağlara,\nİncə bellər gələr buz bulaqlara.\nBağçalar bar verər sağı-sollara,\nAl yaşıl bağların gülhagülü var.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.64",
+   "wikisource": {
+    "title": "Var (Aşıq Əli Şairov)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35232",
+    "revid": 35232,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-var",
+   "slug": "muxayil-goyceli-var",
+   "exists": false,
+   "title": "Var",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Dün sehrə vardım yeddi xanə gördüm,\nÇəm olmuş içində yeddi narı var.\nGörəndə xanəni xəyalım çaşdı,\nSanasam könlümün qəm-qübarı var.\n\nYeddi qara geyir, yeddisi ağı,\nYeddisi məclisdə gəzdirir saqı.\nYeddisi Məcnun tək dolanır dağı,\nBirinin sevgili yeddi yarı var.\n\nYeddisi Muxayılı yolda saxlayır,\nYeddisi gülür, yeddisi ağlayır.\nYeddisi həkim tək yara bağlayır,\nDördünündə qırx səkkiz bazarı var.\n1 avqust 1-cü il",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.81",
+   "wikisource": {
+    "title": "Var (Muxayıl Göyçəli)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35190",
+    "revid": 35190,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-verem",
+   "slug": "coban-mehemmed-verem",
+   "exists": false,
+   "title": "Verəm",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Dostum məndən bir əmanət istəyib,\nÜmidvaram, yaxın zamana verəm.\nİxtiyarım ola, qüdrətim çata,\nYaxşının dərdini yamana verəm.\n\nDivan olsam, nainsafam, çox nəsəm,\nİsbat olan cinayətə tək bəsəm.\nQanmazın ömründən qayçıynan kəsəm,\nGötürəm aşkara, qanana verəm.\n\nMəhəmmədəm, halal etdim qanımı,\nEşqə düşən mənim kimi yanımı?\nƏzrayıla saxladığım canımı,\nİnsafdımı, indi canana verəm?!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 41",
+   "wikisource": {
+    "title": "Verəm (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79202",
+    "revid": 79202,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-ya-sendedi-ya-mende",
+   "slug": "esed-ya-sendedi-ya-mende",
+   "exists": false,
+   "title": "Ya səndədi, ya məndə",
+   "ashiqId": "ashiq-esed",
+   "genre": "tecnis",
+   "form": "cığalı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ala gözlüm， dərdə oldum giriftar，\nDərdə dərman ya səndədi， ya məndə.\nAşıq deyər， ya məndə，\nBir sevgim var Yəməndə，\nYaşamasın bədnəzər，\nHeç görməsin yaməndə.\nDedim， məni qoyma qalım yaməndə，\nDedi， təqsir ya səndədi， ya məndə.\n\nEşq ucundan cünun oldum， ya dəli，\nGörən deyər， ya divanə， ya dəli.\nAşıq deyər， ya dəli，\nDərd cigərim ya dəli.\nŞirin candan keçərəm，\nSənə dəysə yad əli.\nDedim gözəl， sən də tutsan yad əli，\nOnda ölüm ya səndədi， ya məndə.\n\nKim görübdü mənim kimi yananı，\nNə keçirdər eşq oduna yananı.\nAşıq deyər，yananı，\nYandırmazlar yananı，\nMərd olanlar gözləyər，\nYa namusu， ya nanı.\nƏsəd kimi ar oduna yananı，\nEşq atəşi ya səndədi， ya məndə.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "\"Qərbi Azərbaycan aşıqları\" (poeziya antologiyası). Azərbaycan Aşıqlar Birliyi. Bakı, \"Zərdabi nəşr\" MMC, 2023. səh.385; ISBN 978-9952-571-42-4",
+   "wikisource": {
+    "title": "Ya səndədi, ya məndə",
+    "url": "https://az.wikisource.org/w/index.php?oldid=85792",
+    "revid": 85792,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-yazaram",
+   "slug": "coban-mehemmed-yazaram",
+   "exists": false,
+   "title": "Yazaram",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Cumlə Qarovullar, cəm əlinizdən\nMüseyib qardaşa nama yazaram.\nQoymaram aranı çox uzanmağa,\nYa səhərə, ya axşama yazaram.\n\nQarovul oğlanlar, a yaxşı canlar,\nArif olan mətləb qanar, iş anlar.\nMəni az incidin, ay müsəlmanlar,\nVallah, sizə çox şahnama yazaram.\n\nİki boyunduruq, bir də bir yaba,\nTövcükar çağırın, vursan hesaba.\nSalsanız araya qalmağal, dava,\nBir material İrvahama yazaram.\n\nQamışlı, Qılışdı, Nədirxanlılar,\nGüneypəyə, Sarıdaş - adlı-sanlılar,\nAlçalı, Göydərə, kömüryanlılar,\nİşinizi sərəncama yazaram.\n\nQaraşı seçmişəm, yaxşıdı kişi,\nİrəftar eyləyir, düz gedir işi.\nSalsanız araya qovğa, təşvişi,\nBir ərzə də Urustama yazaram.\n\nƏmrah da çox çəkir qıraq-bucağın,\nYazır camaatın odun, ocağın.\nEşitsin, öyrənsin sözümün sağın,\nGötürrəm dəftəri-xama yazaram.\n\nƏmrah ki bizinən dədə dostudu,\nBöyük gedib, qalan gədə dostudu.\nDeyəsən, mən ilə vədə dostudu,\nBu dostluğu imtahana yazaram.\n\nQurban bəyi görən hamı xoşladı,\nKamalı sərində, ağlı başdadı,\nNeçə fağır-füqəranı boşladı,\nO kişi yetişsin kama, yazaram.\n\nDəftərxanaları gətirrəm zara,\nÇağırarlar sizi, çəkərlər dara.\nMəhəmmədi çox saymayın füqəra,\nGerdə qalannızı dama yazaram.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 42-43",
+   "wikisource": {
+    "title": "Yazaram (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79204",
+    "revid": 79204,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-yeddidi",
+   "slug": "coban-mehemmed-yeddidi",
+   "exists": false,
+   "title": "Yeddidi",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "diger",
+   "form": "qıfılbənd",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Məğrurluq eyləyib, ustadam deyən,\nO hansı ağacdı, tağı yeddidi?\nO ağacda bir quş yuva salıbdı,\nÇarpaz sinəsinin dağı yeddidi.\n\nBir hikmət görmüşəm, xəyalım çaşıb,\nHuş başımdan gedib, dilim dolaşıb,\nŞahın qulluğunda bir qul əyləşib,\nBədən birdi, əl-ayağı yeddidi.\n\nBir ali məclisdə var yeddi sağı,\nDolanır, dövr edir, yox əl-ayağı.\nNə piltəsi vardır, nə də ki, yağı,\nŞölə çəkən şux çırağı yeddidi.\n\nOnun gərdişində bir azca ləng var,\nAləmə ayandı, görünür aşkar.\nBir kasa içində on beş irəng var,\nQarası yeddidi, ağı yeddidi?\n\nMəhəmməd, sözlərin de, müttəsildi,\nNə oldu, dəhnədən suyu kəsildi?\nİl uzunu ona bahar fəsildi,\nO hansı bağbandı, bağı yeddidi?",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 44",
+   "wikisource": {
+    "title": "Yeddidi (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79205",
+    "revid": 79205,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-yetismez",
+   "slug": "coban-mehemmed-yetismez",
+   "exists": false,
+   "title": "Yetişməz",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Çoxu aşıqlığın həvəsindədi,\nÇala bilməz, əli saza yetişməz.\nQışın tədarükün yayda görməyən\nBivədə qurtarar, yaza yetişməz.\n\nQurdculam deyirlər cəngi tulalar,\nQurd görəndə qorxusundan ulalar.\nToyuq qığa çəkər, quyruq bulalar,\nBəhs edər, addımı qaza yetişməz.\n\nCik-cik edər, pərvazlanar sərçələr,\nYada düşməz alıcılar, nərçələr.\nQırğı vurar, qaynağında parçalar,\nHəddən aşmayana qəza yetişməz.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 45",
+   "wikisource": {
+    "title": "Yetişməz (Çoban Məhəmməd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=79181",
+    "revid": 79181,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-yoxdu",
+   "slug": "muxayil-goyceli-yoxdu",
+   "exists": false,
+   "title": "Yoxdu",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "gerayli",
+   "form": "gəraylı",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Dərdim artıb bir dəryadı,\nDərdlərimi bilən yoxdu.\nQan ağlayır iki gözüm,\nEynim yaşın silən yoxdu.\n\nDərdimə dəva gəlmədi,\nŞad olub üzüm gülmədi.\nQırıldı cavan qalmadı,\nBir köməyə gələn yoxdu.\n\nMuxayılam, al canımı,\nKəsginən qovğa-qalımı.\nÇək qılıncı, tök qanımı,\nQanım səndən alan yoxdu.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.81",
+   "wikisource": {
+    "title": "Yoxdu (Muxayıl Göyçəli)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=49400",
+    "revid": 49400,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-coban-mehemmed-zeynalin",
+   "slug": "coban-mehemmed-zeynalin",
+   "exists": false,
+   "title": "Zeynalın",
+   "ashiqId": "ashiq-coban-mehemmed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Yanşaqda bir igid gəlib ərsəyə,\nYoxdur bərabəri, tayı Zeynalın.\nQarşısına çıxan görünmür hələ,\nQüdrətdən verilib payı Zeynalın.\n\nQamışlı kəndində atdığı güllə,\nGilas budağından saldı bir gilə.\nYazdım tərifmi, yayılsın elə,\nUcalsın qoy haqqı-sayı Zeynalın.\n\nAynalısı xub yaraşır boyuna,\nQoymaz ovu nəzərindən yayına,\nArzum budur, gələm oğul toyuna,\nŞən dolansın yazı, yayı Zeynalın.\n\nKamil səyyad oldu, sərrast kamandar,\nMurovun sərində elədi şikar.\nSeyrəngahı oldu qocaman dağlar,\nOylağıdı Meydançayı Zeynalın.\n\nMəhəmməd salacaq hər yerdə bəhsin,\nYayacaq aləmə sədasın, səsin.\nBəlaya tuş olub, zaval görməsin,\nYaxşı gəlsin ili, ayı Zeynalın!",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Çoban Məhəmməd. Şeirləri və dastanları. (Toplayıb tərtib edəni: İslam Ələsgər). Bakı, \"Nurlan\", 2009. səh. 46",
+   "wikisource": {
+    "title": "Zeynalın",
+    "url": "https://az.wikisource.org/w/index.php?oldid=95502",
+    "revid": 95502,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1937-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-idris-zernisanim",
+   "slug": "idris-zernisanim",
+   "exists": false,
+   "title": "Zərnişanım",
+   "ashiqId": "ashiq-idris",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Zərnişanım, gözlə, gözlə yolumu,\nSəndən üzülməmiş gümanım mənim.\nOğul əmanəti, qız əmanəti,\nYaxşı saxla, dinim-imanım mənim.\n\nQoyma ürəyimdə arzu pasdana,\nGöz yaşından tər yanağın isdana.\nDikilsin yoluma gözün mastana,\nİstəkli sevgili, cananım mənim.\n\nUzaqdan-uzağa sən məni dinlə,\nUcalır avazım hey pillə-pillə.\nYayınmır düşmənə atdığım güllə,\nƏyilməz ərlərdir həyanım mənim.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": null,
+   "wikisource": {
+    "title": "Zərnişanım",
+    "url": "https://az.wikisource.org/w/index.php?oldid=73999",
+    "revid": 73999,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1945-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "yalnız-vikimənbə"
+   ]
+  },
+  {
+   "id": "poem-esed-cata-cat",
+   "slug": "esed-cata-cat",
+   "exists": false,
+   "title": "Çata-çat",
+   "ashiqId": "ashiq-esed",
+   "genre": "dodaqdeymez",
+   "form": "dodaqdəyməz",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Vaxt yetişdi köç eylədin dünyadan,\nSevən ürək səni anar çata-çat.\nQurtarsan da yüz xətərdən, nalədən,\nDünya insanları sanar çata-çat.\n\nHəyata nur verir günəş şüası,\nOnunla dəyişir yerin havası,\nSevənlərin söylə nədir xətası?\nAyrı düşsə gültək solar çata-çat.\n\nSözünün olsa da əgər kəsəri,\nNəsihəti tez unudar sər-səri.\nQoru saxlaginan, can ilə səri,\nƏsəd, vaxt çatanda yanar çata-çat.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Aşıq Əsəd Rzayev. Sazın-sözün Koroğlusu. Bakı, \"Zərdabi LTD\" MMC, 2010.",
+   "wikisource": {
+    "title": "Çata-çat (Aşıq Əsəd)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=80479",
+    "revid": 80479,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-cetindi",
+   "slug": "muxayil-goyceli-cetindi",
+   "exists": false,
+   "title": "Çətindi",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ay ağalar, bir qəzadan qorxuram,\nQəfil nahaqq şərə düşmək çətindi.\nMənəm deyib dalma dərin ümmana,\nQəvvassız ümmandan keçmək çətindi.\n\nQanad bağla bu dağlardan aş, ayə,\nYaxamı çürütdü qanlı yaş, ayə.\nElə danış, elə gəlsin, xoş, ayə,\nElin nəzərindən düşmək çətindi.\n\nMuxayılam, halal qıldım qanımı,\nDost yolunda qoydum xanımanımı.\nNamurazam gəl almaynan canımı,\nNamuraz dünyadan köçmək çətindi.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.79",
+   "wikisource": {
+    "title": "Çətindi (Muxayıl Göyçəli)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=61780",
+    "revid": 61780,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-esed-uc-il-bes-il-on-bes-il",
+   "slug": "esed-uc-il-bes-il-on-bes-il",
+   "exists": false,
+   "title": "Üç il, beş il, on beş il",
+   "ashiqId": "ashiq-esed",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Yaxşı dostun mən sirrini açmaram,\nAssalar da üç il, beş il, on beş il.\nNamərd süfrəsində təam yemərəm,\nKəssələr də üç il, beş il, on beş il.\n\nNəsli əyri olan özü düz olmaz,\nMərd igidin səxavəti az olmaz,\nBivəfanın əhd-ilqarı saz olmaz,\nYoxlasan da üç il, beş il, on beş il.\n\nPaxır kəsən dəmir polad qat olmaz,\nBədəsildə nə kök, nə də zat olmaz,\nBeygir gəlib köhlən kimi at olmaz,\nBəsləsən də üç il, beş il, on beş il.\n\nUstadların nişanəsi məndədi,\nNəsihəti, dürdanəsi məndədi,\nAşıqlığın kök binası məndədi,\nSaxlayacam üç il, beş il, on beş il.\n\nƏsəd deyir elə düşsün güzarın,\nAz balıyla şirin olsun azarım,\nYar gəlsə azalar dərdim, azarım,\nGözləyəcəm üç il, beş il, on beş il.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Azərbaycan Aşıqlar Birliyi. Ustad nəfəsli saz-söz ərməğanı. “Zərdabi Nəşr” MMC nəşriyyatı. 2020",
+   "wikisource": {
+    "title": "Üç il, beş il, on beş il",
+    "url": "https://az.wikisource.org/w/index.php?oldid=81776",
+    "revid": 81776,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1951-ci ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-eli-sairov-indi",
+   "slug": "eli-sairov-indi",
+   "exists": false,
+   "title": "İndi",
+   "ashiqId": "ashiq-eli-sairov",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Öz-özünə yenə aşığam demə,\nƏl atıb dəstindən tutaram indi.\nAdını dastanda əzbər eyləmə,\nQolların gərdəndə çataram indi.\n\nGirrəm meydana mərdi-mərdana,\nSalaram könlünü xofu gümana.\nNaləni çatdırram o, Əl Osmana,\nHirsdə Rüstəm Zaldan betərəm indi.\n\nQəvvas gərək girə dərin dəryaya,\nDöndərrəm gününü ahınan-vaya.\nBaş əymərəm sənin kimi gədaya,\nƏliyəm, halını qataram indi.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.63",
+   "wikisource": {
+    "title": "İndi (Aşıq Əli Şairov)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35233",
+    "revid": 35233,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1943-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-muxayil-goyceli-indi",
+   "slug": "muxayil-goyceli-indi",
+   "exists": false,
+   "title": "İndi",
+   "ashiqId": "ashiq-muxayil-goyceli",
+   "genre": "qosma",
+   "form": "qoşma",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Ay gözəlim, - mən dərdini çəkməkdən,\nDağılıbdı huşum, zayılam indi.\nDur bircə busə ver alma yanaqdan,\nTümən əvəzinə qayılam indi.\n\nEşqinin atəşi dağıdır sərim,\nÇox da naz eyləmə, ey gözəl pərim.\nAtgınan rübəndin camalın görüm,\nO, gül camalına mayılam indi.\n\nMuxayılam, mətləbinə çatasan,\nMənim ilə xoş ixtilat qatasan.\nBaş qoyuban qolum üstə yatasan,\nDurmuşam qapında sayılam indi.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": "Araz Yaquboğlu, Daşkənd aşıqları və şairləri, Bakı, \"Nurlan\", 2008. səh.79",
+   "wikisource": {
+    "title": "İndi (Muxayıl Göyçəli)",
+    "url": "https://az.wikisource.org/w/index.php?oldid=35192",
+    "revid": 35192,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1944-cü ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "kitabla-tutuşdurulmayıb"
+   ]
+  },
+  {
+   "id": "poem-sirin-sir-indi",
+   "slug": "sirin-sir-indi",
+   "exists": false,
+   "title": "Şir indi",
+   "ashiqId": "ashiq-sirin",
+   "genre": "tecnis",
+   "form": "təcnis",
+   "text": {
+    "original": null,
+    "transcription": null,
+    "normalized": null,
+    "published": "Tablamazsan vallah bağrın çatlayar,\nDünənki çağalar olub şir indi.\nAğlın itib, yoxsa huşun azalıb?\nQoru öz canını, can ki şirindi.\n\nBoş danışma, salma cana azarı,\nYönsüz, qanmaz yolun-izin azarı.\nTökmə üzdən az abırı, az arı,\nTülkü olan bil ki, meydan şirindi.\n\nYaxşı anla kəl yanında danasan,\nDurma daha vaxt-vədəni danasan?\nGözlə bəlkə adını da danasan,\nQarşındakı ustad aşıq Şirindi.",
+    "variants": []
+   },
+   "book": null,
+   "citedByWikisource": null,
+   "wikisource": {
+    "title": "Şir indi",
+    "url": "https://az.wikisource.org/w/index.php?oldid=38801",
+    "revid": 38801,
+    "accessed": "2026-12-27"
+   },
+   "rights": "open",
+   "rightsBasis": "Müəllif 1940-cı ildə vəfat edib, 70 il keçib (115-IQ saylı Qanun, m. 25.1). İlk nəşrin ili bilinmir (m. 26.3). Dərc qərarı: layihənin sahibi, 27.12.2026",
+   "workflow": "draft",
+   "sourceStatus": "checking",
+   "isSample": false,
+   "flags": [
+    "yalnız-vikimənbə"
    ]
   }
  ]
