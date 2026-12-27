@@ -1,0 +1,884 @@
+[
+ {
+  "id": "poem-elesger-a-yaga-meni",
+  "title": "A yağa məni",
+  "genre": "tecnis",
+  "folder": "cığalı-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/cığalı-təcnislər/a-yağa-məni"
+ },
+ {
+  "id": "poem-elesger-a-yaga-yaga",
+  "title": "A yağa-yağa",
+  "genre": "dodaqdeymez",
+  "folder": "dodaqdəyməz-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dodaqdəyməz-təcnislər/a-yağa-yağa"
+ },
+ {
+  "id": "poem-elesger-a-yara-menden",
+  "title": "A yara məndən",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/a-yara-məndən"
+ },
+ {
+  "id": "poem-elesger-a-yuze-tek-tek",
+  "title": "A yüzə tək-tək",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/a-yüzə-tək-tək"
+ },
+ {
+  "id": "poem-elesger-aga",
+  "title": "Ağa",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/ağa"
+ },
+ {
+  "id": "poem-elesger-anaxanimin-kusmesi",
+  "title": "Anaxanımın küsməsi",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/anaxanımın-küsməsi"
+ },
+ {
+  "id": "poem-elesger-aparir",
+  "title": "Aparır",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/aparır"
+ },
+ {
+  "id": "poem-elesger-asiq-elesger-qarabaglilarin-yaylaginda",
+  "title": "Aşıq Ələsgər Qarabağlıların yaylağında",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/aşıq-ələsgər-qarabağlıların-yaylağında"
+ },
+ {
+  "id": "poem-elesger-asiq-elesger-yansaqda",
+  "title": "Aşıq Ələsgər Yanşaqda",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/aşıq-ələsgər-yanşaqda"
+ },
+ {
+  "id": "poem-elesger-asiq-elesgerin-siniq-seferi",
+  "title": "Aşıq Ələsgərin Şınıq səfəri",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/aşıq-ələsgərin-şınıq-səfəri"
+ },
+ {
+  "id": "poem-elesger-asiq-elesgerle-deli-ali",
+  "title": "Aşıq Ələsgərlə Dəli Alı",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/aşıq-ələsgərlə-dəli-alı"
+ },
+ {
+  "id": "poem-elesger-asiq-elesgerle-hecer-xanim",
+  "title": "Aşıq Ələsgərlə Həcər xanım",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/aşıq-ələsgərlə-həcər-xanım"
+ },
+ {
+  "id": "poem-elesger-asiq-elesgerle-sair-nagi",
+  "title": "Aşıq Ələsgərlə şair Nağı",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/aşıq-ələsgərlə-şair-nağı"
+ },
+ {
+  "id": "poem-elesger-asiq-elesgerle-semkirli-asiq-huseynin-gorusu",
+  "title": "Aşıq Ələsgərlə şəmkirli Aşıq Hüseynin görüşü",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/aşıq-ələsgərlə-şəmkirli-aşıq-hüseynin-görüşü"
+ },
+ {
+  "id": "poem-elesger-ay-aga-aga",
+  "title": "Ay ağa, ağa",
+  "genre": "dodaqdeymez",
+  "folder": "dodaqdəyməz-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dodaqdəyməz-təcnislər/ay-ağa,-ağa"
+ },
+ {
+  "id": "poem-elesger-ay-ana-ana",
+  "title": "Ay ana, ana",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/ay-ana,-ana"
+ },
+ {
+  "id": "poem-elesger-ay-eyler-qij-qij",
+  "title": "Ay eylər qıj-qıj",
+  "genre": "dodaqdeymez",
+  "folder": "dodaqdəyməz-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dodaqdəyməz-təcnislər/ay-eylər-qıj-qıj"
+ },
+ {
+  "id": "poem-elesger-ay-neden-oldu",
+  "title": "Ay nədən oldu",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/ay-nədən-oldu-bağlama-qıfılbənd"
+ },
+ {
+  "id": "poem-elesger-ay-sine-sine",
+  "title": "Ay sinə, sinə",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/ay-sinə,-sinə"
+ },
+ {
+  "id": "poem-elesger-ay-uze-uze",
+  "title": "Ay üzə, üzə",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/ay-üzə,-üzə"
+ },
+ {
+  "id": "poem-elesger-ayaga-qarqar",
+  "title": "Ayağa qarqar",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/ayağa-qarqar"
+ },
+ {
+  "id": "poem-elesger-aye-mendedi",
+  "title": "Ayə məndədi",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/ayə-məndədi"
+ },
+ {
+  "id": "poem-elesger-bahaliq",
+  "title": "Bahalıq",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/bahalıq"
+ },
+ {
+  "id": "poem-elesger-bas-endirir",
+  "title": "Baş endirir",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/baş-endirir"
+ },
+ {
+  "id": "poem-elesger-basa-bas",
+  "title": "Başa-baş",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/başa-baş"
+ },
+ {
+  "id": "poem-elesger-basa-bas-2",
+  "title": "Başa-baş",
+  "genre": "tecnis",
+  "folder": "cığalı-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/cığalı-təcnislər/başa-baş-cığalı-təcnis"
+ },
+ {
+  "id": "poem-elesger-bax-bax-dildonmez-geraylilar",
+  "title": "Bax, bax (Dildönməz gəraylılar)",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/bax,-bax-dildönməz-gəraylılar"
+ },
+ {
+  "id": "poem-elesger-baxin",
+  "title": "Baxın",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/baxın"
+ },
+ {
+  "id": "poem-elesger-besirin-molla-rehimi-vurmasi",
+  "title": "Bəşirin molla Rəhimi vurması",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/bəşirin-molla-rəhimi-vurması"
+ },
+ {
+  "id": "poem-elesger-bilesen",
+  "title": "Biləsən",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/biləsən"
+ },
+ {
+  "id": "poem-elesger-bilin-bu-dehri-dunyada-here-bir-nov-calal-ister",
+  "title": "Bilin, bu dəhri-dünyada hərə bir növ calal istər",
+  "genre": "diger",
+  "folder": "qəzəllər",
+  "url": "https://dede-alesker.com/en/şeirləri/qəzəllər/bilin,-bu-dəhri-dünyada-hərə-bir-növ-calal-istər"
+ },
+ {
+  "id": "poem-elesger-biri-sin",
+  "title": "Biri \"sin\"",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/biri-sin"
+ },
+ {
+  "id": "poem-elesger-bizden-salam-olsun-arif-olana",
+  "title": "Bizdən salam olsun arif olana",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/bizdən-salam-olsun-arif-olana"
+ },
+ {
+  "id": "poem-elesger-bu-dala-bax",
+  "title": "Bu dala, bax",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/bu-dala,-bax"
+ },
+ {
+  "id": "poem-elesger-bu-gun",
+  "title": "Bu gün",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/bu-gün"
+ },
+ {
+  "id": "poem-elesger-bu-gunleri-bir-hikmete-tus-oldum",
+  "title": "Bu günləri bir hikmətə tuş oldum",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/bu-günləri-bir-hikmətə-tuş-oldum"
+ },
+ {
+  "id": "poem-elesger-cata-cat",
+  "title": "Çata-çat",
+  "genre": "dodaqdeymez",
+  "folder": "dodaqdəyməz-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dodaqdəyməz-təcnislər/çata-çat"
+ },
+ {
+  "id": "poem-elesger-ceyran",
+  "title": "Ceyran",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/ceyran"
+ },
+ {
+  "id": "poem-elesger-d-bir-uz-bir-uz",
+  "title": "Dе bir üz, bir üz",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dе-bir-üz,-bir-üz"
+ },
+ {
+  "id": "poem-elesger-dagit-emme-ni",
+  "title": "Dağıt \"əmmə\"ni",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dağıt-əmmə-ni"
+ },
+ {
+  "id": "poem-elesger-dal-dala",
+  "title": "Dal dala",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dal-dala"
+ },
+ {
+  "id": "poem-elesger-dal-dala-2",
+  "title": "Dal-dala",
+  "genre": "tecnis",
+  "folder": "cığalı-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/cığalı-təcnislər/dal-dala"
+ },
+ {
+  "id": "poem-elesger-dalbadal",
+  "title": "Dalbadal",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/dalbadal"
+ },
+ {
+  "id": "poem-elesger-danisaq",
+  "title": "Danışaq",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/danışaq"
+ },
+ {
+  "id": "poem-elesger-deyin",
+  "title": "Deyin",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/deyin"
+ },
+ {
+  "id": "poem-elesger-deyirmanci-asiq",
+  "title": "Dəyirmançı aşıq",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/dəyirmançı-aşıq"
+ },
+ {
+  "id": "poem-elesger-dolanir",
+  "title": "Dolanır",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/dolanır-müxəmməs,-aşıq-ələsgər"
+ },
+ {
+  "id": "poem-elesger-dord-kitab-her-yana-yolu-gosterir",
+  "title": "Dörd kitab hər yana yolu göstərir",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/dörd-kitab-hər-yana-yolu-göstərir"
+ },
+ {
+  "id": "poem-elesger-dunyada",
+  "title": "Dünyada",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/dünyada-divanilər"
+ },
+ {
+  "id": "poem-elesger-dusdu-qosayarpaq-qosma",
+  "title": "Düşdü (qoşayarpaq qoşma)",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/düşdü-qoşayarpaq-qoşma"
+ },
+ {
+  "id": "poem-elesger-elesgernen-sehnebani",
+  "title": "Ələsgərnən Səhnəbanı",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/ələsgərnən-səhnəbanı"
+ },
+ {
+  "id": "poem-elesger-eleyib",
+  "title": "Eləyib",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/eləyib"
+ },
+ {
+  "id": "poem-elesger-esselatu-hest-erkan",
+  "title": "Əssəlatü həşt ərkan",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/əssəlatü-həşt-ərkan"
+ },
+ {
+  "id": "poem-elesger-geda",
+  "title": "Gəda",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/gəda"
+ },
+ {
+  "id": "poem-elesger-gelin",
+  "title": "Gəlin",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/gəlin"
+ },
+ {
+  "id": "poem-elesger-gileye",
+  "title": "Giləyə",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/giləyə"
+ },
+ {
+  "id": "poem-elesger-gozel",
+  "title": "Gözəl",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/gözəl-aşıq-ələsgər"
+ },
+ {
+  "id": "poem-elesger-gozel-2",
+  "title": "Gözəl",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/gözəl"
+ },
+ {
+  "id": "poem-elesger-gozele",
+  "title": "Gözələ",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/gözələ"
+ },
+ {
+  "id": "poem-elesger-gozle-gozle-sen",
+  "title": "Gözlə, gözlə sən",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/gözlə,-gözlə-sən"
+ },
+ {
+  "id": "poem-elesger-ha-bular-bular",
+  "title": "Ha bular, bular",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/ha-bular,-bular"
+ },
+ {
+  "id": "poem-elesger-ha-lala-cixar",
+  "title": "Ha lala çıxar",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/ha-lala-çıxar"
+ },
+ {
+  "id": "poem-elesger-hecer",
+  "title": "Həcər",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/həcər"
+ },
+ {
+  "id": "poem-elesger-hemayil-eyle",
+  "title": "Həmayıl eylə",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/həmayıl-eylə"
+ },
+ {
+  "id": "poem-elesger-kecdi",
+  "title": "Keçdi",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/keçdi"
+ },
+ {
+  "id": "poem-elesger-kecmisem",
+  "title": "Keçmişəm",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/keçmişəm"
+ },
+ {
+  "id": "poem-elesger-keklik",
+  "title": "Kəklik",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/kəklik"
+ },
+ {
+  "id": "poem-elesger-kimi",
+  "title": "Kimi",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/kimi-müxəmməs"
+ },
+ {
+  "id": "poem-elesger-malades",
+  "title": "Malades",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/malades"
+ },
+ {
+  "id": "poem-elesger-maral",
+  "title": "Maral",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/maral"
+ },
+ {
+  "id": "poem-elesger-melek",
+  "title": "Mələk",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/mələk"
+ },
+ {
+  "id": "poem-elesger-men",
+  "title": "Mən",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/mən"
+ },
+ {
+  "id": "poem-elesger-merd",
+  "title": "Mərd",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/mərd"
+ },
+ {
+  "id": "poem-elesger-narin-uz",
+  "title": "Narın üz",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/narın-üz"
+ },
+ {
+  "id": "poem-elesger-ne-yaxsi-yaxsi",
+  "title": "Nə yaxşı-yaxşı",
+  "genre": "tecnis",
+  "folder": "cığalı-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/cığalı-təcnislər/nə-yaxşı-yaxşı-cığalı-təcnis"
+ },
+ {
+  "id": "poem-elesger-ne-yaxsi-yaxsi-2",
+  "title": "Nə yaxşı-yaxşı",
+  "genre": "dodaqdeymez",
+  "folder": "dodaqdəyməz-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dodaqdəyməz-təcnislər/nə-yaxşı-yaxşı"
+ },
+ {
+  "id": "poem-elesger-nedi",
+  "title": "Nədi",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/nədi"
+ },
+ {
+  "id": "poem-elesger-nedi-adi",
+  "title": "Nədi adı",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/nədi-adı-təcnis"
+ },
+ {
+  "id": "poem-elesger-nedi-adi-2",
+  "title": "Nədi adı",
+  "genre": "dodaqdeymez",
+  "folder": "dodaqdəyməz-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dodaqdəyməz-təcnislər/nədi-adı-dodaqdəyməz-təcnis"
+ },
+ {
+  "id": "poem-elesger-neqa-ne-mindi",
+  "title": "Nəqa nə mindi",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/nəqa-nə-mindi"
+ },
+ {
+  "id": "poem-elesger-nes-agi-b-le",
+  "title": "Nəs ağı bеlə",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/nəs-ağı-bеlə"
+ },
+ {
+  "id": "poem-elesger-oldu",
+  "title": "Oldu",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/oldu"
+ },
+ {
+  "id": "poem-elesger-oldurecek-bu-qem-meni",
+  "title": "Öldürəcək bu qəm məni",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/öldürəcək-bu-qəm-məni"
+ },
+ {
+  "id": "poem-elesger-olur",
+  "title": "Olur",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/olur"
+ },
+ {
+  "id": "poem-elesger-pisik",
+  "title": "Pişik",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/pişik"
+ },
+ {
+  "id": "poem-elesger-qalx-konul-pervaz-ele-eyle-teleb-bir-seferi",
+  "title": "Qalx, könül, pərvaz elə, eylə tələb bir səfəri",
+  "genre": "diger",
+  "folder": "qəzəllər",
+  "url": "https://dede-alesker.com/en/şeirləri/qəzəllər/qalx,-könül,-pərvaz-elə,-eylə-tələb-bir-səfəri"
+ },
+ {
+  "id": "poem-elesger-qijhaqij",
+  "title": "Qıjhaqıj",
+  "genre": "dodaqdeymez",
+  "folder": "dodaqdəyməz-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dodaqdəyməz-təcnislər/qıjhaqıj"
+ },
+ {
+  "id": "poem-elesger-qoca-baxtim",
+  "title": "Qoca baxtım",
+  "genre": "dastan",
+  "folder": "dastanlar",
+  "url": "https://dede-alesker.com/en/şeirləri/dastanlar/qoca-baxtım"
+ },
+ {
+  "id": "poem-elesger-sah-dagi",
+  "title": "Şah dağı",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/şah-dağı"
+ },
+ {
+  "id": "poem-elesger-saperi",
+  "title": "Şapəri",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/şapəri"
+ },
+ {
+  "id": "poem-elesger-sari-gorende",
+  "title": "Sarı, görəndə",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/sarı,-görəndə"
+ },
+ {
+  "id": "poem-elesger-sayilam-meni",
+  "title": "Sayılam, məni",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/sayılam,-məni"
+ },
+ {
+  "id": "poem-elesger-se-qali-tez-tez",
+  "title": "Sə qalı tez-tez",
+  "genre": "dodaqdeymez",
+  "folder": "dodaqdəyməz-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/dodaqdəyməz-təcnislər/sə-qalı-tez-tez"
+ },
+ {
+  "id": "poem-elesger-sevekarda",
+  "title": "Şəvəkarda",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/şəvəkarda"
+ },
+ {
+  "id": "poem-elesger-sini-sin",
+  "title": "Sini-sin",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/sini-sin"
+ },
+ {
+  "id": "poem-elesger-sirindi",
+  "title": "Şirindi",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/şirindi"
+ },
+ {
+  "id": "poem-elesger-subhun-cagi-bir-hikmete-tus-oldum",
+  "title": "Sübhün çağı bir hikmətə tuş oldum",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/sübhün-çağı-bir-hikmətə-tuş-oldum"
+ },
+ {
+  "id": "poem-elesger-tellerin",
+  "title": "Tellərin",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/tellərin"
+ },
+ {
+  "id": "poem-elesger-telli",
+  "title": "Telli",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/telli"
+ },
+ {
+  "id": "poem-elesger-tokuldu",
+  "title": "Töküldü",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/töküldü"
+ },
+ {
+  "id": "poem-elesger-ureyimde",
+  "title": "Ürəyimdə",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/ürəyimdə"
+ },
+ {
+  "id": "poem-elesger-uzhauz",
+  "title": "Üzhaüz",
+  "genre": "tecnis",
+  "folder": "cığalı-təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/cığalı-təcnislər/üzhaüz"
+ },
+ {
+  "id": "poem-elesger-uzun-burume",
+  "title": "Üzün bürümə",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/üzün-bürümə"
+ },
+ {
+  "id": "poem-elesger-uzun-menden-niye-dondu",
+  "title": "Üzün məndən niyə döndü",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/üzün-məndən-niyə-döndü"
+ },
+ {
+  "id": "poem-elesger-vardir",
+  "title": "Vardır",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/vardır"
+ },
+ {
+  "id": "poem-elesger-variymis",
+  "title": "Varıymış",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/varıymış"
+ },
+ {
+  "id": "poem-elesger-verir",
+  "title": "Verir",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/verir"
+ },
+ {
+  "id": "poem-elesger-xirdaca-qiz",
+  "title": "Xırdaca qız",
+  "genre": "diger",
+  "folder": "müxəmməslər",
+  "url": "https://dede-alesker.com/en/şeirləri/müxəmməslər/xırdaca-qız"
+ },
+ {
+  "id": "poem-elesger-xos-geldin-qedem-qoyub-asta-asta",
+  "title": "Xoş gəldin (Qədəm qoyub asta-asta)",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/xoş-gəldin-qədəm-qoyub-asta-asta"
+ },
+ {
+  "id": "poem-elesger-ya-eli",
+  "title": "Ya Əli",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/ya-əli"
+ },
+ {
+  "id": "poem-elesger-yalvariram",
+  "title": "Yalvarıram",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/yalvarıram"
+ },
+ {
+  "id": "poem-elesger-yandirir",
+  "title": "Yandırır",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yandırır"
+ },
+ {
+  "id": "poem-elesger-yaradar-meni",
+  "title": "Yaradar məni",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/yaradar-məni"
+ },
+ {
+  "id": "poem-elesger-yasildi-yasil",
+  "title": "Yaşıldı, yaşıl",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yaşıldı,-yaşıl"
+ },
+ {
+  "id": "poem-elesger-yavas-get",
+  "title": "Yavaş get",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yavaş-get"
+ },
+ {
+  "id": "poem-elesger-yaxsi-hormet-ile-temiz-ad-ile",
+  "title": "Yaxşı hörmət ilə, təmiz ad ilə",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yaxşı-hörmət-ilə,-təmiz-ad-ilə"
+ },
+ {
+  "id": "poem-elesger-yaxsidi",
+  "title": "Yaxşıdı",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yaxşıdı-2"
+ },
+ {
+  "id": "poem-elesger-yaxsidi-2",
+  "title": "Yaxşıdı",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yaxşıdı"
+ },
+ {
+  "id": "poem-elesger-yaylaq-gozeller-seyrangahisan",
+  "title": "Yaylaq (Gözəllər seyrangahısan)",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/yaylaq-gözəllər-seyrangahısan"
+ },
+ {
+  "id": "poem-elesger-yaylaq-konlum-qaranqus-tek-ucub-qoynuna",
+  "title": "Yaylaq (Könlüm qaranquş tək uçub qoynuna)",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yaylaq-könlüm-qaranquş-tək-uçub-qoynuna"
+ },
+ {
+  "id": "poem-elesger-yaziq",
+  "title": "Yazıq",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yazıq"
+ },
+ {
+  "id": "poem-elesger-yaziq-emme-ni",
+  "title": "Yazıq \"əmmə\"ni",
+  "genre": "tecnis",
+  "folder": "təcnislər",
+  "url": "https://dede-alesker.com/en/şeirləri/təcnislər/yazıq-əmmə-ni"
+ },
+ {
+  "id": "poem-elesger-yeridi",
+  "title": "Yeridi",
+  "genre": "gerayli",
+  "folder": "gəraylılar",
+  "url": "https://dede-alesker.com/en/şeirləri/gəraylılar/yeridi"
+ },
+ {
+  "id": "poem-elesger-yeter",
+  "title": "Yetər",
+  "genre": "diger",
+  "folder": "bağlamalar",
+  "url": "https://dede-alesker.com/en/şeirləri/bağlamalar/yetər"
+ },
+ {
+  "id": "poem-elesger-yetmedi",
+  "title": "Yetmədi",
+  "genre": "qosma",
+  "folder": "qoşmalar",
+  "url": "https://dede-alesker.com/en/şeirləri/qoşmalar/yetmədi"
+ },
+ {
+  "id": "poem-elesger-yukum",
+  "title": "Yüküm",
+  "genre": "divani",
+  "folder": "divanilər",
+  "url": "https://dede-alesker.com/en/şeirləri/divanilər/yüküm"
+ }
+]
