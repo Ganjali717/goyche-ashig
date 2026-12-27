@@ -54,12 +54,31 @@ def coord(e):
     return {"lat": round(v["latitude"], 5), "lon": round(v["longitude"], 5)}
 
 
+# The centre town of each district, from its article (looked up 27.12.2026,
+# revision in the address). The mahal has none: neither article nor Wikidata
+# gives one for it.
+CENTRES = {
+    "asagi-qaranliq": ("Martuni (Ermənistan)", 8683764, 40.14, 45.30639),
+    "basarkecer": ("Basarkeçər rayonu", 9236880, 40.18056, 45.72),
+    "cemberek": ("Çəmbərək", 8789383, 40.59306, 45.35722),
+    "kever": ("Kəvər (şəhər)", 8683763, 40.36667, 45.13333),
+    "yelenovka": ("Sevan (Ermənistan)", 8196869, 40.555, 44.95361),
+}
+
+
+def centre(rk):
+    title, rev, lat, lon = CENTRES[rk]
+    return {"coord": {"lat": lat, "lon": lon},
+            "coordSource": f"https://az.wikipedia.org/w/index.php?title={title.replace(' ', '_')}&oldid={rev}",
+            "coordOf": "rayonun mərkəzi"}
+
+
 places = {}
 for rk, (name, modern, _) in RAYONS.items():
     places["place-" + rk] = {"id": "place-" + rk, "slug": rk, "name": name, "level": "rayon", "parentId": "place-goyce",
                              "historicalName": name.replace(" rayonu", ""), "modernName": modern,
                              "isSample": False, "sourceStatus": "checking", "rights": "open", "workflow": "draft",
-                             "_research": {"basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb"}}
+                             "_research": {"basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb", **centre(rk)}}
 
 for t in L["villages"]:
     w = open(os.path.join(HERE, "raw", f"{t}.wiki"), encoding="utf-8").read()

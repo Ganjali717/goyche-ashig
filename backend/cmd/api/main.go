@@ -105,10 +105,13 @@ func run(args []string) error {
 		}
 		return errors.New(usage)
 	case "research":
-		if len(args) == 0 || args[0] != "sources" {
-			return errors.New(usage)
+		if len(args) > 0 && args[0] == "sources" {
+			return researchSources(ctx, cfg, os.Stdout, args[1:])
 		}
-		return researchSources(ctx, cfg, os.Stdout, args[1:])
+		if len(args) > 0 && args[0] == "coordinates" {
+			return researchCoordinates(ctx, cfg, os.Stdout, args[1:])
+		}
+		return errors.New(usage)
 	case "content":
 		if len(args) == 0 || args[0] != "ready" || len(args) > 2 || (len(args) == 2 && args[1] != "--dry-run") {
 			return errors.New(usage)

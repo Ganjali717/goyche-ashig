@@ -61,9 +61,10 @@ func TestEveryRecordNamesItsSource(t *testing.T) {
 	}{
 		// The article of the village, in the revision that was read.
 		{domain.KindPlace, "place-abdalagali", []string{"src-wiki-abdalagali"}},
-		// A district rests on the article of the mahal, a village known
+		// A district rests on the article of the mahal and its point on that
+		// of its centre town, a village known
 		// only from the list of 1829–1832 on the list and that article.
-		{domain.KindPlace, "place-kever", []string{"src-wiki-goyce-mahali"}},
+		{domain.KindPlace, "place-kever", []string{"src-wiki-goyce-mahali", "src-wiki-kever-seher"}},
 		{domain.KindPlace, "place-adatepe", []string{"src-i-sopen-1829-1832-ci-iller-kameral-siyahiyaalinmasi", "src-wiki-goyce-mahali"}},
 		{domain.KindHava, "hava-goyce-qaytagi", []string{dictionaryID}},
 		// A work known from the references of an article: that article.

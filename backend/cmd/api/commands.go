@@ -45,6 +45,9 @@ const usage = `usage:
                       give the imported items that have no source the one the packages name (default: the
                       packages under /research); --dry-run only prints the table; a second run changes
                       nothing (DATABASE_URL; development and staging only)
+  api research coordinates [--dry-run] [DIR...]
+                      give the imported places that have no coordinates the ones of the packages, with
+                      their source; the same rules as «research sources»
   api content ready [--dry-run]
                       print how many items of each kind may be published and what the others miss; it
                       never publishes, with or without the flag (DATABASE_URL)

@@ -27,7 +27,13 @@
     "rights": "open",
     "workflow": "draft",
     "_research": {
-      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb"
+      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb",
+      "coord": {
+        "lat": 40.14,
+        "lon": 45.30639
+      },
+      "coordSource": "https://az.wikipedia.org/w/index.php?title=Martuni_(Ermənistan)&oldid=8683764",
+      "coordOf": "rayonun mərkəzi"
     }
   },
   {
@@ -43,7 +49,13 @@
     "rights": "open",
     "workflow": "draft",
     "_research": {
-      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb"
+      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb",
+      "coord": {
+        "lat": 40.18056,
+        "lon": 45.72
+      },
+      "coordSource": "https://az.wikipedia.org/w/index.php?title=Basarkeçər_rayonu&oldid=9236880",
+      "coordOf": "rayonun mərkəzi"
     }
   },
   {
@@ -59,7 +71,13 @@
     "rights": "open",
     "workflow": "draft",
     "_research": {
-      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb"
+      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb",
+      "coord": {
+        "lat": 40.59306,
+        "lon": 45.35722
+      },
+      "coordSource": "https://az.wikipedia.org/w/index.php?title=Çəmbərək&oldid=8789383",
+      "coordOf": "rayonun mərkəzi"
     }
   },
   {
@@ -75,7 +93,13 @@
     "rights": "open",
     "workflow": "draft",
     "_research": {
-      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb"
+      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb",
+      "coord": {
+        "lat": 40.36667,
+        "lon": 45.13333
+      },
+      "coordSource": "https://az.wikipedia.org/w/index.php?title=Kəvər_(şəhər)&oldid=8683763",
+      "coordOf": "rayonun mərkəzi"
     }
   },
   {
@@ -91,7 +115,13 @@
     "rights": "open",
     "workflow": "draft",
     "_research": {
-      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb"
+      "basis": "Göyçə mahalı (az.wikipedia): sovet dövründə 5 rayona bölünüb",
+      "coord": {
+        "lat": 40.555,
+        "lon": 44.95361
+      },
+      "coordSource": "https://az.wikipedia.org/w/index.php?title=Sevan_(Ermənistan)&oldid=8196869",
+      "coordOf": "rayonun mərkəzi"
     }
   },
   {

@@ -97,7 +97,7 @@ Hər material jurnala yazılır. Birdən geri qaytarmaq olmur: səhv dərc oluna
 
 ![Materiallar siyahısı](screens/guide/materiallar.webp)
 
-**Materiallar** bölməsində növü seçin, ad, mətn və ya ünvanla axtarın, statusa, məsula və mənbəyə görə süzün. **Mənbəsiz** düyməsi mənbəsi göstərilməyən materialları göstərir.
+**Materiallar** bölməsində növü seçin, ad, mətn və ya ünvanla axtarın, statusa, məsula və mənbəyə görə süzün. **Mənbəsiz** düyməsi mənbəsi, **Müəllifsiz** düyməsi (yalnız nəşrlərdə) müəllifi göstərilməyənləri tapır.
 
 ### İxrac: siyahını fayl kimi yükləmək
 
@@ -107,14 +107,14 @@ Hər siyahının yuxarısında **İxrac** düyməsi var: CSV, Excel və ya PDF s
 
 ## 4. Hər növ üçün nə lazımdır
 
-Dərc üçün hamısına **Hüquq** seçilməlidir. **Mənbə** məsləhətdir: onsuz da dərc etmək olar, amma saytda «Mənbə göstərilməyib» yazılacaq. Mənbəni əlavə edəndə yazı özü itir. Mənbənin özü də dərc olunmalıdır, yoxsa saytda görünmür.
+Dərc üçün hamısına **Hüquq** seçilməlidir. **Mənbə** məsləhətdir: onsuz da dərc etmək olar, amma saytda «Mənbə göstərilməyib» yazılacaq. Mənbəni əlavə edəndə yazı özü itir. Mənbənin özü də dərc olunmalıdır, yoxsa saytda görünmür. Nəşrin **müəllifi** ilə də belədir: yazılmasa, saytda «Müəllif göstərilməyib» görünür.
 
 | Növ | Dərc üçün mütləq | Məsləhət |
 |---|---|---|
 | Aşıq | Görünən ad | Rol, dövr, doğulduğu yer, tərcümeyi-hal, portret |
 | Hava | Ad | Qrup, kök, ölçü, şeir forması, təsvir |
 | Şeir | Başlıq, mətn, müəllif | Janr, mövzu |
-| Nəşr | Başlıq, tip, müəlliflər | İl, xülasə |
+| Nəşr | Başlıq, tip | Müəlliflər, il, xülasə |
 | Media | Başlıq, fayl və ya YouTube | Müəllif, lisenziya, yazılma tarixi |
 | Xəbər | Başlıq, tarix (və ya «Naməlum»), mətn | Şəkil, qısa giriş |
 | Məkan | Ad, səviyyə, koordinatlar | Aid olduğu yer, şəkil |
@@ -361,7 +361,7 @@ Tərcümə yoxdursa, ziyarətçi azərbaycanca mətni görür. Şeirlərin mətn
 | «Şifrəni unutmusunuz?» məktubu gəlmir | Ünvan Cloudflare-də təsdiqlənməyib | [Komanda](#9-komanda), 2-ci addım. Təcili lazımdırsa: **⋯** → **Parolu sıfırla** |
 | 6 rəqəmli kod qəbul olunmur | Telefonun saatı düz deyil | Saatı avtomatik qurun, yeni kodu yazın |
 | Hesab bir müddət bağlandı | Parol və ya kod dəfələrlə səhv yazılıb | Bir az gözləyin, sonra yenidən yoxlayın |
-| **Dərc et** işləmir | Nəsə çatmır | **Dərc üçün siyahı**ya baxın: ən çox hüquq, müəllif və ya koordinat çatmır |
+| **Dərc et** işləmir | Nəsə çatmır | **Dərc üçün siyahı**ya baxın: ən çox hüquq, şeirin mətni və ya məkanın koordinatı çatmır |
 | Dəyişiklik saytda görünmür | Sayt cavabı 30 saniyə yadda saxlayır, ya da material dərc olunmayıb | Bir dəqiqə gözləyin, səhifəni yeniləyin, statusa baxın |
 | Şəkil və ya PDF «Yoxlanılır» yazır | Antivirus yoxlayır | 5–10 dəqiqə gözləyin. Bir saatdan çox çəkirsə, tərtibatçıya yazın |
 | «xəta — faylı yenidən yükləyin» | Fayl korlanıb və ya növü uyğun deyil | Faylı bir daha yükləyin |

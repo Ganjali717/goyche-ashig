@@ -226,11 +226,99 @@ func TestNoSourceFilter(t *testing.T) {
 	pool := fresh(t, store.Dataset{})
 	d := packages(t)
 	d.Havas[0].SourceIDs, d.Pages[0].SourceIDs = nil, nil
+	nameless := 0
+	for _, p := range d.Publications {
+		if len(p.Authors) == 0 {
+			nameless++
+		}
+	}
 	if _, err := postgres.Import(ctx, pool, d); err != nil {
 		t.Fatal(err)
 	}
 	page, err := postgres.NewCMS(pool).List(ctx, cms.ListParams{Source: cms.FilterNone, Kinds: cms.EditableKinds, Limit: 100})
 	if err != nil || len(page.Items) != 1 || page.Items[0].ID != d.Havas[0].ID {
 		t.Errorf("%v: %d items, counts %v", err, len(page.Items), page.Counts)
+	}
+	// «Müəllifsiz» lists the publications without an author, and only them;
+	// they are ready to be published all the same.
+	page, err = postgres.NewCMS(pool).List(ctx, cms.ListParams{NoAuthor: true, Kinds: cms.EditableKinds, Limit: 200})
+	if err != nil || nameless == 0 || len(page.Counts) != 1 || page.Counts[domain.KindPublication] != nameless {
+		t.Errorf("%v: counts %v, want %d publications", err, page.Counts, nameless)
+	}
+	for _, it := range page.Items {
+		if it.Kind != domain.KindPublication || len(it.MissingRequired) != 0 || !slices.Contains(it.MissingRecommended, "authors") {
+			t.Errorf("%s: %v, %v", it.ID, it.MissingRequired, it.MissingRecommended)
+		}
+	}
+	kinds, err := cms.ReadyKinds(ctx, postgres.NewCMS(pool))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, k := range kinds {
+		if k.Kind == domain.KindPublication && (k.Ready != len(d.Publications) || k.NoAuthor != nameless) {
+			t.Errorf("publications %+v", k)
+		}
+	}
+}
+
+// The districts of an older import get their points once, with the source;
+// what an editor entered or took off stays, and the next import agrees.
+func TestFillCoordinates(t *testing.T) {
+	ctx := context.Background()
+	pool := fresh(t, store.Dataset{})
+	old := packages(t)
+	for i := range old.Places {
+		if p := &old.Places[i]; p.Level == domain.LevelRayon {
+			p.Lat, p.Lon, p.SourceIDs = nil, nil, p.SourceIDs[:1]
+		}
+	}
+	old.Sources = slices.DeleteFunc(old.Sources, func(s domain.Source) bool { return s.ID == "src-wiki-kever-seher" })
+	if _, err := postgres.Import(ctx, pool, old); err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range []string{
+		`UPDATE places SET lat = 40.1, lon = 45.1 WHERE id = 'place-yelenovka'`,
+		`INSERT INTO item_versions (kind,id,n,action,actor_email,saved_at,doc) VALUES ('place','place-cemberek',1,'item_updated','e@test.az',now(),'{"fields":{"lat":40.5,"lon":45.3}}')`,
+		`INSERT INTO item_versions (kind,id,n,action,actor_email,saved_at,doc) VALUES ('place','place-kever',1,'item_updated','e@test.az',now(),'{"fields":{"lat":null}}')`,
+		`UPDATE items SET workflow = 'published' WHERE kind = 'place' AND id = 'place-kever'`,
+	} {
+		if _, err := pool.Exec(ctx, q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	fill := func() (int, research.CoordinateReport) {
+		t.Helper()
+		l, err := postgres.New(pool).Places().List(ctx, store.Query{Visibility: store.AllStates})
+		if err != nil {
+			t.Fatal(err)
+		}
+		add, points, rep, err := research.PlanCoordinates(ctx, packages(t), l.Items, postgres.Lookup{Pool: pool})
+		if err != nil {
+			t.Fatal(err)
+		}
+		n, err := postgres.FillCoordinates(ctx, pool, add, points, time.Now())
+		if err != nil || n != len(points) {
+			t.Fatalf("%v: %d of %d", err, n, len(points))
+		}
+		return n, rep
+	}
+	n, rep := fill()
+	if n != 3 || rep.Total != 132 || len(rep.Left[research.WhyCoordinatesRemoved]) != 1 || !slices.Contains(rep.Left[research.WhyNoCoordinates], "Göyçə") {
+		t.Errorf("%d filled, %+v", n, rep)
+	}
+	for sql, want := range map[string]int{
+		`SELECT count(*) FROM places WHERE id = 'place-kever' AND lat = 40.36667 AND lon = 45.13333`:                                                     1,
+		`SELECT count(*) FROM items WHERE id = 'place-kever' AND workflow = 'published' AND source_ids = '{src-wiki-goyce-mahali,src-wiki-kever-seher}'`: 1,
+		`SELECT count(*) FROM sources WHERE id = 'src-wiki-kever-seher' AND url LIKE '%oldid=8683763'`:                                                   1,
+		`SELECT count(*) FROM places WHERE id = 'place-yelenovka' AND lat = 40.1`:                                                                        1,
+		`SELECT count(*) FROM places WHERE id IN ('place-cemberek', 'place-goyce') AND lat IS NULL`:                                                      2,
+		`SELECT count(*) FROM audit_log WHERE action = 'coordinates_filled'`:                                                                             3,
+	} {
+		if got := count(t, pool, sql); got != want {
+			t.Errorf("%s = %d, want %d", sql, got, want)
+		}
+	}
+	if n, _ = fill(); n != 0 {
+		t.Errorf("the second run filled %d", n)
 	}
 }

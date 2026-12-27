@@ -626,7 +626,7 @@ export const ru: Partial<Messages> = {
   'library.field': 'Область',
   'library.rights': 'Права',
   'library.authors': 'Автор(ы)',
-  'library.authorsUnknown': 'Автор неизвестен',
+  'library.noAuthor': 'Автор не указан',
   'library.year': 'Год',
   'library.abstract': 'Аннотация',
   'library.abstractPending': 'Научная редакция готовит аннотацию.',

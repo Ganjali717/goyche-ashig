@@ -13,19 +13,19 @@ Bu siyahı kod işi deyil: məzmuna redaksiya qərar verir. Siyahı saytın 27.1
 |---|---|---|---|
 | Aşıq | 42 | **42** | — |
 | Hava | 23 | **23** | — |
-| Məkan | 132 | **89** | 43-də koordinat |
-| Nəşr | 526 | **221** | 305-də müəllif |
+| Məkan | 132 | **94** | 38-də koordinat |
+| Nəşr | 526 | **526** | — (305-i müəllifsiz) |
 | Şeir | 126 | 0 | mətn |
 | Səhifə | 2 | **2** | — |
 | Tarixi fotoşəkil | 27 | **27** | — |
 
 Bir növün hazır materiallarını birdən dərc etmək üçün: **Materiallar** → **Dərcə hazır olanlar** → növün yanında **Siyahı** → siyahıya baxın, istəmədiyinizi çıxarın → **Hamısını dərc et**. Materialların mənbələri də onlarla birlikdə dərc olunur.
 
-**Əvvəlcə 6 məkan.** «Göyçə» mahalının və 5 rayonun (Aşağı Qaranlıq, Basarkeçər, Çəmbərək, Kəvər, Yelenovka) koordinatı yoxdur, ona görə dərc olunmurlar. Onlarsız kəndlərin səhifəsində rayon görünməyəcək. **Materiallar** → **Məkanlar** bölməsində enini və uzunluğunu yazın.
+**Koordinat.** 5 rayonun nöqtəsi 27.12.2026-da Vikipediyadan əlavə olunub: rayon mərkəzinin yeri. Koordinatı olmayan 38 məkan qalıb: 37 kənd (4-cü iş) və **«Göyçə» mahalı**. Mahalın koordinatı nə Vikipediyada, nə də Wikidata-da var, ona görə uydurulmayıb. Dərc olunan kəndlərin hamısının səhifəsində rayonu görünür.
+
+**Müəllifi olmayan nəşrlər: 305.** Dərc oluna bilərlər, saytda «Müəllif göstərilməyib» yazılır. Siyahı: **Materiallar** → **Nəşrlər** → **Müəllifsiz** düyməsi. Müəllifi əlavə edəndə qeyd özü itir.
 
 **Mənbəsi olmayan materiallar.** Mənbə artıq dərcə mane olmur, amma saytda «Mənbə göstərilməyib» yazılır. Yığılmış materialların hamısının mənbəsi məlumatda var idi və əlavə olunub. Mənbəsiz qalanlar: **2** («Ruhani» və «Urfani» yazıları, 6-cı iş). Siyahını istədiyiniz vaxt görmək üçün: **Materiallar** → **Mənbəsiz** düyməsi. Mənbəni əlavə edəndə qeyd özü itir.
-
-> **Diqqət:** «Ruhani» və «Urfani»nin hüququ həll olunmayıb, amma panel onları hazır sayır, çünki **Hüquq** sahəsində «Açıq giriş» yazılıb. Medianı birdən dərc etməzdən əvvəl ikisinə də «İcazə gözləyir» seçin və ya siyahıda işarələrini götürün.
 
 Avtomatik əlavə olunan mənbə materialın **haradan götürüldüyünü** göstərir: çox vaxt Vikipediya məqaləsi, kitabxana siyahısı və ya saytdır. Çap mənbəsi tapsanız, onu da əlavə edin.
 
@@ -36,7 +36,7 @@ Avtomatik əlavə olunan mənbə materialın **haradan götürüldüyünü** gö
 | 3 | Kəndlər: təkrar adlar, eyni koordinat, ad səhvi | 5 cüt, 2 cüt, 1 | Materiallar → Məkan | #234 |
 | 4 | Kəndlər: koordinat yoxdur | 37 | Materiallar → Məkan | #234 |
 | 5 | «Tarixi fotoşəkillər»: mövzu və imza | 27 şəkil | cədvəli tərtibatçıya göndərin | #233 |
-| 6 | «Ruhani» və «Urfani» yazılarının hüququ | 2 | Media | #235 |
+| 6 | «Ruhani» və «Urfani»: ifaçı, tip, mənbə, lisenziya | 2 | Media | #235 |
 | 7 | İşləməyən xarici keçidlər | 18 | Materiallar → Nəşr | #242 |
 | 8 | Mətni olmayan şeirlər | 126 başlıq | Materiallar → Şeir | #223 |
 | 9 | Hava ilə aşıq arasında mənbəsiz əlaqə | 7 | Materiallar → Hava | #222 |
@@ -130,7 +130,7 @@ Eyni ad həmişə eyni əsər demək deyil: məzmunu yoxlayın.
 ## 2. Müəllif və il (#232)
 
 - Müəllifi yazılmayan: **305** nəşr. İli yazılmayan: **75** nəşr.
-- Tam siyahını paneldən yükləyin: **Materiallar** → **Nəşr** → **İxrac** → Excel. Müəllif və il sütunu boş olan sətirlərə baxın.
+- Müəllifsizlər: **Materiallar** → **Nəşrlər** → **Müəllifsiz**; oradan da **İxrac** → Excel. İl üçün bütün nəşrləri yükləyin və il sütunu boş olan sətirlərə baxın.
 - Əvvəlcə kitabları düzəldin: ziyarətçi onları daha çox axtarır.
 
 İli olmayan kitablar:
@@ -204,17 +204,14 @@ Bu şəkillər **hələ paneldə redaktə olunmur**. Aşağıdakı cədvəlin ya
 
 ## 6. «Ruhani» və «Urfani» yazıları (#235)
 
-Hər ikisində hüquq «Açıq giriş» göstərilib, amma lisenziya və mənbə yazılmayıb. İkisi də radioda hamı üçün səslənir.
+Lisenziya və mənbə yazılmayıb. İkisi də radioda hamı üçün səslənir.
 
 | Yazı | Nə çatmır |
 |---|---|
 | «Ruhani» (`/media/ruhani`) | ifaçı, tip, mənbə, lisenziya |
 | «Urfani - Fezail Miskinli» (`/media/urfani-fezail-miskinli`) | tip, mənbə, lisenziya; adda «Fəzail» olmalıdır |
 
-- İcazə **varsa**: **Müəllif**, **Lisenziya**, **Mənbə keçidi** və **Tip** sahələrini doldurun.
-- İcazə **yoxdursa və ya bilinmirsə**: **Hüquq** sahəsini dəyişin, «Açıq giriş» qalmasın. Yazı radiodan özü çıxacaq.
-
-**Bu qərar sayt açılmazdan əvvəl lazımdır.**
+Hüquq portalın sahibindədir, «Açıq giriş» qalır (27.12.2026). Qalan iş: **Müəllif**, **Lisenziya**, **Mənbə** və **Tip** sahələrini doldurun.
 
 ## 7. İşləməyən keçidlər (#242)
 

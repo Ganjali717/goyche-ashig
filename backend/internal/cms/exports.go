@@ -166,6 +166,9 @@ func (s *Service) exportList(ctx context.Context, p Principal, name string, q ur
 		if lp.NoText {
 			is(&l, "filter.text", say("filter.noText"))
 		}
+		if lp.NoAuthor {
+			is(&l, "filter.author", say("filter.noAuthor"))
+		}
 		is(&l, "filter.search", quoted(lp.Text))
 		if lp.ByTitle {
 			l.filter = append(l.filter, say("export.sort"))

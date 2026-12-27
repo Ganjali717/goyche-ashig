@@ -649,7 +649,7 @@ export const az = {
   'library.field': 'Sahə',
   'library.rights': 'Hüquqi statusu',
   'library.authors': 'Müəllif(lər)',
-  'library.authorsUnknown': 'Müəllif məlum deyil',
+  'library.noAuthor': 'Müəllif göstərilməyib',
   'library.year': 'İl',
   'library.abstract': 'Xülasə',
   'library.abstractPending': 'Xülasə elmi redaksiya tərəfindən hazırlanır.',

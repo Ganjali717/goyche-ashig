@@ -20,7 +20,7 @@ interface ReadyKind {
   missing: Record<string, number>;
 }
 interface ReadyList {
-  items: { id: string; title: string; workflow: Workflow; noSource: boolean }[];
+  items: { id: string; title: string; workflow: Workflow; noSource: boolean; noAuthor: boolean }[];
   sources: number;
 }
 interface Result {
@@ -154,7 +154,7 @@ export function ReadyDialog({ kind: first, onClose }: { kind: string; onClose: (
                       <span>{x.title}</span>
                     </label>
                     {x.workflow !== 'draft' && <span className={`cms-status ${x.workflow}`}>{t(`cms.wf.${x.workflow}`)}</span>}
-                    {x.noSource && <small>{t('cms.side.noSource')}</small>}
+                    {(x.noAuthor || x.noSource) && <small>{[x.noAuthor && t('cms.side.noAuthor'), x.noSource && t('cms.side.noSource')].filter(Boolean).join(' · ')}</small>}
                   </li>
                 ))}
               </ul>

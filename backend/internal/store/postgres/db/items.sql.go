@@ -10,6 +10,33 @@ import (
 	"time"
 )
 
+const addItemSource = `-- name: AddItemSource :one
+UPDATE items SET source_ids = CASE WHEN $1::text = ANY (source_ids) THEN source_ids ELSE array_append(source_ids, $1::text) END,
+                 updated_at = $2, rev = rev + 1
+WHERE kind = $3 AND id = $4
+RETURNING source_ids
+`
+
+type AddItemSourceParams struct {
+	Source    string
+	UpdatedAt time.Time
+	Kind      string
+	ID        string
+}
+
+// Adds one source unless the item has it, and marks the item as changed.
+func (q *Queries) AddItemSource(ctx context.Context, arg AddItemSourceParams) ([]string, error) {
+	row := q.db.QueryRow(ctx, addItemSource,
+		arg.Source,
+		arg.UpdatedAt,
+		arg.Kind,
+		arg.ID,
+	)
+	var source_ids []string
+	err := row.Scan(&source_ids)
+	return source_ids, err
+}
+
 const bumpItemRev = `-- name: BumpItemRev :exec
 UPDATE items SET rev = rev + 1 WHERE kind = $1 AND id = $2
 `
@@ -298,6 +325,25 @@ func (q *Queries) FacetCounts(ctx context.Context, arg FacetCountsParams) ([]Fac
 		return nil, err
 	}
 	return items, nil
+}
+
+const fillPlaceCoordinates = `-- name: FillPlaceCoordinates :execrows
+UPDATE places SET lat = $1, lon = $2 WHERE id = $3 AND lat IS NULL AND lon IS NULL
+`
+
+type FillPlaceCoordinatesParams struct {
+	Lat *float64
+	Lon *float64
+	ID  string
+}
+
+// Only a place that still has none: what an editor entered stays.
+func (q *Queries) FillPlaceCoordinates(ctx context.Context, arg FillPlaceCoordinatesParams) (int64, error) {
+	result, err := q.db.Exec(ctx, fillPlaceCoordinates, arg.Lat, arg.Lon, arg.ID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const insertItemField = `-- name: InsertItemField :exec
@@ -705,6 +751,33 @@ func (q *Queries) Neighbours(ctx context.Context, arg NeighboursParams) (Neighbo
 	var i NeighboursRow
 	err := row.Scan(&i.Total, &i.PrevID, &i.NextID)
 	return i, err
+}
+
+const placesOnceOnMap = `-- name: PlacesOnceOnMap :many
+SELECT DISTINCT v.id FROM item_versions v
+WHERE v.kind = 'place' AND jsonb_typeof(v.doc #> '{fields,lat}') = 'number'
+`
+
+// For `api research coordinates`: the places an editor took the coordinates
+// off. An older version of them has a latitude.
+func (q *Queries) PlacesOnceOnMap(ctx context.Context) ([]string, error) {
+	rows, err := q.db.Query(ctx, placesOnceOnMap)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []string{}
+	for rows.Next() {
+		var id string
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const sampleItems = `-- name: SampleItems :many

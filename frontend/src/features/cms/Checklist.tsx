@@ -21,7 +21,9 @@ export function Checklist({ readiness: r }: { readiness: Readiness }) {
     </li>
   );
   const noSource = r.missingRecommended.includes('sources');
-  const recommended = r.missingRecommended.filter((n) => n !== 'sources');
+  // The authors are asked of a publication only.
+  const noAuthor = r.missingRecommended.includes('authors');
+  const recommended = r.missingRecommended.filter((n) => n !== 'sources' && n !== 'authors');
   return (
     <section className="cms-check" aria-label={t('cms.check.title')}>
       {r.missingRequired.length === 0 ? <p className="ok"><Icon of={Check} size={16} side="before" />{t('cms.check.ready')}</p> : <p>{t('cms.check.required')}</p>}
@@ -36,13 +38,20 @@ export function Checklist({ readiness: r }: { readiness: Readiness }) {
           </li>
         )}
       </ul>
-      {noSource && (
-        <div className="note" role="note">
-          <b>{t('cms.check.noSource')}</b>
-          <p>{t('cms.check.noSourceHint')}</p>
-          <button type="button" className="cms-btn" onClick={() => { goTo('sources'); }}>{t('cms.check.addSource')}</button>
-        </div>
-      )}
+      {noAuthor && <Said what="Author" field="authors" />}
+      {noSource && <Said what="Source" field="sources" />}
     </section>
+  );
+}
+
+/** What does not block, but the page of the site says aloud. */
+function Said({ what, field }: { what: 'Author' | 'Source'; field: string }) {
+  const { t } = useI18n();
+  return (
+    <div className="note" role="note">
+      <b>{t(`cms.check.no${what}`)}</b>
+      <p>{t(`cms.check.no${what}Hint`)}</p>
+      <button type="button" className="cms-btn" onClick={() => { goTo(field); }}>{t(`cms.check.add${what}`)}</button>
+    </div>
   );
 }

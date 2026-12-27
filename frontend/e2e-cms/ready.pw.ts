@@ -73,6 +73,30 @@ test('all that is ready goes out at once, after the list is confirmed', async ()
   await expect(page.getByText('Hazır materiallar birlikdə dərc olundu').first()).toBeVisible();
 });
 
+test('a publication without an author is marked, found by its filter and published with the rest', async () => {
+  await page.goto('/cms/material?kind=publication');
+  await page.getByRole('button', { name: 'Müəllifsiz', exact: true }).click();
+  await expect(page).toHaveURL(/author=none/);
+  await expect(page.getByRole('link', { name: 'Müəllifsiz sınaq kitabı' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Müəllifli sınaq kitabı' })).toHaveCount(0);
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null))));
+  await shot(page, 's38-muellifsiz-siyahi');
+  await page.getByRole('link', { name: 'Müəllifsiz sınaq kitabı' }).click();
+  const note = page.getByRole('note').filter({ hasText: 'Müəllif göstərilməyib' });
+  await expect(note).toContainText('Nəşr dərc oluna bilər');
+  await shot(page, 's38-muellifsiz-redaktor');
+  await note.getByRole('button', { name: 'Müəllif əlavə et' }).click();
+  await expect(page.locator('[data-field=authors] :focus')).toHaveCount(1);
+  await page.goto('/cms/material?kind=publication');
+  await page.getByRole('button', { name: 'Dərcə hazır olanlar' }).click();
+  const box = page.getByRole('dialog');
+  await expect(box.getByRole('listitem').filter({ hasText: 'Müəllifsiz sınaq kitabı' })).toContainText('müəllifsiz');
+  await box.getByRole('button', { name: /^Hamısını dərc et/ }).click();
+  await expect(box.getByText(/^\d+ material dərc olundu\.$/)).toBeVisible();
+  const book = (await (await page.request.get('/api/v1/publications/e2e-muellifsiz')).json()) as { isDraft?: boolean };
+  expect(book.isDraft ?? false).toBe(false);
+});
+
 for (const width of [1440, 390]) {
   test(`the pages say where the record is from, or that it is not said (${width} px)`, async ({ browser }) => {
     const visitor = await (await browser.newContext({ viewport: { width, height: 1000 } })).newPage();
@@ -91,6 +115,25 @@ for (const width of [1440, 390]) {
     await shot(visitor, `s37-menbesiz-${String(width)}`);
     await visitor.goto('/en/yer/e2e-menbesiz');
     await expect(sources.getByRole('note')).toHaveText('No source is given');
+    await visitor.context().close();
+  });
+}
+
+for (const width of [1440, 390]) {
+  test(`the page of a publication says that no author is given (${String(width)} px)`, async ({ browser }) => {
+    const visitor = await (await browser.newContext({ viewport: { width, height: 1000 } })).newPage();
+    await visitor.goto('/kitabxana/e2e-muellifsiz');
+    await expect(visitor.locator('.phead-lead')).toContainText('Müəllif göstərilməyib');
+    await visitor.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null))));
+    expect((await new AxeBuilder({ page: visitor }).include('article').analyze()).violations).toEqual([]);
+    await shot(visitor, `s38-muellifsiz-${String(width)}`);
+    await visitor.goto('/en/kitabxana/e2e-muellifsiz');
+    await expect(visitor.locator('.phead-lead')).toContainText('No author is given');
+    await visitor.goto('/ru/kitabxana/e2e-muellifsiz');
+    await expect(visitor.locator('.phead-lead')).toContainText('Автор не указан');
+    await visitor.goto('/kitabxana/e2e-muellifli');
+    await expect(visitor.locator('.phead-lead')).toContainText('Sınaq M.');
+    await expect(visitor.getByText('Müəllif göstərilməyib')).toHaveCount(0);
     await visitor.context().close();
   });
 }

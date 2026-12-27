@@ -12,7 +12,8 @@ import (
 // ones block publishing; both count in the percentage. Every item also needs
 // decided rights. A source is asked for (except of sources and pages) but
 // does not block: some of the heritage has none, and its page says so (the
-// owner, 27.12). Check adds both. The tie of a tune to an ashiq still needs
+// owner, 27.12). Check adds both. The same goes for the authors of a
+// publication: many records of the lists name none. The tie of a tune to an ashiq still needs
 // its source (domain.Relation.Unsourced).
 type rule struct{ required, recommended []string }
 
@@ -21,7 +22,7 @@ var rules = map[domain.Kind]rule{
 	domain.KindAshiq:       {[]string{"displayName"}, []string{"role", "period", "placeId", "genres", "birthYear", "bio", "image"}},
 	domain.KindHava:        {[]string{"name"}, []string{"group", "mode", "meter", "origin", "description", "tuning", "poemForm", "region"}},
 	domain.KindPoem:        {[]string{"title", "text", "ashiqId"}, []string{"genre", "topic"}},
-	domain.KindPublication: {[]string{"title", "type", "authors"}, []string{"year", "field", "abstract"}},
+	domain.KindPublication: {[]string{"title", "type"}, []string{"authors", "year", "field", "abstract"}},
 	domain.KindMedia:       {[]string{"title", "file"}, []string{"type", "author", "license", "recordedAt"}},
 	domain.KindNotation:    {[]string{"title", "havaId"}, []string{"note"}},
 	domain.KindPlace:       {[]string{"name", "level", "lat", "lon"}, []string{"parentId", "image"}},

@@ -78,6 +78,8 @@ type ListParams struct {
 	Source   string // a source status, "any" (has sources) or "none"
 	Tag      string
 	NoText   bool // only poems of which the text is still to be entered
+	// NoAuthor: only publications that name no author.
+	NoAuthor bool
 	Text     string
 	ByTitle  bool // default: newest change first
 	After    *ListCursor
@@ -111,7 +113,7 @@ type ItemPage struct {
 // and saved views use one format).
 func ListParamsOf(q url.Values) ListParams {
 	return ListParams{Kind: domain.Kind(q.Get("kind")), Workflow: domain.Workflow(q.Get("workflow")), Assignee: q.Get("assignee"),
-		Source: q.Get("source"), Tag: q.Get("tag"), NoText: q.Get("text") == "none", Text: q.Get("q"), ByTitle: q.Get("sort") == "title"}
+		Source: q.Get("source"), Tag: q.Get("tag"), NoText: q.Get("text") == "none", NoAuthor: q.Get("author") == "none", Text: q.Get("q"), ByTitle: q.Get("sort") == "title"}
 }
 
 var uuidRe = regexp.MustCompile(`^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$`)
