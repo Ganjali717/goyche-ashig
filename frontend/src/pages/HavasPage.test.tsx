@@ -2,7 +2,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { havaCard, havaDetail, page } from '../test/fixtures';
+import { ashiqCard, havaCard, havaDetail, page } from '../test/fixtures';
 import { mockApi } from '../test/mockApi';
 import { renderWithApp } from '../test/render';
 import { HavaPage } from './HavaPage';
@@ -30,6 +30,17 @@ describe('HavasPage', () => {
     expect(rows).toHaveLength(3);
     expect(within(rows[1] as HTMLElement).getByText('Audio, Not')).toBeTruthy();
     expect(within(rows[2] as HTMLElement).getByText('Qrup məlum deyil')).toBeTruthy();
+  });
+
+  it('names a performer who is past the first hundred ashiqs (#38)', async () => {
+    mockApi({
+      ...names,
+      '/ashiqs?limit=100': page(Array.from({ length: 100 }, (_, i) => ashiqCard(`asiq-${String(i)}`, `Aşıq ${String(i)}`)), { nextCursor: 'c1' }),
+      '/ashiqs?limit=100&cursor=c1': page([ashiqCard('numune-asiq-1', 'Aşıq Yüz Birinci')]),
+      '/havas?limit=24': list,
+    });
+    renderWithApp(<HavasPage />, { route: '/havalar' });
+    expect(await screen.findByRole('button', { name: /Aşıq Yüz Birinci/ })).toBeTruthy();
   });
 
   it('shows empty and error states', async () => {
