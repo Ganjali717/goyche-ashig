@@ -40,7 +40,9 @@ async function open(page: Page, path: string) {
 const map = (page: Page) => page.locator('.goyce-map');
 const ready = async (page: Page) => {
   await map(page).scrollIntoViewIfNeeded();
-  await expect(map(page)).toHaveAttribute('data-state', 'open', { timeout: 30_000 });
+  // A phone has the picture first (#236).
+  const phone = (page.viewportSize()?.width ?? 0) < 600;
+  await expect(map(page)).toHaveAttribute('data-state', phone ? 'still' : 'open', { timeout: 30_000 });
   await page.waitForTimeout(700);
 };
 
@@ -95,11 +97,25 @@ for (const width of [1440, 390]) {
     expect(await apart(page)).toBeGreaterThan(5);
     await page.mouse.move(2, 2);
     await shot(page, `s13-map-home-${String(width)}`);
+    const live = () => files.filter((f) => /maplibre|\/view-/.test(f)).length;
+    if (width === 390) expect(live(), 'no WebGL map on a phone before a touch').toBe(0);
 
     await page.getByRole('button', { name: /^Noradüz/ }).click();
     const card = page.locator('.goyce-map-card');
     await expect(card).toContainText('Noradüz');
     await expect(card).toContainText('indi: Noratus · 1 aşıq');
+    if (width === 390) {
+      expect(live(), 'a village is chosen on the picture').toBe(0);
+      const where = () => page.getByRole('button', { name: /^Ağkilsə/ }).boundingBox();
+      const before = await where();
+      await map(page).click({ position: { x: 12, y: 200 } });
+      await expect(map(page)).toHaveAttribute('data-state', 'open', { timeout: 30_000 });
+      await still(page);
+      const after = await where();
+      // The live map stands exactly where the picture was.
+      expect(Math.hypot((after?.x ?? 0) - (before?.x ?? 99), (after?.y ?? 0) - (before?.y ?? 99))).toBeLessThan(1.5);
+      expect(live()).toBeGreaterThan(0);
+    }
     // Closer, step by step: names are apart at every zoom.
     for (let i = 0; i < 4; i++) {
       await page.getByRole('button', { name: 'Yaxınlaşdır' }).click();
@@ -156,6 +172,35 @@ test('the page of a village opens on it', async ({ page }) => {
   await apart(page);
   await shot(page, 's13-map-kend-1440');
 });
+
+test('the page of a village on a phone: the picture up close, «+» opens the live map closer', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const { bad } = await open(page, '/yer/agkilse');
+  await ready(page);
+  await expect(map(page).getByRole('button', { name: /^Zod/ })).toBeVisible();
+  await apart(page);
+  await shot(page, 's13-map-kend-390');
+  const far = async () => {
+    const [a, b] = await Promise.all([/^Zod/, /^Ağkilsə/].map((name) => map(page).getByRole('button', { name }).boundingBox()));
+    return Math.hypot((a?.x ?? 0) - (b?.x ?? 0), (a?.y ?? 0) - (b?.y ?? 0));
+  };
+  const before = await far();
+  await page.getByRole('button', { name: 'Yaxınlaşdır' }).click();
+  await expect(map(page)).toHaveAttribute('data-state', 'open', { timeout: 30_000 });
+  await still(page);
+  expect(await far()).toBeGreaterThan(before * 1.8);
+  expect(bad.filter((b) => !b.includes('404'))).toEqual([]);
+});
+
+for (const mode of ['contrast', 'dark']) {
+  test(`the picture of the map in vision mode ${mode}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript((x) => { localStorage.setItem('gorme', JSON.stringify({ colour: x })); }, mode);
+    await open(page, '/goyce');
+    await ready(page);
+    await shot(page, `s13-map-${mode}-390`);
+  });
+}
 
 for (const mode of ['contrast', 'dark']) {
   test(`vision mode ${mode}`, async ({ page }) => {
