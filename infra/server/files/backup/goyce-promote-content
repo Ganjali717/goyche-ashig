@@ -27,6 +27,7 @@
 #   transaction. Idempotent while prod is untouched: a re-run replaces the same set.
 # Managed by infra/server/modules/90-backup.sh.
 set -euo pipefail
+cd /     # sudo keeps the caller's cwd (e.g. /home/ganjali), unreadable to find/docker
 DRY=0 MEDIA=1
 for a in "$@"; do case "$a" in --dry-run) DRY=1 ;; --no-media) MEDIA=0 ;; *) echo "usage: goyce-promote-content [--dry-run] [--no-media]" >&2; exit 2 ;; esac; done
 [[ $EUID == 0 ]] || { echo "run with sudo" >&2; exit 2; }

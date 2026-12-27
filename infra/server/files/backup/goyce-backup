@@ -23,6 +23,7 @@
 # Results: /var/lib/goyce-backup/{prod,staging,offsite,masters,verify}.last
 # Managed by infra/server/modules/90-backup.sh.
 set -euo pipefail
+cd /     # sudo keeps the caller's cwd (e.g. /home/ganjali), unreadable to find/docker
 CMD=${1:-}
 CONF=/etc/goyce/backup.env
 STATE=/var/lib/goyce-backup

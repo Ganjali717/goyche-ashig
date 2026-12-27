@@ -171,6 +171,8 @@ curl -s https://staging.goycheashig.az/api/v1/config        # {"turnstileSiteKey
 - Деплой не начинается, если свободно меньше 3 ГБ. Сначала он пробует убрать старые образы, а если места всё равно мало, останавливается с ошибкой «disk almost full … Run: sudo /usr/local/sbin/goyce-disk-check».
 - Каждый день в 02:40 UTC `goyce-disk-check.timer` делает ту же уборку и проверяет `df`. Если занято больше 80 %: строка `DISK WARNING` в `goyce-backup status`, предупреждение в журнале (`journalctl -t goyce-disk-check`), юнит в `systemctl --failed`. Письма нет: Worker почты отправляет только три подписанных письма CMS, другой текст он по замыслу не принимает.
 
+**Caddyfile edge** лежит в `/etc/goyce/edge/Caddyfile` (владелец deploy), а не в каталоге релиза: каталоги релизов удаляет уборка. Файл обновляет `goyce-edge apply` при деплое prod (до первого prod — при деплое staging) из Caddyfile этого релиза. Новый файл сначала проверяется (`caddy validate`). Только при изменении Caddy пересоздаётся: перерыв ≈ 0,3 с, cloudflared повторяет запрос. Если файл с ошибкой, остаётся старый. Проверка edge: `ssh goyce-prod sudo -u deploy /usr/local/sbin/goyce-edge check`. Уборка не трогает каталог, который смонтирован в контейнер, и не падает на файлах root (deploy их пропускает, ночной запуск от root удаляет).
+
 **Посмотреть:**
 ```bash
 ssh goyce-prod 'df -h /; sudo docker system df; sudo /usr/local/sbin/goyce-backup status | grep disk'

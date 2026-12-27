@@ -2,11 +2,20 @@
 # Fake docker for the module test (goyce-image-gc): state in $FAKE_DOCKER
 #   images      repo|tag|digest|id   (one image per line, like `docker image ls`)
 #   containers  <container-id> <image-id>
+#   mounts      <container-id> <bind-mount source>   (optional)
 set -euo pipefail
 S=${FAKE_DOCKER:?}
 case "$1 ${2:-}" in
   "ps -aq") cut -d' ' -f1 "$S/containers" ;;
-  "inspect --format") shift 3; for c in "$@"; do awk -v c="$c" '$1==c {print $2}' "$S/containers"; done ;;
+  "inspect --format")
+    t=$3; shift 3
+    for c in "$@"; do
+      if [[ "$t" == *Mounts* ]]; then
+        awk -v c="$c" '$1==c {printf "%s ", $2} END {print ""}' "$S/mounts" 2>/dev/null || echo
+      else
+        awk -v c="$c" '$1==c {print $2}' "$S/containers"
+      fi
+    done ;;
   "image ls") cat "$S/images" ;;
   "image rm")
     ref=$3

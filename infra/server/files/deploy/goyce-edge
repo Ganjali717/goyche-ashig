@@ -1,0 +1,116 @@
+#!/bin/bash
+# The edge Caddy (one for both environments) with its Caddyfile in a fixed place,
+# /etc/goyce/edge/Caddyfile, not in a release dir: release dirs are removed by
+# goyce-image-gc, and a bind mount whose source is gone breaks Caddy at its next
+# restart (EM 27.12).
+#   goyce-edge apply <release-dir>  # goyce-deploy: this release's Caddyfile → fixed place; Caddy up
+#                                   # (recreated only when the Caddyfile or the compose config changed)
+#   goyce-edge start <release-dir>  # goyce-deploy (staging while prod is live): start Caddy if absent,
+#                                   # the fixed file stays as prod set it
+#   goyce-edge migrate              # once (module 80-deploy): seed the fixed file from what Caddy
+#                                   # serves now, recreate only Caddy, check
+#   goyce-edge check                # 127.0.0.1:8080: health, prod and staging answers and headers
+#   goyce-edge config [<release>]   # the compose config Caddy would get (tests)
+# Runs as deploy (goyce-deploy) or root (bootstrap). Managed by infra/server/modules/80-deploy.sh.
+# log() never fails, so "test && log || bad" is a safe if-then-else here.
+# shellcheck disable=SC2015
+set -euo pipefail
+cd /
+DIR=${GOYCE_EDGE_DIR:-/etc/goyce/edge}   # override: tests only
+FILE=$DIR/Caddyfile
+REPO=${GOYCE_REPO_DIR:-/opt/goyce/repo}
+log() { printf '[goyce-edge] %s\n' "$*"; }
+die() { printf '[goyce-edge] ERROR: %s\n' "$*" >&2; exit 1; }
+
+edge() { # edge <dir-with-infra/compose/edge.yml> args…
+  EDGE_CADDYFILE=$FILE docker compose -p goyce-edge -f "$1/infra/compose/edge.yml" "${@:2}"
+}
+# The newest edge.yml that knows EDGE_CADDYFILE: the release's own, or the repo's.
+compose_dir() {
+  if [[ -n "${1:-}" ]] && grep -q 'EDGE_CADDYFILE' "$1/infra/compose/edge.yml" 2>/dev/null; then echo "$1"; else echo "$REPO"; fi
+}
+put_file() { # put_file <source>: returns 0 when the fixed file changed
+  [[ -f "$1" ]] || die "no Caddyfile at $1"
+  if [[ -f "$FILE" ]] && cmp -s "$1" "$FILE"; then return 1; fi
+  # In place (same inode): a running Caddy keeps reading this very file.
+  cat "$1" > "$FILE.new" && chmod 644 "$FILE.new"
+  if [[ -f "$FILE" ]]; then cat "$FILE.new" > "$FILE"; rm -f "$FILE.new"; else mv "$FILE.new" "$FILE"; fi
+  return 0
+}
+mount_source() { # source of /etc/caddy/Caddyfile in the running Caddy, if any
+  local id; id=$(docker ps -q --filter label=com.docker.compose.project=goyce-edge --filter label=com.docker.compose.service=caddy | head -1)
+  [[ -n "$id" ]] || return 0
+  docker inspect --format '{{range .Mounts}}{{if eq .Destination "/etc/caddy/Caddyfile"}}{{.Source}}{{end}}{{end}}' "$id"
+}
+
+check() {
+  local ok=1 h code
+  for _ in $(seq 20); do curl -fsS -o /dev/null http://127.0.0.1:8080/__caddy_health 2>/dev/null && break; sleep 1; done
+  hdrs() { curl -sS -o /dev/null -D - -H "Host: $1" "http://127.0.0.1:8080${2:-/}" | tr -d '\r'; }
+  host() { sed -n "s/^$1=//p" /etc/goyce/edge.env 2>/dev/null; }
+  local prod staging; prod=$(host PROD_HOST); staging=$(host STAGING_HOST)
+  curl -fsS -o /dev/null http://127.0.0.1:8080/__caddy_health && log "health: ok" || { log "health: FAILED"; ok=0; }
+  if [[ -n "$prod" ]]; then
+    h=$(hdrs "$prod"); code=$(awk 'NR==1 {print $2}' <<<"$h")
+    if [[ "$code" =~ ^(200|301|302|304)$ || ( "$code" == 502 && ! -f /opt/goyce/deploy/prod/current ) ]]; then log "prod $prod: $code"; else log "prod $prod: $code — FAILED"; ok=0; fi
+    grep -qi '^strict-transport-security:' <<<"$h" && log "prod: HSTS ok" || { log "prod: no HSTS — FAILED"; ok=0; }
+    grep -qi '^x-content-type-options: nosniff' <<<"$h" && log "prod: nosniff ok" || { log "prod: no nosniff — FAILED"; ok=0; }
+  fi
+  if [[ -n "$staging" ]]; then
+    h=$(hdrs "$staging"); code=$(awk 'NR==1 {print $2}' <<<"$h")
+    [[ "$code" =~ ^(200|301|302|304|401)$ ]] && log "staging $staging: $code" || { log "staging $staging: $code — FAILED"; ok=0; }
+    grep -qi '^x-robots-tag: noindex' <<<"$h" && log "staging: noindex ok" || { log "staging: no noindex — FAILED"; ok=0; }
+  fi
+  code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: x.example' http://127.0.0.1:8080/)
+  [[ "$code" == 404 ]] && log "foreign host: 404 ok" || { log "foreign host: $code — FAILED"; ok=0; }
+  (( ok )) || die "edge check failed"
+}
+
+case "${1:-}" in
+  apply)
+    rel=${2:?release dir}
+    [[ -d "$DIR" ]] || die "$DIR missing — run: sudo bootstrap.sh 80-deploy"
+    cdir=$(compose_dir "$rel")
+    new=$rel/infra/caddy/Caddyfile
+    if ! cmp -s "$new" "$FILE" 2>/dev/null; then
+      # A broken Caddyfile must not replace a working one: validate it first.
+      EDGE_CADDYFILE=$new docker compose -p goyce-edge-validate -f "$cdir/infra/compose/edge.yml" run --rm --no-deps -T caddy \
+        caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null 2>"$DIR/.validate.err" \
+        || { cat "$DIR/.validate.err" >&2; die "Caddyfile of ${rel##*/} is invalid — Caddy keeps the old one"; }
+    fi
+    changed=0; if put_file "$new"; then changed=1; log "Caddyfile updated from ${rel##*/}"; fi
+    if (( changed )) && [[ -n "$(edge "$cdir" ps -q caddy 2>/dev/null)" ]]; then
+      edge "$cdir" up -d --pull missing --force-recreate caddy   # new config needs a fresh start
+    else
+      edge "$cdir" up -d --pull missing caddy
+    fi
+    ;;
+  start)
+    rel=${2:?release dir}
+    [[ -d "$DIR" ]] || die "$DIR missing — run: sudo bootstrap.sh 80-deploy"
+    [[ -f "$FILE" ]] || { put_file "$rel/infra/caddy/Caddyfile" || true; }
+    edge "$(compose_dir "$rel")" up -d --pull missing caddy
+    ;;
+  migrate)
+    [[ -d "$DIR" ]] || die "$DIR missing"
+    src=$(mount_source)
+    if [[ "$src" == "$FILE" ]]; then log "Caddy already mounts $FILE"; exit 0; fi
+    if [[ ! -f "$FILE" ]]; then
+      # What Caddy serves now (a real file), else the live prod release, else the repo.
+      seed=""
+      for c in "$src" "/opt/goyce/deploy/releases/$(sed -n 's/^sha=//p' /opt/goyce/deploy/prod/current 2>/dev/null)/infra/caddy/Caddyfile" "$REPO/infra/caddy/Caddyfile"; do
+        if [[ -n "$c" && -f "$c" ]]; then seed=$c; break; fi
+      done
+      [[ -n "$seed" ]] || die "no Caddyfile to start from"
+      put_file "$seed" || true
+      log "seeded $FILE from $seed"
+    fi
+    if [[ -z "$src" ]]; then log "Caddy is not running — goyce-deploy will start it with $FILE"; exit 0; fi
+    log "recreating Caddy only (was: $src)"
+    edge "$(compose_dir "")" up -d --no-deps --force-recreate caddy
+    check
+    ;;
+  check) check ;;
+  config) edge "$(compose_dir "${2:-}")" config ;;
+  *) echo "usage: goyce-edge apply|start <release-dir> | migrate | check | config [<release-dir>]" >&2; exit 2 ;;
+esac
