@@ -1,20 +1,46 @@
 # Sahibin bələdçisi
 
-Saytı kodsuz idarə etmək üçün. Hər bölmədə nə edəcəyiniz sıra ilə yazılıb.
+Saytı kodsuz idarə etmək üçün. Hər bölmədə nə edəcəyiniz sıra ilə yazılıb. Şəkillərdəki materiallar nümunədir.
 
-Admin panelin ünvanı: saytın ünvanı + `/cms`. Səhifələrin adı bu mətndə panelin solundakı menyuda olduğu kimidir.
+**Panelin ünvanı:** `https://goycheashig.az/cms`. Səhifələrin adı bu mətndə panelin solundakı menyuda olduğu kimidir.
 
-**Mündəricat:** [Giriş](#1-giriş) · [Lövhə](#2-lövhə) · [Material əlavə etmək](#3-material-əlavə-etmək) · [Növlər](#4-hər-növ-üçün-nə-lazımdır) · [Media](#5-fayllar-və-youtube) · [Səhifələr](#6-səhifələri-qurmaq) · [Menyu](#7-menyu-və-futer) · [Rənglər](#8-rənglər-və-şriftlər) · [Komanda](#9-komanda) · [Bərpa](#10-səhvi-geri-almaq) · [Müraciətlər](#11-müraciətlər) · [Tərcümə](#12-tərcümə) · [Ayarlar](#13-ayarlar) · [Nə mümkün deyil](#14-paneldən-nə-etmək-olmur)
+**Mündəricat:** [Giriş](#1-giriş) · [Lövhə](#2-lövhə) · [Material əlavə etmək](#3-material-əlavə-etmək) · [Növlər](#4-hər-növ-üçün-nə-lazımdır) · [Media və hüquq](#5-fayllar-youtube-və-hüquq) · [Səhifələr](#6-səhifələri-qurmaq) · [Menyu](#7-menyu-və-futer) · [Rənglər](#8-rənglər-və-şriftlər) · [Komanda](#9-komanda) · [Səhvi geri almaq](#10-səhvi-geri-almaq) · [Müraciətlər](#11-müraciətlər) · [Tərcümə](#12-tərcümə) · [Ayarlar](#13-ayarlar) · [Həftənin aşığı](#14-həftənin-aşığı) · [Şəcərə](#15-şəcərə) · [Problem olanda](#16-problem-olanda) · [Nə mümkün deyil](#17-paneldən-nə-etmək-olmur)
+
+**Hər gün nə etməli:** Lövhəyə baxın → Müraciətlərə cavab verin → hazır materialı dərc edin. **Ayda bir dəfə:** Komandada artıq işləməyən redaktorun hesabını bağlayın, tərtibatçıdan ehtiyat nüsxələrin yoxlanıldığını soruşun.
 
 ## 1. Giriş
 
+Panelin iki qapısı var. Birincisi Cloudflare-in qapısıdır, ikincisi panelin özünün.
+
+**Birinci qapı: Cloudflare**
+
+1. `/cms` ünvanını açın. Cloudflare səhifəsi e-poçtunuzu soruşacaq.
+2. E-poçta gələn kodu yazın. Kod yalnız siyahıya salınmış ünvanlara gəlir ([Komanda](#9-komanda)).
+3. Bu qapı 24 saat açıq qalır.
+
+**İkinci qapı: panel**
+
 ![Giriş səhifəsi](screens/guide/giris.webp)
 
-1. `/cms` ünvanını açın, e-poçt və parolu yazın, **Davam et** düyməsini basın.
-2. Telefondakı təsdiqləmə tətbiqindən (Google Authenticator və ya oxşarı) 6 rəqəmi yazın.
+1. E-poçt və parolu yazın, **Davam et** düyməsini basın.
+2. Telefondakı təsdiqləmə tətbiqindən (Google Authenticator, Aegis və ya oxşarı) 6 rəqəmi yazın.
 3. **Daxil ol** düyməsini basın.
 
-İki addımlı giriş hamı üçün məcburidir, onu söndürmək olmur. Telefonu dəyişəndə baş administrator yeni keçid verir ([Komanda](#9-komanda)).
+![Təsdiq kodu](screens/guide/kod.webp)
+
+İki mərhələli giriş hamı üçün məcburidir, onu söndürmək olmur.
+
+### Parolu unutmusunuzsa
+
+1. Giriş səhifəsində **Şifrəni unutmusunuz?** basın və e-poçtunuzu yazın.
+2. Məktubdakı **Yeni parol qoy** düyməsini basın. Keçid 30 dəqiqə və bir dəfə işləyir.
+3. Yeni parolu (ən azı 12 simvol) və telefondakı kodu yazın.
+
+![Yeni parol məktubu](screens/guide/mektub.webp)
+
+![Yeni parol səhifəsi](screens/guide/yeni-parol.webp)
+
+Parol dəyişəndə digər cihazlardan çıxış edilir, sizə də bu barədə məktub gəlir. Məktub gəlmirsə, [Problem olanda](#16-problem-olanda) bölməsinə baxın.
 
 ## 2. Lövhə
 
@@ -50,8 +76,19 @@ Kartı sürükləyib növbəti mərhələyə atın. Səhv etdinizsə, **Geri al*
 - Qaralama özü yadda saxlanılır. **Dərc olunmuş** material isə yalnız **Yadda saxla** düyməsi ilə dəyişir və dəyişiklik dərhal saytda görünür.
 - Tarix bilinmirsə, **Naməlum** işarəsini qoyun. Uydurma tarix yazmayın.
 - Materialı sonra dərc etmək üçün onu təsdiqləyin və **Vaxta görə dərc et** seçin.
+- **Çoxunu birdən:** **Materiallar** siyahısında sətirləri seçin və statusu dəyişin (bir dəfəyə 200-ə qədər). Nəsə çatmayan material dərc olunmur, panel səbəbini yazır.
 
-### Siyahını fayl kimi yükləmək
+![Dərc vaxtı](screens/guide/derc-vaxti.webp)
+
+### Material tapmaq
+
+![Materiallar siyahısı](screens/guide/materiallar.webp)
+
+**Materiallar** bölməsində növü seçin, ad, mətn və ya ünvanla axtarın, statusa, məsula və mənbəyə görə süzün.
+
+### İxrac: siyahını fayl kimi yükləmək
+
+![İxrac menyusu](screens/guide/ixrac.webp)
 
 Hər siyahının yuxarısında **İxrac** düyməsi var: CSV, Excel və ya PDF seçin. Faylda ekranda gördüyünüz sətirlər olur: süzgəc, axtarış və sıra saxlanılır, bütün səhifələr daxildir. Bir neçə sətir seçmisinizsə, yalnız onları yükləyə bilərsiniz.
 
@@ -80,7 +117,7 @@ Dərc üçün hamısına **Hüquq** seçilməlidir. Mənbə və Səhifədən ba�
 - **Aşıqla hava arasında əlaqə** yalnız mənbə ilə göstərilir.
 - **Şeirin mətni** yazdığınız kimi, sətir-sətir qalır.
 
-## 5. Fayllar və YouTube
+## 5. Fayllar, YouTube və hüquq
 
 ![Media kitabxanası](screens/guide/media.webp)
 
@@ -95,14 +132,26 @@ Dərc üçün hamısına **Hüquq** seçilməlidir. Mənbə və Səhifədən ba�
 
 **Şəkil:** materialda **Kitabxanadan seç** və ya faylı atın. Şəklin üstünə basmaq əsas nöqtəni, sürükləmək kəsimi seçir. Faylın özü dəyişmir. **Şəklin təsviri** sahəsini mütləq doldurun: görməyənlər üçündür.
 
+### Hüquq: faylı kim görür
+
+Faylın kimə açıq olduğunu **Hüquq** sahəsi həll edir. Əmin deyilsinizsə, «Açıq giriş» seçməyin.
+
+| Hüquq | Ziyarətçi nə görür |
+|---|---|
+| Açıq giriş | Hər şeyi: baxır, dinləyir, yükləyir |
+| Yalnız portal daxilində | Saytda baxır və dinləyir, yükləmir |
+| Məhdud giriş, Xülasə açıq, Yalnız biblioqrafik qeyd, İcazə gözləyir, Hüquq sahibi məlum deyil | Yalnız təsviri, faylı yox |
+
+«Açıq giriş» seçəndə **Müəllif**, **Lisenziya** və **Mənbə keçidi** sahələrini də doldurun: kim icazə verib, haradan götürülüb. Hüququ sonra dəyişsəniz, fayl saytdan özü çıxır.
+
 ### Kitab və məqalənin PDF-i
 
 Nəşrin redaktorunda **PDF (tam mətn)** sahəsinə faylı atın (100 MB-a qədər) və ya kitabxanadan seçin. Fayl virusa yoxlanılır, üz qabığı birinci səhifədən yaranır.
 
 Kim oxuya bilər, nəşrin **Hüquq** sahəsi həll edir:
 
-- «Açıq» — saytda oxunur və yüklənir;
-- «Yalnız portalda» — saytda oxunur, yüklənmir;
+- «Açıq giriş» — saytda oxunur və yüklənir;
+- «Yalnız portal daxilində» — saytda oxunur, yüklənmir;
 - qalanlarında yalnız təsvir və biblioqrafiya görünür, fayl heç kimə verilmir.
 
 Aşığın öz kitabıdırsa, əlaqələrdə **Müəllif (aşıq)**, kitab aşıq haqqındadırsa, **Haqqında olan aşıqlar** seçin.
@@ -135,12 +184,13 @@ Aşığın öz kitabıdırsa, əlaqələrdə **Müəllif (aşıq)**, kitab aşı
 
 ![Görünüş və rənglər](screens/guide/tema.webp)
 
-**Sayt** → **Görünüş və rənglər**.
+**Sayt** → **Görünüş və rənglər**. Yalnız baş administratora açıqdır.
 
 1. Hazır palitra seçin və ya ayrı-ayrı rəngləri dəyişin.
 2. Sağda sayt yeni rənglərlə göstərilir.
 3. **Kontrast yoxlanışı** qırmızı işarə verirsə, mətn çətin oxunur. Sistem belə rəngləri dərc etmir.
 4. **Dərc et**.
+5. Xoşunuza gəlmədisə: **Versiyalar** → əvvəlki versiya, ya da **Standarta qaytar**.
 
 ## 9. Komanda
 
@@ -153,22 +203,36 @@ Aşığın öz kitabıdırsa, əlaqələrdə **Müəllif (aşıq)**, kitab aşı
 | Məzmun redaktoru | Yaratmaq, yoxlamaya göndərmək, müraciətlər |
 | Media arxivçisi | Yalnız fayllar |
 
-**Yeni redaktor:**
+### Yeni redaktor əlavə etmək
 
-1. **Komanda** → **+ Redaktor dəvət et**. Ad, e-poçt, rol yazın.
-2. **Dəvət keçidi yarat** düyməsini basın və keçidi köçürün.
-3. Keçidi redaktora **özünüz göndərin**: sayt məktub göndərmir. Keçid 3 gün və bir dəfə işləyir.
+Üç yerdə iş var. Hamısını baş administrator edir, sıranı pozmayın.
 
-### Yeni redaktorun e-poçtunu Cloudflare-də təsdiqləmək
+**1. Cloudflare-in qapısını açın**
 
-Şifrə bərpası məktubları Cloudflare-dən gedir. Pulsuz tarif yalnız **təsdiqlənmiş ünvanlara** məktub göndərir. Buna görə hər yeni redaktoru bir dəfə əlavə edin:
+1. Cloudflare → **Zero Trust** → **Access** → **Policies** → `goyce — editors`.
+2. **Include** → **Emails** siyahısına redaktorun e-poçtunu yazın və yadda saxlayın.
+
+Bunu etməsəniz, redaktor nə paneli, nə də dəvət səhifəsini aça bilər.
+
+**2. E-poçtu məktublar üçün təsdiqləyin**
+
+Məktublar Cloudflare-dən gedir. Pulsuz tarif yalnız **təsdiqlənmiş ünvanlara** məktub göndərir.
 
 1. Cloudflare → **goycheashig.az** → **Email** → **Email Routing** → **Destination addresses**.
 2. **Add destination address** düyməsini basın və redaktorun e-poçtunu yazın.
 3. Redaktora Cloudflare-dən məktub gələcək. O, məktubdakı **Verify email address** keçidini **özü** açmalıdır. Məktub görünmürsə, «Spam» qovluğuna baxsın.
 4. Siyahıda ünvanın yanında **Verified** yazılıbsa, hər şey hazırdır.
 
-**Komanda** səhifəsində redaktorun yanında «e-poçt Cloudflare-də təsdiqlənməyib» yazılıbsa, son məktub ona çatmayıb: bu addımları təkrarlayın. Yazı növbəti məktub gedəndən sonra itir. O vaxta qədər **⋯** → **Parolu sıfırla** ilə keçidi ona özünüz göndərə bilərsiniz.
+**3. Paneldə dəvət edin**
+
+1. **Komanda** → **+ Redaktor dəvət et**. Ad, e-poçt, rol yazın.
+2. **Dəvət keçidi yarat** düyməsini basın və keçidi köçürün.
+3. Keçidi redaktora **özünüz göndərin** (WhatsApp, Telegram, e-poçt): dəvət üçün sayt məktub göndərmir. Keçid 3 gün və bir dəfə işləyir.
+4. Redaktor keçidi açır, parol qoyur (ən azı 12 simvol) və telefonunu qoşur.
+
+![Dəvəti qəbul etmək](screens/guide/devet.webp)
+
+**Komanda** səhifəsində redaktorun yanında «e-poçt Cloudflare-də təsdiqlənməyib» yazılıbsa, son məktub ona çatmayıb: 2-ci addımı təkrarlayın. Yazı növbəti məktub gedəndən sonra itir. O vaxta qədər **⋯** → **Parolu sıfırla** ilə keçidi ona özünüz göndərə bilərsiniz.
 
 ### İki mərhələli giriş (2FA)
 
@@ -179,6 +243,8 @@ Hər redaktor paroldan əlavə telefonundakı 6 rəqəmi yazır. Bunu **redaktor
 3. Ekrandakı QR kodu skan edin. Panel elə həmin telefonda açıqdırsa, **Telefonda açın** basın.
 4. Tətbiqin göstərdiyi 6 rəqəmi yazın, **Təsdiqlə** basın.
 5. **10 ehtiyat kodunu** çap edin və ya yükləyib etibarlı yerdə saxlayın. Onlar bir dəfə göstərilir.
+
+![Ehtiyat kodları](screens/guide/ehtiyat-kodlar.webp)
 
 Buna 15 dəqiqə vaxt var. Bitsə, e-poçt və parolla yenidən başlayın.
 
@@ -193,7 +259,11 @@ Buna 15 dəqiqə vaxt var. Bitsə, e-poçt və parolla yenidən başlayın.
 
 Baş administrator öz 2FA-sını paneldən sıfırlaya bilməz: başqa baş administrator və ya serverdə `api user reset-totp` lazımdır. Buna görə iki baş administrator olsun.
 
-**Redaktor gedirsə:** həmin menyudan hesabını bağlayın. Onun açıq sessiyaları da bağlanır.
+**Telefonu dəyişirsiniz:** köhnə telefon hələ əlinizdədirsə, tətbiqi oradan yeni telefona köçürün. Deyilsə, baş administrator **2FA sıfırla** basır.
+
+![Profil](screens/guide/profil.webp)
+
+**Redaktor gedirsə:** həmin menyudan hesabını bağlayın. Onun açıq sessiyaları da bağlanır. Sonra Cloudflare-də e-poçtunu `goyce — editors` siyahısından silin.
 
 ## 10. Səhvi geri almaq
 
@@ -238,32 +308,62 @@ Tərcümə yoxdursa, ziyarətçi azərbaycanca mətni görür. Şeirlərin mətn
 
 **Ayarlar** bölməsində: e-poçt, telefon, ünvan, sosial şəbəkələr, saytın yuxarısındakı elan, seçilmiş aşıq və havalar, həftənin havası, texniki işlər rejimi.
 
-**Həftənin aşığı.** Ana səhifədəki aşıq hər bazar ertəsi 00:00-da (Bakı vaxtı) özü dəyişir. Növbəyə dərc olunmuş, fotosu və bioqrafiyası olan aşıqlar düşür; hamı göstərilənə qədər heç kim təkrarlanmır. Belə aşıq yoxdursa, blok görünmür.
-
-- **Aşığı seç** — həftəni konkret aşığa verin (dərc olunmuş olmalıdır). **Avtomatik** — həftəni növbəyə qaytarın.
-- **Növbədən çıxarılanlar** — bu aşıqlar özləri çıxmır.
-- Dəyişiklik dərhal yadda saxlanılır və jurnala yazılır.
-
 **Texniki işlər rejimi** saytı ziyarətçilər üçün bağlayır, panel isə işləyir. İşiniz bitəndə söndürməyi unutmayın.
 
 **3D sazın kökləri.** Hər kökün adını və simlərin aralığını burada yazın. Redaksiya dəqiqləşdirəndən sonra «Redaksiya təsdiqləyib» seçin: saytdakı «dəqiqləşdiriləcək» yazısı itəcək.
 
 **Ustad — şəyird şəcərəsi.** Mənbəsi təsdiqlənməmiş əlaqələr saytda qırıq xətlə görünür. İstəsəniz, onları burada gizlədin.
 
-### Şəcərə
+## 14. Həftənin aşığı
 
-«Materiallar» → «Şəcərə» bölməsində kimin kimdən öyrəndiyini göstərirsiniz.
+![Həftənin aşığı](screens/guide/hefte.webp)
 
-1. Aşığı o birinin üzərinə gətirin: gətirdiyiniz ustad, altdakı şəyird olur. Siçansız da olar: aşığı seçin, «Şəyird əlavə et» düyməsini basın.
+**Ayarlar** → «Ana səhifə: həftənin aşığı». Ana səhifədəki aşıq hər bazar ertəsi 00:00-da (Bakı vaxtı) özü dəyişir.
+
+- Növbəyə yalnız **dərc olunmuş, fotosu və bioqrafiyası olan** aşıqlar düşür. Hamı göstərilənə qədər heç kim təkrarlanmır. Belə aşıq yoxdursa, blok saytda görünmür.
+- **Aşığı seç** — həftəni konkret aşığa verin (dərc olunmuş olmalıdır). **Avtomatik** — həftəni növbəyə qaytarın.
+- **Növbədən çıxarılanlar** — bu aşıqlar özləri çıxmır.
+- Dəyişiklik dərhal yadda saxlanılır və jurnala yazılır.
+
+## 15. Şəcərə
+
+![Şəcərə](screens/guide/secere.webp)
+
+**Materiallar** → **Şəcərə** bölməsində kimin kimdən öyrəndiyini göstərirsiniz.
+
+1. Aşığı o birinin üzərinə gətirin: gətirdiyiniz ustad, altdakı şəyird olur. Siçansız da olar: aşığı seçin, **Şəyird əlavə et** düyməsini basın.
 2. Mənbəni seçin, onsuz əlaqə saxlanılmır. Səhifəni və illəri də yaza bilərsiniz.
-3. «Saytda necə görünəcək» düyməsi ilə baxın.
-4. «Dərc et» düyməsini basın. Ona qədər dəyişikliklər saytda görünmür.
+3. **Saytda necə görünəcək** düyməsi ilə baxın.
+4. **Dərc et** düyməsini basın. Ona qədər dəyişikliklər saytda görünmür.
 
-«Təkliflər» hissəsində aşıqların mətnlərindən tapılmış əlaqələr var. Mətni oxuyun, sonra qəbul və ya rədd edin. Səhv dərc etmisinizsə, «Versiyalar» hissəsində köhnə vəziyyəti qaytarın və yenidən dərc edin.
+- **Təkliflər** hissəsində aşıqların mətnlərindən tapılmış əlaqələr var. Mətni oxuyun, sonra qəbul və ya rədd edin.
+- **Xəbərdarlıqlar** hissəsi şübhəli yerləri göstərir: mənbə yoxdur, şəyird ustaddan böyükdür.
+- Səhv dərc etmisinizsə, **Versiyalar** hissəsində köhnə vəziyyəti qaytarın və yenidən dərc edin.
 
-## 14. Paneldən nə etmək olmur
+## 16. Problem olanda
+
+| Nə görürsünüz | Səbəb | Nə etməli |
+|---|---|---|
+| Cloudflare kodu gəlmir | Ünvan `goyce — editors` siyahısında yoxdur və ya məktub «Spam»dadır | Baş administrator ünvanı siyahıya salsın |
+| «Şifrəni unutmusunuz?» məktubu gəlmir | Ünvan Cloudflare-də təsdiqlənməyib | [Komanda](#9-komanda), 2-ci addım. Təcili lazımdırsa: **⋯** → **Parolu sıfırla** |
+| 6 rəqəmli kod qəbul olunmur | Telefonun saatı düz deyil | Saatı avtomatik qurun, yeni kodu yazın |
+| Hesab bir müddət bağlandı | Parol və ya kod dəfələrlə səhv yazılıb | Bir az gözləyin, sonra yenidən yoxlayın |
+| **Dərc et** işləmir | Nəsə çatmır | **Dərc üçün siyahı**ya baxın: ən çox mənbə və hüquq çatmır |
+| Dəyişiklik saytda görünmür | Sayt cavabı 30 saniyə yadda saxlayır, ya da material dərc olunmayıb | Bir dəqiqə gözləyin, səhifəni yeniləyin, statusa baxın |
+| Şəkil və ya PDF «Yoxlanılır» yazır | Antivirus yoxlayır | 5–10 dəqiqə gözləyin. Bir saatdan çox çəkirsə, tərtibatçıya yazın |
+| «xəta — faylı yenidən yükləyin» | Fayl korlanıb və ya növü uyğun deyil | Faylı bir daha yükləyin |
+| Fayl saytda yoxdur, paneldə var | **Hüquq** açıq deyil | Hüququ yoxlayın |
+| Sayt «texniki işlər» yazır | Rejim açıq qalıb | **Ayarlar** → **Texniki işlər rejimi** → söndürün |
+| Sayt heç açılmır | Server və ya Cloudflare | Tərtibatçıya yazın: hansı ünvan, saat neçədə, ekranın şəkli |
+
+Tərtibatçıya yazanda **ünvanı, vaxtı və ekranın şəklini** göndərin. Parolu, təsdiq kodunu və ehtiyat kodlarını **heç kimə göndərməyin**, tərtibatçıya da.
+
+## 17. Paneldən nə etmək olmur
 
 - Portalın adını, loqotipini və brauzer ikonunu dəyişmək: bunu tərtibatçı edir.
-- E-poçt bildirişləri almaq: sayt heç bir məktub göndərmir.
+- Yeni müraciət haqqında məktub almaq. Sayt yalnız üç məktub göndərir: yeni parol keçidi, «parolunuz dəyişdirildi», «iki mərhələli giriş sıfırlandı».
+- «Tarixi fotoşəkillər» səhifəsindəki şəkillərin imzasını dəyişmək: siyahını tərtibatçıya göndərin (`OPEN-CONTENT.md`).
 - Ehtiyat nüsxə yaratmaq və ya ondan bərpa etmək: bunu server administratoru edir.
 - Avtomatik tərcümə.
+
+Redaksiyanı gözləyən işlərin siyahısı: `docs/OPEN-CONTENT.md`. Texniki sənəd: `docs/HANDOVER.md`.
